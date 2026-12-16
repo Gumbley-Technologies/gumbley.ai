@@ -27,7 +27,7 @@
 # module body, the migration imports config back, and the circular import
 # aborts every migration — so the app then dies on "no such table: config".
 # Reproduced on the stock upstream image before any Gumbley layer was added.
-ARG OPEN_WEBUI_VERSION=0.11.3
+ARG OPEN_WEBUI_VERSION=0.11.4
 FROM ghcr.io/open-webui/open-webui:${OPEN_WEBUI_VERSION}
 
 # /app/build/static is the built frontend's static directory, and it is the
