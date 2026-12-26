@@ -87,3 +87,7 @@ Paid plans launch with a 50-user cap until there is a licence. Everyone who uses
 the app counts, staff and family included, and so does each Team seat. Before
 `checkoutUrl` is set, the sign-up back end has to refuse a purchase that would
 take the app past 50. These static pages cannot count users.
+
+One point needs a written answer from Open WebUI before the first sale. The
+licence text allows replaced branding up to 50 users without mentioning sales,
+but their licence page says white-labelling for resale needs a licence.
