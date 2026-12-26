@@ -81,4 +81,9 @@ sign-on.
 
 Open WebUI's licence allows its branding to be replaced only up to 50 users in
 any 30 days, unless there is an enterprise licence or written permission. See
-"Licence" in `BRANDING.md`. Settle that before selling plans past that number.
+"Licence" in `BRANDING.md`.
+
+Paid plans launch with a 50-user cap until there is a licence. Everyone who uses
+the app counts, staff and family included, and so does each Team seat. Before
+`checkoutUrl` is set, the sign-up back end has to refuse a purchase that would
+take the app past 50. These static pages cannot count users.
