@@ -89,7 +89,8 @@ out="$(docker run --rm --entrypoint sh "$img" -c '
     grep -rqF "$id" /app/build/_app 2>/dev/null \
       && say ok "anchor $id" || say FAIL "anchor $id GONE from the built app"
   done
-  for v in --app-font-family --color-gray-850 --color-gray-950 --color-blue-400; do
+  for v in --app-font-family --color-gray-850 --color-gray-950 --color-blue-400 \
+    "--app-base-850,var(--color-gray-850)"; do
     grep -rqF -e "$v" /app/build/_app 2>/dev/null \
       && say ok "anchor $v" || say FAIL "anchor $v GONE from the built CSS"
   done
