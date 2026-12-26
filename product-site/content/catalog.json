@@ -1,0 +1,65 @@
+{
+	"_note": "The one place for plan names, prices, limits, model names and API rates. Every page and calculator reads this file. While `preview` is true the site shows a banner saying these are drafts.",
+	"preview": true,
+	"currency": "CAD",
+	"checkoutUrl": null,
+	"contactEmail": "info@gumbleytechnologies.com",
+	"yearlyMonthsCharged": 10,
+	"plans": [
+		{
+			"id": "personal",
+			"name": "Personal",
+			"for": "For everyday questions, writing and planning",
+			"monthly": 15,
+			"perSeat": false,
+			"points": ["1,000 messages a month", "Gumbley Core", "Upload files and ask about them", "Web search with sources"]
+		},
+		{
+			"id": "plus",
+			"name": "Plus",
+			"for": "For people who use it at work every day",
+			"monthly": 35,
+			"perSeat": false,
+			"featured": true,
+			"points": ["5,000 messages a month", "Gumbley Core and Gumbley Reason", "Larger files and saved knowledge", "API access, billed by use"]
+		},
+		{
+			"id": "team",
+			"name": "Team",
+			"for": "For two or more people sharing work",
+			"monthly": 30,
+			"perSeat": true,
+			"minSeats": 2,
+			"points": ["5,000 messages a month per person", "Everything in Plus", "Shared knowledge and channels", "One bill, managed by an owner"]
+		}
+	],
+	"models": [
+		{
+			"id": "gumbley-core",
+			"name": "Gumbley Core",
+			"line": "Quick answers and everyday writing",
+			"body": "The one to start with. Use it for emails, summaries, quick questions and first drafts.",
+			"input": 1,
+			"output": 4,
+			"status": "In every plan"
+		},
+		{
+			"id": "gumbley-reason",
+			"name": "Gumbley Reason",
+			"line": "Slower, for problems with several steps",
+			"body": "It works through a problem before it answers. Use it for contracts, code, budgets and comparisons.",
+			"input": 4,
+			"output": 16,
+			"status": "In Plus and Team"
+		},
+		{
+			"id": "gumbley-local",
+			"name": "Gumbley Local",
+			"line": "For work that should stay on our own servers",
+			"body": "Planned for work you would rather not send to an outside model provider.",
+			"input": null,
+			"output": null,
+			"status": "Planned"
+		}
+	]
+}

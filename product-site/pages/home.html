@@ -1,0 +1,83 @@
+<section class="hero container">
+	<h1 class="display">Hand off the busywork.<br>Keep the final say.</h1>
+	<p class="lead">Gumbley AI is one app for chat, documents and research. Ask in plain words, check the answer, and use it your way.</p>
+	<div class="actions"><a class="btn btn-lg btn-primary" href="{{url:pricing}}">See plans</a><a class="btn btn-lg" href="{{url:models}}">Explore the API</a></div>
+
+	<div class="stage" data-demo>
+		{{include:gumbley}}
+		<div class="window">
+			<div class="window-top"><span class="modelname" data-demo-model>Gumbley Core</span><span class="caption muted">Scripted example</span></div>
+			<div class="thread" data-demo-thread aria-live="polite"></div>
+			<div class="tries" role="group" aria-label="Try an example">
+				<button type="button" class="btn" data-demo-pick="reply" aria-pressed="true">Reply to a customer</button>
+				<button type="button" class="btn" data-demo-pick="lease" aria-pressed="false">Check a lease</button>
+				<button type="button" class="btn" data-demo-pick="dinner" aria-pressed="false">Plan three dinners</button>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="section band"><div class="container feature">
+	<div class="art paper-art" aria-hidden="true">
+		<div class="paper"><b>Supplier agreement</b><i></i><i></i><i class="s"></i><p><mark>Either party may end this agreement with 30 days’ written notice.</mark></p><i></i><i class="s"></i></div>
+		<div class="bubble out">Can I leave this early?</div>
+		<div class="bubble">Yes, with 30 days’ written notice. It’s in section 9.</div>
+	</div>
+	<div><h2 class="heading">Ask your files a question</h2>
+	<p class="lead">Upload a contract, a manual or a messy set of notes and ask what you need to know. Answers point back to the file, so you can read the original line before you rely on it.</p></div>
+</div></section>
+
+<section class="section"><div class="container feature flip">
+	<div>{{include:modelTabs}}</div>
+	<div><h2 class="heading">Pick the right model for the job</h2>
+	<p class="lead">Some questions need a fast answer. Others need a careful one. You choose the model in each chat and can switch partway through.</p>
+	<a class="link-arrow" href="{{url:models}}">Compare the models</a></div>
+</div></section>
+
+<section class="field"><div class="container field-in">
+	<div><h2 class="display">Meet Gumbley</h2>
+	<p class="lead">We’re building a personal assistant that takes on whole tasks, then stops and asks before anything leaves your hands.</p>
+	<a class="btn btn-lg btn-light" href="{{url:assistant}}">See what it will do</a></div>
+	{{include:gumbley}}
+</div></section>
+
+<section class="section"><div class="container feature api">
+	<div><h2 class="heading">Put it inside your own software</h2>
+	<p class="lead">The API follows the OpenAI chat format, so most existing code needs a new address, a new key and a model name.</p>
+	<a class="link-arrow" href="{{url:models}}">Read the quick start</a></div>
+	<pre class="code" tabindex="0" aria-label="Example API request"><code>curl https://gumbley.ai/api/chat/completions \
+  -H "Authorization: Bearer $GUMBLEY_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gumbley-core",
+    "messages": [{
+      "role": "user",
+      "content": "Sort this ticket: billing or repair?"
+    }]
+  }'</code></pre>
+</div></section>
+
+<section class="section band"><div class="container split">
+	<div><h2 class="heading">You decide what stays</h2><p class="lead">Your chats are yours to manage. The controls sit in the app, next to the work.</p></div>
+	<dl class="facts">
+		<div><dt>Delete or export a chat</dt><dd>Remove one conversation, or take a copy with you.</dd></div>
+		<div><dt>Use a temporary chat</dt><dd>It isn’t added to your history.</dd></div>
+		<div><dt>Check what it remembers</dt><dd>Read, edit or turn off saved memories in settings.</dd></div>
+		<div><dt>Use one account</dt><dd>You log in with the same Gumbley account you use for our other services.</dd></div>
+	</dl>
+</div></section>
+
+<section class="section"><div class="container split">
+	<div><h2 class="heading">Three plans, priced by the month</h2><p class="lead">In Canadian dollars. Pay for a year and you’re charged for ten months.</p><a class="link-arrow" href="{{url:pricing}}">Compare everything</a></div>
+	<div class="planlines">{{include:planLines}}</div>
+</div></section>
+
+<section class="section band"><div class="container narrow">
+	<h2 class="heading">Before you sign up</h2>
+	<details class="accordion"><summary>Can it get things wrong?</summary><div>Yes. Check names, dates, figures and anything legal or medical before you act on an answer.</div></details>
+	<details class="accordion"><summary>Can I change plans later?</summary><div>Yes. You’ll be able to move up, move down or cancel from the billing page.</div></details>
+	<details class="accordion"><summary>Is the API included?</summary><div>API access comes with Plus and Team. What you use is billed separately, per million tokens.</div></details>
+	<details class="accordion"><summary>Can I buy the Gumbley assistant today?</summary><div>Not yet. It’s in development, and it will be sold separately from the chat plans.</div></details>
+</div></section>
+
+<section class="closing-block container"><h2 class="closing">Start with one task you’d rather not do</h2><div class="actions"><a class="btn btn-lg btn-primary" href="{{url:signup}}">Choose a plan</a><a class="btn btn-lg" href="{{login}}">Log in</a></div></section>
