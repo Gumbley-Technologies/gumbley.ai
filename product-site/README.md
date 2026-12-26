@@ -65,7 +65,7 @@ prices and terms are final.
 
 ## Putting it in front of the app
 
-Both live on one domain. The proxy needs three rules:
+Both live on one domain. The proxy uses three rules:
 
 1. `/chat`, `/assistant`, `/models`, `/developers`, `/business`, `/pricing`,
    `/signup`, `/billing` and `/_site/` go to this site. None of them is an Open WebUI route.
@@ -88,6 +88,5 @@ the app counts, staff and family included, and so does each Team seat. Before
 `checkoutUrl` is set, the sign-up back end has to refuse a purchase that would
 take the app past 50. These static pages cannot count users.
 
-One point needs a written answer from Open WebUI before the first sale. The
-licence text allows replaced branding up to 50 users without mentioning sales,
-but their licence page says white-labelling for resale needs a licence.
+Their licence page also says white-labelling for resale needs a licence. Open
+WebUI has told Gumbley Technologies that this plan is fine; keep their reply on file.
