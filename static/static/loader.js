@@ -30,6 +30,10 @@
 	if (!meta) return;
 
 	function paint() {
+		/* 0.14 lets each user pick their own background colour, which app.html
+		 * puts in --app-bg along with a matching theme-color. Leave theirs. */
+		if (document.documentElement.style.getPropertyValue('--app-bg')) return;
+
 		var want = document.documentElement.classList.contains('dark') ? DARK : LIGHT;
 		if (meta.getAttribute('content') !== want) {
 			meta.setAttribute('content', want);

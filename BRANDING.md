@@ -37,7 +37,9 @@ custom properties inside `@layer theme`. Two consequences:
 
 * Redefining `--color-gray-50 … --color-gray-950` re-tints **every**
   `bg-gray-900`, `dark:text-gray-400`, `border-gray-200` in the app at once.
-  No component selectors, so no component refactor can break it.
+  No component selectors, so no component refactor can break it. Since 0.14 the
+  UI uses `base-*` classes instead, which fall back to `--color-gray-*`, so this
+  still holds; `verify-image.sh` checks for that fallback.
 * `custom.css` is loaded in `<head>` **before** SvelteKit injects the app
   stylesheet — which does not matter, because unlayered declarations beat
   layered ones regardless of source order.
@@ -136,7 +138,7 @@ see `deploy/Dockerfile`. It is not built from this tree.
 Upgrading is: bump `OPEN_WEBUI_VERSION`, rebuild, **verify**, restart.
 
 ```bash
-scripts/branding/verify-image.sh gumbley-ai:0.11.4   # <-- do not skip this
+scripts/branding/verify-image.sh gumbley-ai:0.14.3   # <-- do not skip this
 ```
 
 `verify-image.sh` greps the **built image** for every id and custom property
@@ -144,6 +146,16 @@ the CSS depends on. That check matters more than it looks: if upstream renames
 `#auth-login-card`, the sign-in rules simply stop matching. Nothing errors,
 nothing breaks — the page just quietly reverts to stock Open WebUI, which is
 exactly the sort of regression a health check never catches.
+
+**Then look at the page.** The script proves the names still exist, not that the
+result looks right. On the move from 0.11.4 to 0.14.3 every check passed while
+sign-in had lost its backdrop (upstream put a new element ahead of the one the
+gradient was on), squashed its button and shrunk its heading. Compare sign-in
+in light, dark and phone width, and one chat, before calling an upgrade done.
+
+**Database.** An upgrade migrates `webui.db` one way: an older image will not
+start on it. Copy the data directory first, with the container stopped; rolling
+back means restoring that copy *and* the old image tag.
 
 The `env.py` patch is applied during the image build and **fails the build** if
 its anchor has moved, so a bad bump cannot ship silently.
@@ -167,7 +179,7 @@ re-applies the three name patches, and asserts that the CSS anchors still exist.
 ### The two trees may sit on different versions
 
 They currently do: this tree is upstream `0.11.2`, the deployed image is
-`0.11.3`. That is fine and expected — the deployment is an overlay, not a build
+`0.14.3`. That is fine and expected — the deployment is an overlay, not a build
 of this tree — and it is why `verify-image.sh` checks the image rather than the
 source. Close the gap with path 2 whenever convenient.
 

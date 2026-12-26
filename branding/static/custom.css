@@ -442,7 +442,16 @@ html body #splash-screen #logo {
  * first thing anyone sees, and the brand art is drawn for a dark ground.
  */
 
-html #auth-page > div:first-child {
+/* The backdrop goes on #auth-page itself and every layer above it is cleared.
+ * It used to go on `#auth-page > div:first-child`, until 0.14 put a
+ * screen-reader anchor in front of the backdrop div: the gradient landed on an
+ * invisible element and sign-in went black (white in light mode). Do not hang
+ * this on child order again. */
+html #auth-page > div {
+	background: transparent;
+}
+
+html #auth-page {
 	background-color: #0b1e2e;
 	background-image: radial-gradient(90% 70% at 50% 30%, #0f3d5e 0%, #0b1e2e 55%, #081521 100%);
 }
@@ -454,8 +463,12 @@ html #auth-login-card {
 	color: #e7f6ff;
 }
 
+/* 0.14 renamed the UI greys from `gray-*` to `base-*`; both are listed so the
+ * rule holds on either side of that change. */
 html #auth-page .text-gray-600,
-html #auth-page .text-gray-500 {
+html #auth-page .text-gray-500,
+html #auth-page .text-base-600,
+html #auth-page .text-base-500 {
 	color: #8fa8bd;
 }
 
@@ -465,6 +478,8 @@ html #auth-page .text-gray-500 {
  * form without depending on what the form itself contains.
  */
 html #auth-login-card {
+	/* 0.14 caps the card at 20rem, which wraps the button label. */
+	max-width: min(500px, 88vw);
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -515,6 +530,8 @@ html #auth-login-card button {
 	background: linear-gradient(100deg, #a5fb03, #3ce0fb);
 	color: #0a1826;
 	border-radius: 100px;
+	/* 0.14 gives the button a fixed height, which squashes the pill. */
+	height: auto;
 	padding: 15px 26px;
 	font: 700 14.5px/1.2 'Nunito Sans', sans-serif;
 	box-shadow: 0 10px 30px rgba(60, 224, 251, 0.25);
@@ -529,11 +546,18 @@ html #auth-login-card button:hover {
 /* The provider icon inside the pill inherits `stroke="currentColor"`, so the
  * colour above already carries it; this only stops it crowding the label. */
 html #auth-login-card button svg {
+	width: 1.25rem;
+	height: 1.25rem;
 	margin-right: 0.5rem;
 }
 
-/* Headings on the gate take the display face. */
+/* Headings on the gate take the display face. `h1` is 0.14's markup, .text-2xl
+ * the older one. */
+html #auth-login-card h1,
 html #auth-login-card .text-2xl {
+	font-size: 1.5rem;
+	line-height: 2rem;
+	text-align: center;
 	font-family: 'Outfit', 'Nunito Sans', system-ui, sans-serif;
 	font-weight: 700;
 }
