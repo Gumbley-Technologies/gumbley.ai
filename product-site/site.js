@@ -552,6 +552,142 @@
 		);
 	}
 
+	/* ── Scenes: play each loop while it is on screen ──
+	   A loop is a video with colour on top and transparency below. One WebGL
+	   canvas joins the halves and copies the result onto the page. Without
+	   WebGL or video, or when less motion is asked for, the still stays. */
+	const calm = matchMedia('(prefers-reduced-motion: reduce)');
+	const sceneEls = $$('[data-scene]');
+	const joiner = (g) => {
+		const shader = (type, src) => {
+			const x = g.createShader(type);
+			g.shaderSource(x, src);
+			g.compileShader(x);
+			return x;
+		};
+		const prog = g.createProgram();
+		g.attachShader(
+			prog,
+			shader(
+				g.VERTEX_SHADER,
+				'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}'
+			)
+		);
+		g.attachShader(
+			prog,
+			shader(
+				g.FRAGMENT_SHADER,
+				'precision highp float;varying vec2 v;uniform sampler2D t;uniform float e;void main(){float y=clamp(v.y,e,1.-e)*.5;float a=texture2D(t,vec2(v.x,y+.5)).r;a=a<.06?0.:a*a;gl_FragColor=vec4(min(texture2D(t,vec2(v.x,y)).rgb,vec3(a)),a);}'
+			)
+		);
+		g.linkProgram(prog);
+		if (!g.getProgramParameter(prog, g.LINK_STATUS)) return null;
+		g.useProgram(prog);
+		g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
+		g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW);
+		const at = g.getAttribLocation(prog, 'p');
+		g.enableVertexAttribArray(at);
+		g.vertexAttribPointer(at, 2, g.FLOAT, false, 0, 0);
+		g.bindTexture(g.TEXTURE_2D, g.createTexture());
+		g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE);
+		g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+		g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR);
+		const edge = g.getUniformLocation(prog, 'e');
+		return (video, canvas) => {
+			const w = video.videoWidth;
+			const h = video.videoHeight / 2;
+			if (g.canvas.width !== w || g.canvas.height !== h) {
+				g.canvas.width = w;
+				g.canvas.height = h;
+			}
+			g.viewport(0, 0, w, h);
+			g.uniform1f(edge, 1 / h);
+			g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, video);
+			g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+			if (canvas.width !== w || canvas.height !== h) {
+				canvas.width = w;
+				canvas.height = h;
+			}
+			const c = canvas.getContext('2d');
+			c.globalCompositeOperation = 'copy';
+			c.drawImage(g.canvas, 0, 0);
+		};
+	};
+	const gl =
+		sceneEls.length &&
+		'IntersectionObserver' in window &&
+		document.createElement('canvas').getContext('webgl', { preserveDrawingBuffer: true });
+	const join = gl && joiner(gl);
+	if (join) {
+		const toggle = $('[data-motion]');
+		const loops = new Map();
+		let onScreen = [];
+		let stopped = store.get('motion') === 'off';
+		let frame = 0;
+		const address = (name) => {
+			const packed = document.getElementById(`loop-${name}`);
+			if (!packed) return `/_site/scenes/${name}.mp4`;
+			const bytes = Uint8Array.from(atob(packed.textContent), (ch) => ch.charCodeAt(0));
+			return URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
+		};
+		const loopFor = (box) => {
+			if (!loops.has(box)) {
+				const video = el('video', { muted: true, loop: true, playsInline: true });
+				video.src = address(box.dataset.scene);
+				const canvas = el('canvas');
+				canvas.setAttribute('aria-hidden', 'true');
+				box.append(canvas);
+				loops.set(box, { video, canvas, shown: -1 });
+			}
+			return loops.get(box);
+		};
+		const moving = () => !stopped && !calm.matches && onScreen.length > 0;
+		const tick = () => {
+			frame = 0;
+			onScreen.forEach((box) => {
+				const one = loops.get(box);
+				if (!one || one.video.readyState < 2 || one.video.currentTime === one.shown) return;
+				one.shown = one.video.currentTime;
+				join(one.video, one.canvas);
+				box.classList.add('playing');
+			});
+			if (moving()) frame = requestAnimationFrame(tick);
+		};
+		const update = () => {
+			loops.forEach((one, box) => {
+				if (!moving() || !onScreen.includes(box)) one.video.pause();
+			});
+			if (moving()) {
+				onScreen.forEach((box) =>
+					loopFor(box)
+						.video.play()
+						.catch(() => {})
+				);
+				if (!frame) frame = requestAnimationFrame(tick);
+			}
+			toggle.hidden = calm.matches;
+			toggle.textContent = stopped ? 'Play animations' : 'Pause animations';
+		};
+		const watch = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((e) => {
+					onScreen = onScreen.filter((box) => box !== e.target);
+					if (e.isIntersecting) onScreen.push(e.target);
+				});
+				update();
+			},
+			{ rootMargin: '80px' }
+		);
+		sceneEls.forEach((box) => watch.observe(box));
+		calm.addEventListener('change', update);
+		toggle.addEventListener('click', () => {
+			stopped = !stopped;
+			store.set('motion', stopped ? 'off' : 'on');
+			update();
+		});
+		update();
+	}
+
 	/* ── Single-file preview: one view per hash ── */
 	const views = $$('[data-view]');
 	if (views.length) {

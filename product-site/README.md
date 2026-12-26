@@ -22,17 +22,27 @@ Node 22, no packages to install.
 | `/signup`     | Plan choice and order summary                            |
 | `/billing`    | Plan, usage, card and invoices (sample account)          |
 
-## Pictures
+## Scenes
 
-The 3D scenes are made for this site with Blender from the scripts in `art/`.
-`{{art:name|Alt text}}` in a page places one. To change a scene, edit
-`art/scenes.py`, render it (it needs `pip install bpy numpy pillow`) and export:
+The characters are made for this site with Blender, from the scripts in `art/`.
+`{{art:name|Alt text}}` in a page places one: a still in `assets/art/`, and a loop
+in `assets/scenes/` that `site.js` plays over it while it is on screen. The still
+stays when a visitor asks their device for less motion, or presses "Pause
+animations" in the footer.
+
+`art/lib.py` builds Gumbley (body, sugar, face, arms), `art/base.py` holds simple
+props, and each `S_` function in `art/scenes.py` says what happens in a scene as
+`p` runs from 0 to 1. To change one (it needs `pip install bpy numpy pillow` and
+ffmpeg):
 
 ```sh
 cd art
-python3 scenes.py 1 32 0 write         # size, samples, threads (0 = all), scenes
-python3 export.py /tmp/art write       # writes assets/art/write.webp
+OUT=/tmp/frames python3 scenes.py .5 8 0 12 12 write    # one quick draft frame
+OUT=/tmp/frames python3 scenes.py .9 8 0 0 24 write     # all frames, about 10 minutes
+python3 export.py /tmp/frames write                     # writes the still and the loop
 ```
+
+The page needs `media-src 'self'` if a content security policy is set.
 
 ## Change a price, a plan or a model
 

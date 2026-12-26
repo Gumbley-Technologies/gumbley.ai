@@ -1,41 +1,56 @@
-"""Turns the rendered PNGs into the WebP files the site uses.
+"""Turns rendered frames into what the site loads.
 
-    python3 export.py <folder with PNGs> [scene ...]
+    python3 export.py <folder with <scene>/<frame>.png> [scene ...]
 
-The shadow catcher leaves a faint veil over the whole frame. This removes it,
-fades the shadow out before the frame edge, crops to the picture and scales it.
+Writes assets/art/<scene>.webp, the still, and assets/scenes/<scene>.mp4, the
+loop. The video holds colour in its top half and transparency in its bottom
+half, because no single see-through video format plays in every browser. site.js
+puts the halves back together. Needs ffmpeg.
 """
+import subprocess
 import sys
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
-WIDTH = {'hero': 2200, 'herom': 1000, 'models': 1700, 'row': 2000, 'approve': 1200, 'one': 640, 'plus': 640}
-# One envelope sticks out of the right side of the hero frame, so it is wiped: x and y from, as fractions.
-WIPE = {'hero': (0.952, 0.5)}
-out = Path(__file__).parent.parent / 'assets/art'
+FPS = 15
+RESET = {'write'}  # text should not un-write itself: hold the end, then snap back. Other loops play there and back.
+ROOT = (np.sqrt(np.arange(256) / 255) * 255 + 0.5).astype(np.uint8)   # alpha is stored as its square root, so faint shadows keep their steps
+site = Path(__file__).resolve().parent.parent
 src = Path(sys.argv[1])
-for name in sys.argv[2:] or [p.stem for p in src.glob('*.png')]:
-    im = np.asarray(Image.open(src / f'{name}.png').convert('RGBA')).astype(np.float32) / 255
-    a = im[..., 3]
-    h, w = a.shape
-    edge = np.concatenate([a[:4].ravel(), a[:, :4].ravel(), a[:, -4:].ravel()])
-    veil = min(float(np.percentile(edge, 90)) + 0.01, 0.3)
-    clean = np.clip((a - veil) / (1 - veil), 0, 1)
+for d in ('art', 'scenes'): (site / 'assets' / d).mkdir(exist_ok=True)
+
+
+def clean(path):
+    """Remove the faint veil the shadow catcher leaves, and fade shadows before the frame edge."""
+    im = np.asarray(Image.open(path).convert('RGBA')).astype(np.float32) / 255
+    a = im[..., 3]; h, w = a.shape
     y, x = np.mgrid[0:h, 0:w]
-    near = np.minimum(np.minimum(x, w - 1 - x) / (w * 0.1), (h - 1 - y) / (h * 0.06))
-    solid = a > 0.93  # objects keep their edge, only shadow fades
-    im[..., 3] = np.where(solid, a, clean * np.clip(near, 0, 1))
-    if name in WIPE:
-        wx, wy = WIPE[name]
-        im[int(h * wy) :, int(w * wx) :, 3] = 0
-        fade = np.clip((w * wx - x) / (w * 0.06), 0, 1)
-        fade = np.maximum(fade, np.clip((h * wy - y) / (h * 0.12), 0, 1))
-        im[..., 3] = np.where(solid & (fade > 0), im[..., 3], im[..., 3] * fade)
-    ys, xs = np.where(im[..., 3] > 0.012)
-    pic = Image.fromarray((im * 255 + 0.5).astype(np.uint8)).crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
-    tw = min(WIDTH.get(name, 1000), pic.width)
-    pic = pic.resize((tw, round(pic.height * tw / pic.width)), Image.LANCZOS)
-    pic.save(out / f'{name}.webp', quality=84, method=6)
-    print(name, pic.size, f'veil {veil:.3f}', (out / f'{name}.webp').stat().st_size // 1024, 'KB')
+    near = np.clip(np.minimum(np.minimum(x, w - 1 - x) / (w * 0.1), (h - 1 - y) / (h * 0.1)), 0, 1)
+    return im, a, near
+
+
+for name in sys.argv[2:] or sorted(p.name for p in src.iterdir()):
+    files = sorted((src / name).glob('*.png')); frames = []; veil = None
+    for f in files:
+        im, a, near = clean(f)
+        if veil is None: veil = min(float(np.percentile(np.concatenate([a[:4].ravel(), a[:, :4].ravel(), a[:, -4:].ravel()]), 90)) + 0.01, 0.3)
+        soft = np.clip((a - veil) / (1 - veil), 0, 1) * near; toe = np.clip(soft / 0.22, 0, 1)
+        im[..., 3] = np.where(a > 0.93, a, soft * toe * (2 - toe))      # shadows ease out instead of stopping at a line
+        frames.append((im * 255 + 0.5).astype(np.uint8))
+    seen = np.max([f[..., 3] for f in frames], 0) > 4
+    ys, xs = np.where(seen); x0, y0 = xs.min(), ys.min(); w = (xs.max() - x0 + 1) // 2 * 2; h = (ys.max() - y0 + 1) // 2 * 2
+    frames = [f[y0 : y0 + h, x0 : x0 + w] for f in frames]
+    Image.fromarray(frames[0]).save(site / f'assets/art/{name}.webp', quality=86, method=6)
+    out = site / f'assets/scenes/{name}.mp4'
+    ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h * 2}', '-r', str(FPS), '-i', '-',
+        '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '23', '-aq-mode', '3', '-g', '48',
+        '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', '-an', str(out)], stdin=subprocess.PIPE)
+    back = [frames[-1]] * 6 + frames[-5:0:-5] if name in RESET else frames[-2:0:-1]
+    for f in frames + back:
+        a = f[..., 3:].astype(np.uint16)
+        ff.stdin.write(np.vstack([((f[..., :3] * a + 127) // 255).astype(np.uint8), np.repeat(ROOT[f[..., 3:]], 3, 2)]).tobytes())
+    ff.stdin.close()
+    if ff.wait(): sys.exit(f'ffmpeg failed on {name}')
+    print(name, (w, h), len(frames), 'frames', out.stat().st_size // 1024, 'KB video', (site / f'assets/art/{name}.webp').stat().st_size // 1024, 'KB still', flush=True)

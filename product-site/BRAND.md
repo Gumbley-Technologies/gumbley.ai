@@ -18,16 +18,28 @@ mouth. The flat mark is for small sizes; the 3D Gumbley is for scenes.
 
 ## The 3D world
 
-Gumbleys are soft green gumdrops, always busy with an ordinary chore: a letter, a
-lease, the groceries. Props are chunky and toy-like, in paper white, coral,
-yellow and blue. Light comes from above and shadows are soft.
+Gumbley is a real gumdrop: glowing green jelly in a coat of sugar crystals, with
+mitten hands and two stubby feet. The sugar thins out around the face, so the
+expression stays easy to read. Never give it fur, rosy cheeks or a nose.
 
-- Give every scene one job, and put the thing being worked on in front.
+- Give every scene one job, and put the thing being worked on in front. Hands hold
+  what they use.
 - The big green button means "you decide". Use it only where a person approves
   something.
 - A quick helper is small, a careful one is tall with glasses, and one that stays
   on our own servers sits in a house.
+- Props are chunky and real: cardboard, paper with a lifted corner, a grocery bag
+  with a zigzag top.
 - Don't dress Gumbley as a profession, and don't use it in errors.
+
+## How Gumbley moves
+
+- It always breathes, blinks about once a loop and looks at its work. When the work
+  is done it looks up at you.
+- It is soft. It squashes before a jump, stretches in the air and leans into effort.
+- Eyebrows lift for interest, the mouth opens for a hello or good news.
+- Loops last about three seconds and play there and back, so there is no jump.
+- Every loop has a still, and motion can be paused.
 
 ## Colour
 
@@ -68,5 +80,5 @@ to it.
 - **Say when it doesn't know.** State the assumption and ask one question.
 - **Keep the character small in the work.** Large on a welcome screen, an avatar
   in a task, absent from errors and billing.
-- **Motion.** Things arrive in under half a second. No bouncing, and nothing
-  moves when the device asks for reduced motion.
+- **Motion.** Show what it is doing with a scene: writing, reading, waiting at the
+  button. Nothing moves when the device asks for less motion.

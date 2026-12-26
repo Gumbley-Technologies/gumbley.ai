@@ -4,7 +4,7 @@
 //   node build.mjs --preview   -> dist-preview/  every page in one HTML file, routed on the hash
 //
 // Prices, plans, model names and rates come from content/catalog.json and nowhere else.
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -56,7 +56,8 @@ const mark = read('assets/mark.svg').replace(
 	'aria-hidden="true"'
 );
 
-// Pictures: {{art:name|Alt text}}. Sizes come from the files, so nothing shifts while they load.
+// Scenes: {{art:name|Alt text}}. The page carries a still. site.js plays the loop over it.
+// Sizes come from the files, so nothing shifts while they load.
 const webpSize = (buf) => {
 	const kind = buf.toString('latin1', 12, 16);
 	if (kind === 'VP8X') return [1 + buf.readUIntLE(24, 3), 1 + buf.readUIntLE(27, 3)];
@@ -69,8 +70,17 @@ const art = (name, alt, eager) => {
 	const src = single
 		? `data:image/webp;base64,${buf.toString('base64')}`
 		: `/_site/art/${name}.webp`;
-	return `<img class="art-${name}" src="${src}" width="${w}" height="${h}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+	return `<span class="scene art-${name}" data-scene="${name}" style="aspect-ratio:${w}/${h}"><img src="${src}" width="${w}" height="${h}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></span>`;
 };
+
+// The single-file preview carries every loop as text, which is only decoded when it plays.
+const loops = () =>
+	readdirSync(join(root, 'assets/scenes'))
+		.map((f) => {
+			const data = readFileSync(join(root, 'assets/scenes', f)).toString('base64');
+			return `<script type="text/plain" id="loop-${f.slice(0, -4)}">${data}</script>`;
+		})
+		.join('\n');
 
 const money = (n) => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
 const per = (p) => (p.perSeat ? 'per person a month' : 'a month');
@@ -137,7 +147,7 @@ const header = (id) => `<a class="skip" href="#main-${id}">Skip to content</a>${
 
 const col = (title, links) =>
 	`<div><h2>${title}</h2><ul>${links.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>`;
-const footer = `<footer class="footer"><div class="wrap footer-in"><div class="footer-brand"><a class="brand" href="${url('home')}">${mark}<span>Gumbley AI</span></a><p>Made by <a href="https://gumbleytechnologies.com">Gumbley Technologies</a>.<br>Chat is built on <a href="https://openwebui.com">Open WebUI</a>.</p></div>
+const footer = `<footer class="footer"><div class="wrap footer-in"><div class="footer-brand"><a class="brand" href="${url('home')}">${mark}<span>Gumbley AI</span></a><p>Made by <a href="https://gumbleytechnologies.com">Gumbley Technologies</a>.<br>Chat is built on <a href="https://openwebui.com">Open WebUI</a>.</p><button type="button" class="btn motion" data-motion hidden>Pause animations</button></div>
 	${col('Product', [
 		['Chat', url('chat')],
 		['Assistant', url('assistant')],
@@ -202,10 +212,10 @@ if (single) {
 		doc({
 			title: 'Gumbley AI product site',
 			desc: PAGES.home[2],
-			head: '<meta name="claude:search" content="Clickable preview of the Gumbley AI product website: home, chat, assistant, models, developers, business, pricing, plan sign-up and billing. Toy-like 3D scenes of a green gumdrop character doing chores. Prices are drafts and payments are off.">',
+			head: '<meta name="claude:search" content="Clickable preview of the Gumbley AI product website: home, chat, assistant, models, developers, business, pricing, plan sign-up and billing. Animated 3D scenes of a sugar-coated green gumdrop character doing chores. Prices are drafts and payments are off.">',
 			css: `<style>${css}</style>`,
 			body: header('home') + views.join('\n') + footer,
-			js: `<script>${read('site.js')}</script>`
+			js: `${loops()}<script>${read('site.js')}</script>`
 		})
 	);
 } else {
