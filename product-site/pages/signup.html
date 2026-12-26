@@ -1,12 +1,12 @@
-<section class="container checkout" data-signup>
+<section class="wrap checkout" data-signup>
 	<form novalidate>
-		<h1 class="title">Choose a plan</h1>
+		<h1 class="h1">Choose a plan</h1>
 		<fieldset>
-			<legend class="row-title">Plan</legend>
+			<legend class="h4">Plan</legend>
 			<div class="choices" data-choices></div>
 		</fieldset>
 		<fieldset data-seats hidden>
-			<legend class="row-title">People</legend>
+			<legend class="h4">People</legend>
 			<div class="stepper">
 				<button type="button" class="btn btn-icon" data-step="-1" aria-label="Remove one person">
 					−</button
@@ -25,8 +25,8 @@
 			</div>
 		</fieldset>
 		<fieldset>
-			<legend class="row-title">Billing period</legend>
-			<div class="segmented" role="group" aria-label="Billing period">
+			<legend class="h4">Billing period</legend>
+			<div class="seg" role="group" aria-label="Billing period">
 				<button type="button" data-cycle="monthly" aria-pressed="true">Monthly</button
 				><button type="button" data-cycle="yearly" aria-pressed="false">
 					Yearly, two months free
@@ -42,21 +42,21 @@
 				autocomplete="email"
 				aria-describedby="email-help"
 			/>
-			<p class="helper" id="email-help" data-email-help>
+			<p class="quiet small" id="email-help" data-email-help>
 				Already have an account? Use the same email.
 			</p>
 		</div>
-		<button type="submit" class="btn btn-form">Continue to payment</button>
+		<button type="submit" class="btn btn-lg btn-primary full">Continue to payment</button>
 		<p class="result" role="status" data-signup-result></p>
 	</form>
 	<aside class="summary">
-		<h2 class="card-title">Your order</h2>
+		<h2 class="h3">Your order</h2>
 		<dl data-summary></dl>
 		<p class="total"><span>Due today</span><b data-due></b></p>
-		<p class="helper" data-renews></p>
-		<p class="helper">
-			Canadian dollars. Tax is added at checkout if it applies. You can cancel from the billing
-			page.
+		<p class="quiet small" data-renews></p>
+		<p class="quiet small">
+			You’ll enter your card on Stripe’s secure page. Tax is added at checkout if it applies. You
+			can cancel from the billing page.
 		</p>
 	</aside>
 </section>

@@ -10,14 +10,29 @@ node build.mjs --preview   # dist-preview/  one HTML file, for sharing a draft
 
 Node 22, no packages to install.
 
-| Path         | Page                                            |
-| ------------ | ----------------------------------------------- |
-| `/`          | Landing page                                    |
-| `/pricing`   | Plans, yearly cost, API rates and an estimator  |
-| `/models`    | Models, quick start, API rates                  |
-| `/assistant` | Gumbley, the assistant in development           |
-| `/signup`    | Plan choice and order summary                   |
-| `/billing`   | Plan, usage, card and invoices (sample account) |
+| Path          | Page                                                     |
+| ------------- | -------------------------------------------------------- |
+| `/`           | Landing page with three examples people can change       |
+| `/chat`       | The chat app: files, writing, privacy controls, phone    |
+| `/assistant`  | Gumbley, the assistant in development                    |
+| `/models`     | Models, a chooser and API rates                          |
+| `/developers` | Quick start, cost estimator and key safety               |
+| `/business`   | Team plan and a calculator that uses the visitor's input |
+| `/pricing`    | Plans, yearly cost, API rates and billing questions      |
+| `/signup`     | Plan choice and order summary                            |
+| `/billing`    | Plan, usage, card and invoices (sample account)          |
+
+## Pictures
+
+The 3D scenes are made for this site with Blender from the scripts in `art/`.
+`{{art:name|Alt text}}` in a page places one. To change a scene, edit
+`art/scenes.py`, render it (it needs `pip install bpy numpy pillow`) and export:
+
+```sh
+cd art
+python3 scenes.py 1 32 0 write         # size, samples, threads (0 = all), scenes
+python3 export.py /tmp/art write       # writes assets/art/write.webp
+```
 
 ## Change a price, a plan or a model
 
@@ -30,7 +45,7 @@ prices and terms are final.
 
 ## What isn't connected
 
-- **Payments.** `checkoutUrl` is `null`, so "Continue to payment" says that
+- **Payments.** Stripe is the chosen provider. `checkoutUrl` is `null`, so "Continue to payment" says that
   nothing was charged. Set it to a checkout endpoint and the form goes there with
   `plan`, `cycle`, `seats` and `email`. The endpoint must look up the price
   itself and never trust an amount from the browser.
@@ -42,8 +57,8 @@ prices and terms are final.
 
 Both live on one domain. The proxy needs three rules:
 
-1. `/pricing`, `/models`, `/assistant`, `/signup`, `/billing` and `/_site/` go to
-   this site. None of them is an Open WebUI route.
+1. `/chat`, `/assistant`, `/models`, `/developers`, `/business`, `/pricing`,
+   `/signup`, `/billing` and `/_site/` go to this site. None of them is an Open WebUI route.
 2. `/` goes to this site when the request has no `token` cookie, and to Open
    WebUI when it does. Open WebUI sets that cookie at login, so people who are
    signed in still land in their chats.

@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 #
-# The Gumbley AI product site: landing, pricing, models, assistant, sign-up and
-# billing pages. Static files only, separate from the Open WebUI image, so either
+# The Gumbley AI product site: landing, product, pricing, sign-up and billing
+# pages. Static files only, separate from the Open WebUI image, so either
 # one can be rebuilt or rolled back alone. Build from the repository root:
 #
 #   docker build -f deploy/site.Dockerfile -t gumbley-site .

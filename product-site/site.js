@@ -118,7 +118,7 @@
 					el('span', {
 						textContent: `${whole(p.monthly)} ${p.perSeat ? 'per person a month' : 'a month'}`
 					}),
-					el('span', { className: 'muted', textContent: p.for })
+					el('span', { className: 'quiet', textContent: p.for })
 				);
 			})
 		);
@@ -244,15 +244,6 @@
 	}
 
 	/* ── Models ── */
-	$$('[data-picker]').forEach((box) => {
-		const buttons = $$('[data-pick]', box);
-		buttons.forEach((b) =>
-			b.addEventListener('click', () => {
-				press(buttons, b);
-				$$('[data-panel]', box).forEach((p) => (p.hidden = p.dataset.panel !== b.dataset.pick));
-			})
-		);
-	});
 	const list = $('[data-modelrows]');
 	if (list)
 		list.append(
@@ -263,21 +254,21 @@
 					el(
 						'div',
 						{},
-						el('h2', { className: 'heading', textContent: m.name }),
+						el('h2', { className: 'h2', textContent: m.name }),
 						el('code', { textContent: m.id })
 					),
 					el(
 						'div',
 						{},
-						el('p', { className: 'row-title', textContent: m.line }),
-						el('p', { className: 'muted', textContent: m.body })
+						el('p', { className: 'h4', textContent: m.line }),
+						el('p', { className: 'quiet', textContent: m.body })
 					),
 					el(
 						'div',
 						{ className: 'rate' },
-						el('p', { className: 'row-title', textContent: m.status }),
+						el('p', { className: 'h4', textContent: m.status }),
 						el('p', {
-							className: 'muted',
+							className: 'quiet',
 							textContent:
 								m.input == null
 									? 'No rate set'
@@ -287,6 +278,46 @@
 				)
 			)
 		);
+
+	const chooser = $('[data-chooser]');
+	if (chooser) {
+		const jobs = [
+			[
+				'Write an email',
+				'gumbley-core',
+				'It answers quickly, and a short draft doesn’t need much working out.'
+			],
+			[
+				'Check a contract',
+				'gumbley-reason',
+				'Terms refer to each other, so it helps to have a model that works through them in order.'
+			],
+			[
+				'Fix some code',
+				'gumbley-reason',
+				'It can follow the problem across several steps before it suggests a change.'
+			],
+			[
+				'Sum up a meeting',
+				'gumbley-core',
+				'Paste your notes and ask for decisions and next steps. Speed matters more than depth here.'
+			],
+			[
+				'Handle private files',
+				'gumbley-local',
+				'This one is planned, not ready. Until it is, don’t upload anything you couldn’t send to an outside provider.'
+			]
+		];
+		const buttons = jobs.map(([t]) => el('button', { type: 'button', textContent: t }));
+		const pick = (i) => {
+			press(buttons, buttons[i]);
+			$('[data-choice-name]', chooser).textContent = C.models.find((m) => m.id === jobs[i][1]).name;
+			$('[data-choice-why]', chooser).textContent = jobs[i][2];
+		};
+		buttons.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+		$('[data-chooser-jobs]', chooser).append(...buttons);
+		pick(0);
+	}
 
 	const code = $('[data-code]');
 	if (code) {
@@ -316,89 +347,176 @@
 		});
 	}
 
-	/* ── Home: scripted examples ── */
-	const demo = $('[data-demo]');
-	if (demo) {
-		const p = (t, c = '') => el('p', { textContent: t, className: c });
-		const answer = (...kids) => el('div', { className: 'answer' }, ...kids);
-		const out = (t) => el('div', { className: 'bubble out', textContent: t });
-		const scenes = {
-			reply: [
-				'Gumbley Core',
-				() => [
-					out(
-						'A customer says their mugs arrived chipped. Write a reply that offers a replacement.'
-					),
-					answer(
-						p('Here’s a draft you can edit:'),
-						p(
-							'“Hi Priya, I’m sorry your mugs arrived chipped. We’ll send a new set at no cost, and you don’t need to return the old ones. Is the address on your order still the right one?”'
-						),
-						p('I assumed you don’t want the chipped mugs back. Should I change that?')
-					)
-				]
-			],
-			lease: [
-				'Gumbley Reason',
-				() => [
-					el('div', { className: 'filechip', textContent: 'Lease.pdf' }),
-					out('I want to move out when this ends. When do I have to give notice?'),
-					answer(
-						p('Give written notice by 2 July. Your lease ends on 31 August and asks for 60 days.'),
-						p(
-							'From Lease.pdf, section 14: “The tenant shall give no less than sixty (60) days’ written notice.”',
-							'source'
-						),
-						p('Check your local rules too. They can override what a lease says.')
-					)
-				]
-			],
-			dinner: [
-				'Gumbley Core',
-				() => [
-					out('Plan three dinners for four people. Keep the total under $60.'),
-					answer(
-						el(
-							'table',
-							{},
-							el(
-								'tbody',
-								{},
-								...[
-									['Chickpea curry with rice', '$14'],
-									['Sheet-pan chicken and potatoes', '$24'],
-									['Pasta with greens and beans', '$15'],
-									['Total', '$53']
-								].map(([a, b]) =>
-									el(
-										'tr',
-										{},
-										el('td', { textContent: a }),
-										el('td', { className: 'num', textContent: b })
-									)
-								)
-							)
-						),
-						p('These prices are estimates. Tell me your store and I’ll look for current ones.')
-					)
-				]
-			]
-		};
-		const buttons = $$('[data-demo-pick]', demo);
-		const play = (k) => {
-			const [model, build] = scenes[k];
-			$('[data-demo-model]', demo).textContent = model;
-			const nodes = build();
-			nodes.forEach((n, i) => (n.style.animationDelay = `${i * 180}ms`));
-			$('[data-demo-thread]', demo).replaceChildren(...nodes);
-		};
-		buttons.forEach((b) =>
+	/* ── Home: three scripted jobs that recompute ── */
+	const copyText = async (text) => {
+		try {
+			await navigator.clipboard.writeText(text);
+			return true;
+		} catch {
+			return false;
+		}
+	};
+	const jobs = $('[data-jobs]');
+	if (jobs) {
+		const tabs = $$('[data-job]', jobs);
+		tabs.forEach((b) =>
 			b.addEventListener('click', () => {
-				press(buttons, b);
-				play(b.dataset.demoPick);
+				press(tabs, b);
+				$$('[data-panel]', jobs).forEach((p) => (p.hidden = p.dataset.panel !== b.dataset.job));
 			})
 		);
-		play('reply');
+
+		const letters = {
+			warm: 'Hi Priya, I’m so sorry your mugs arrived chipped. That’s no way to start a morning. We’re packing a new set for you at no cost, and you can keep or recycle the old ones. Is the address on your order still right?',
+			short:
+				'Hi Priya, sorry about the chipped mugs. We’ll send a new set for free, and there’s no need to return the old ones. Is your address still the same?',
+			formal:
+				'Dear Priya, thank you for letting us know that your mugs arrived damaged. We apologize for the inconvenience. We will send a replacement set at no charge, and no return is required. Please confirm your delivery address.'
+		};
+		const letter = $('[data-letter]', jobs);
+		const tones = $$('[data-tone]', jobs);
+		const copy = $('[data-copy-letter]', jobs);
+		const setTone = (b) => {
+			press(tones, b);
+			letter.textContent = letters[b.dataset.tone];
+			copy.textContent = 'Copy reply';
+		};
+		tones.forEach((b) => b.addEventListener('click', () => setTone(b)));
+		copy.addEventListener('click', async () => {
+			copy.textContent = (await copyText(letter.textContent))
+				? 'Copied'
+				: 'Select the text to copy it';
+		});
+		setTone(tones[0]);
+
+		const end = $('#lease-end');
+		const notice = $('[data-notice]', jobs);
+		const drawNotice = () => {
+			const [y, m, d] = end.value.split('-').map(Number);
+			if (!y) return (notice.textContent = 'Choose the date your lease ends.');
+			const by = new Date(y, m - 1, d - 60);
+			notice.textContent =
+				by < today
+					? `The deadline was ${longDate(by)}. Talk to your landlord now.`
+					: `Give written notice by ${longDate(by)}.`;
+		};
+		end.addEventListener('input', drawNotice);
+		drawNotice();
+
+		const eaters = $('#eaters');
+		const budget = $('#budget');
+		const drawDinners = () => {
+			const n = +eaters.value;
+			const max = +budget.value;
+			const meals = [
+				['Chickpea curry with rice', 3.5],
+				['Sheet-pan chicken and potatoes', 6],
+				['Pasta with greens and beans', 3.75]
+			];
+			const total = () => meals.reduce((t, [, c]) => t + c * n, 0);
+			const swaps = [];
+			if (total() > max) {
+				meals[1] = ['Egg fried rice', 2.75];
+				swaps.push('the chicken for egg fried rice');
+			}
+			if (total() > max) {
+				meals[2] = ['Lentil soup and toast', 2.25];
+				swaps.push('the pasta for lentil soup');
+			}
+			$('[data-out=eaters]').textContent = n;
+			$('[data-out=budget]').textContent = whole(max);
+			const row = (a, b, c = '') =>
+				el(
+					'tr',
+					{ className: c },
+					el('td', { textContent: a }),
+					el('td', { className: 'num', textContent: b })
+				);
+			$('[data-dinners]', jobs).replaceChildren(
+				...meals.map(([t, c]) => row(t, cents(c * n))),
+				row('Total', cents(total()), 'sumrow')
+			);
+			const left = max - total();
+			const swapped = swaps.length ? `I swapped ${swaps.join(' and ')}. ` : '';
+			$('[data-dinner-note]', jobs).textContent =
+				left < 0
+					? `${swapped}It’s still ${cents(-left)} over. Try a bigger budget or fewer people.`
+					: `${swapped}${left ? `That leaves ${cents(left)}.` : 'That’s exactly your budget.'} Prices are estimates.`;
+		};
+		[eaters, budget].forEach((i) => i.addEventListener('input', drawDinners));
+		drawDinners();
+	}
+
+	const prompts = $('[data-prompts]');
+	if (prompts) {
+		const lines = {
+			home: [
+				'Turn this list of chores into a plan for Saturday. We have two adults and three hours.',
+				'Explain this insurance letter in plain words and tell me if I have to do anything.',
+				'Write a kind message asking my neighbour to keep their dog in at night.'
+			],
+			work: [
+				'Turn these notes into decisions, owners and deadlines. List anything that has no owner.',
+				'Read this contract and pull out every date, cost and notice period.',
+				'Shorten this update to five sentences for someone who missed the project.'
+			],
+			shop: [
+				'Write a product description from these facts. Don’t add anything I haven’t told you.',
+				'Draft a reply to this two-star review. Apologize once and offer a fix.',
+				'Compare these three supplier quotes in a table, with delivery included.'
+			],
+			school: [
+				'Quiz me on this chapter, one question at a time. Tell me why when I’m wrong.',
+				'Find the weakest argument in my essay. Don’t rewrite it.',
+				'Explain this formula with an example from cooking.'
+			]
+		};
+		const tabs = $$('[data-place]', prompts);
+		const status = $('[data-prompt-status]', prompts);
+		const draw = (b) => {
+			press(tabs, b);
+			status.textContent = '';
+			$('[data-prompt-list]', prompts).replaceChildren(
+				...lines[b.dataset.place].map((t) => {
+					const c = el('button', { type: 'button', className: 'btn', textContent: 'Copy' });
+					c.setAttribute('aria-label', `Copy: ${t}`);
+					c.addEventListener('click', async () => {
+						const ok = await copyText(t);
+						$$('button', c.closest('ul')).forEach((x) => (x.textContent = 'Copy'));
+						if (ok) c.textContent = 'Copied';
+						status.textContent = ok
+							? 'Copied. Paste it into a new chat.'
+							: 'Your browser blocked copying. Select the text instead.';
+					});
+					return el('li', {}, el('span', { textContent: t }), c);
+				})
+			);
+		};
+		tabs.forEach((b) => b.addEventListener('click', () => draw(b)));
+		draw(tabs[0]);
+	}
+
+	/* ── Business: the visitor's own numbers ── */
+	const worth = $('[data-worth]');
+	if (worth) {
+		const get = (id) => +$(id, worth).value;
+		const draw = () => {
+			const n = get('#w-people');
+			const mins = get('#w-min');
+			const rate = get('#w-rate');
+			const value = ((n * mins) / 60) * rate * (52 / 12);
+			const cost = plan('team').monthly * n;
+			$('[data-out=w-people]').textContent = n;
+			$('[data-out=w-min]').textContent = mins;
+			$('[data-out=w-rate]').textContent = whole(rate);
+			$('[data-w-value]').textContent = `${cents(value)} a month`;
+			$('[data-w-cost]').textContent = `${cents(cost)} a month`;
+			$('[data-w-label]').textContent =
+				value >= cost ? 'Worth more than it costs by' : 'Costs more than it saves by';
+			$('[data-w-net]').textContent = cents(Math.abs(value - cost));
+		};
+		worth.addEventListener('input', draw);
+		draw();
 	}
 
 	/* ── Assistant: the approval step ── */
@@ -431,25 +549,6 @@
 				draft.disabled = true;
 				again.focus();
 			})
-		);
-	}
-
-	/* ── Gumbley looks toward the pointer ── */
-	if (matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover)').matches) {
-		const drops = $$('.gumbley').map((d) => [d, $('.eyes', d)]);
-		addEventListener(
-			'pointermove',
-			(e) =>
-				drops.forEach(([d, eyes]) => {
-					const r = d.getBoundingClientRect();
-					if (!r.width) return;
-					const x = e.clientX - (r.left + r.width / 2);
-					const y = e.clientY - (r.top + r.height / 2);
-					const len = Math.hypot(x, y) || 1;
-					const reach = Math.min(9, len / 24);
-					eyes.style.transform = `translate(${(x / len) * reach}px,${(y / len) * reach}px)`;
-				}),
-			{ passive: true }
 		);
 	}
 

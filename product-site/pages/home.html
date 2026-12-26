@@ -1,183 +1,238 @@
-<section class="hero container">
-	<h1 class="display">Hand off the busywork.<br />Keep the final say.</h1>
-	<p class="lead">
-		Gumbley AI is one app for chat, documents and research. Ask in plain words, check the answer,
-		and use it your way.
-	</p>
-	<div class="actions">
-		<a class="btn btn-lg btn-primary" href="{{url:pricing}}">See plans</a
-		><a class="btn btn-lg" href="{{url:models}}">Explore the API</a>
+<section class="hero">
+	<div class="wrap hero-copy">
+		<h1 class="h0">Hand it to Gumbley</h1>
+		<p class="lead">
+			Gumbley AI writes the reply, reads the contract and plans the week. You check the work before
+			you use it.
+		</p>
+		<div class="actions">
+			<a class="btn btn-lg btn-primary" href="{{url:signup}}">Get started</a
+			><a class="btn btn-lg" href="{{url:chat}}">See how chat works</a>
+		</div>
 	</div>
+	<div class="hero-art">
+		{{art:hero|A pile of letters, bills and groceries on the left. Three green gumdrop helpers read,
+		carry and write in the middle. On the right, one waits beside a big green approve
+		button.}}{{art:herom|A green gumdrop helper beside a big green approve button, with letters and
+		groceries around it.}}
+	</div>
+	<ol class="wrap hero-steps">
+		<li><b>You hand over the pile</b><span>A question, a file or a half-formed idea.</span></li>
+		<li>
+			<b>Gumbley does the legwork</b
+			><span>It drafts, reads, compares and works out the numbers.</span>
+		</li>
+		<li><b>You give the OK</b><span>Change it, ask again, or use it as it is.</span></li>
+	</ol>
+</section>
 
-	<div class="stage" data-demo>
-		{{include:gumbley}}
-		<div class="window">
-			<div class="window-top">
-				<span class="modelname" data-demo-model>Gumbley Core</span
-				><span class="caption muted">Scripted example</span>
+<section class="wrap block" data-jobs>
+	<div class="head">
+		<h2 class="h1">Try three small jobs</h2>
+		<p class="lead">These are scripted examples. The controls really work, so change something.</p>
+	</div>
+	<div class="tabs" role="group" aria-label="Choose a job">
+		<button type="button" data-job="write" aria-pressed="true">Write a reply</button
+		><button type="button" data-job="read" aria-pressed="false">Read a lease</button
+		><button type="button" data-job="plan" aria-pressed="false">Plan dinners</button>
+	</div>
+	<div class="job blush" data-panel="write">
+		<div class="job-art">
+			{{art:write|A gumdrop helper writing on a large sheet with a yellow pencil}}
+		</div>
+		<div class="sheet">
+			<p class="ask">A customer’s mugs arrived chipped. Offer a replacement.</p>
+			<div class="seg" role="group" aria-label="Tone">
+				<button type="button" data-tone="warm" aria-pressed="true">Warm</button
+				><button type="button" data-tone="short" aria-pressed="false">Short</button
+				><button type="button" data-tone="formal" aria-pressed="false">Formal</button>
 			</div>
-			<div class="thread" data-demo-thread aria-live="polite"></div>
-			<div class="tries" role="group" aria-label="Try an example">
-				<button type="button" class="btn" data-demo-pick="reply" aria-pressed="true">
-					Reply to a customer
-				</button>
-				<button type="button" class="btn" data-demo-pick="lease" aria-pressed="false">
-					Check a lease
-				</button>
-				<button type="button" class="btn" data-demo-pick="dinner" aria-pressed="false">
-					Plan three dinners
-				</button>
+			<p class="letter" data-letter aria-live="polite"></p>
+			<button type="button" class="btn" data-copy-letter>Copy reply</button>
+		</div>
+	</div>
+	<div class="job butter" data-panel="read" hidden>
+		<div class="job-art">
+			{{art:read|A gumdrop helper reading a document through a magnifying glass}}
+		</div>
+		<div class="sheet">
+			<p class="ask">When do I have to tell my landlord I’m leaving?</p>
+			<div class="field">
+				<label for="lease-end">Your lease ends on</label
+				><input class="input" id="lease-end" type="date" value="2027-08-31" />
 			</div>
+			<p class="big-answer" data-notice aria-live="polite"></p>
+			<blockquote>
+				“The tenant shall give no less than <mark>sixty (60) days’ written notice</mark>.”<cite
+					>Lease.pdf, section 14</cite
+				>
+			</blockquote>
+			<p class="quiet small">Local rules can override a lease, so check those too.</p>
+		</div>
+	</div>
+	<div class="job sky" data-panel="plan" hidden>
+		<div class="job-art">{{art:plan|A gumdrop helper with a bag of groceries and a calendar}}</div>
+		<div class="sheet">
+			<p class="ask">Plan three dinners and stay inside my budget.</p>
+			<div class="pair">
+				<label class="range"
+					><span>People <output data-out="eaters"></output></span
+					><input type="range" id="eaters" min="1" max="8" value="4" /></label
+				><label class="range"
+					><span>Budget <output data-out="budget"></output></span
+					><input type="range" id="budget" min="20" max="140" step="5" value="60"
+				/></label>
+			</div>
+			<table class="plain">
+				<tbody data-dinners></tbody>
+			</table>
+			<p data-dinner-note aria-live="polite"></p>
 		</div>
 	</div>
 </section>
 
-<section class="section band">
-	<div class="container feature">
-		<div class="art paper-art" aria-hidden="true">
-			<div class="paper">
-				<b>Supplier agreement</b><i></i><i></i><i class="s"></i>
-				<p><mark>Either party may end this agreement with 30 days’ written notice.</mark></p>
-				<i></i><i class="s"></i>
-			</div>
-			<div class="bubble out">Can I leave this early?</div>
-			<div class="bubble">Yes, with 30 days’ written notice. It’s in section 9.</div>
+<section class="wrap block" data-prompts>
+	<div class="head">
+		<h2 class="h1">What will you hand over first?</h2>
+		<p class="lead">Pick a line, copy it and paste it into a chat.</p>
+	</div>
+	<div class="tabs" role="group" aria-label="Where you need help">
+		<button type="button" data-place="home" aria-pressed="true">At home</button
+		><button type="button" data-place="work" aria-pressed="false">At work</button
+		><button type="button" data-place="shop" aria-pressed="false">In a shop</button
+		><button type="button" data-place="school" aria-pressed="false">In class</button>
+	</div>
+	<ul class="prompts" data-prompt-list></ul>
+	<p class="quiet small" role="status" data-prompt-status></p>
+</section>
+
+<section class="wrap block">
+	<div class="panel stone">
+		<div class="head">
+			<h2 class="h1">Three helpers, three strengths</h2>
+			<p class="lead">Choose a model for each chat, and switch when the job changes.</p>
+		</div>
+		{{include:models}}
+		<p class="after"><a class="link" href="{{url:models}}">Find the right model</a></p>
+	</div>
+</section>
+
+<section class="wrap block split">
+	<div>
+		<h2 class="h1">One chat, with your things in it</h2>
+		<p class="lead">
+			Bring the file, the link and the half-written note. You won’t need a separate tool for each.
+		</p>
+		<a class="link" href="{{url:chat}}">Look inside the chat app</a>
+	</div>
+	<dl class="facts">
+		<div>
+			<dt>Files</dt>
+			<dd>Upload a PDF or a spreadsheet and ask about it in plain words.</dd>
 		</div>
 		<div>
-			<h2 class="heading">Ask your files a question</h2>
+			<dt>Web search</dt>
+			<dd>Get an answer with links to the pages it came from.</dd>
+		</div>
+		<div>
+			<dt>Notes and knowledge</dt>
+			<dd>Keep the documents you use often, ready for any chat.</dd>
+		</div>
+		<div>
+			<dt>Memory you can edit</dt>
+			<dd>See what it has saved about you. Change it, or turn it off.</dd>
+		</div>
+	</dl>
+</section>
+
+<section class="stage-green">
+	<div class="wrap stage-in">
+		<div>
+			<h2 class="h0">Next, Gumbley runs the errand</h2>
 			<p class="lead">
-				Upload a contract, a manual or a messy set of notes and ask what you need to know. Answers
-				point back to the file, so you can read the original line before you rely on it.
+				We’re building an assistant that takes on whole tasks. It stops at the button and waits for
+				you.
 			</p>
+			<a class="btn btn-lg btn-white" href="{{url:assistant}}">Meet the assistant</a>
 		</div>
+		{{art:approve|A large gumdrop helper resting a hand near a big green approve button}}
 	</div>
 </section>
 
-<section class="section">
-	<div class="container feature flip">
-		<div>{{include:modelTabs}}</div>
+<section class="wrap block">
+	<div class="panel mint side">
 		<div>
-			<h2 class="heading">Pick the right model for the job</h2>
+			<h2 class="h1">Bring everyone along</h2>
+			<p class="lead">Give your team the same helpers, the same documents and one bill.</p>
+			<a class="link" href="{{url:business}}">See Gumbley AI for business</a>
+		</div>
+		{{art:team|Four gumdrop helpers gathered around shared papers}}
+	</div>
+</section>
+
+<section class="wrap block">
+	<div class="panel night side">
+		<div>
+			<h2 class="h1">Plug it into your software</h2>
 			<p class="lead">
-				Some questions need a fast answer. Others need a careful one. You choose the model in each
-				chat and can switch partway through.
+				The API follows the OpenAI chat format. Change the address, the key and the model name.
 			</p>
-			<a class="link-arrow" href="{{url:models}}">Compare the models</a>
+			<pre
+				class="code"
+				tabindex="0"
+				aria-label="Settings for the OpenAI Python library"
+			><code>client = OpenAI(
+    base_url="https://gumbley.ai/api",
+    api_key=os.environ["GUMBLEY_KEY"],
+)</code></pre>
+			<a class="link" href="{{url:developers}}">Send your first request</a>
 		</div>
+		{{art:api|A gumdrop helper plugging a yellow cable into a laptop}}
 	</div>
 </section>
 
-<section class="field">
-	<div class="container field-in">
-		<div>
-			<h2 class="display">Meet Gumbley</h2>
-			<p class="lead">
-				We’re building a personal assistant that takes on whole tasks, then stops and asks before
-				anything leaves your hands.
-			</p>
-			<a class="btn btn-lg btn-light" href="{{url:assistant}}">See what it will do</a>
-		</div>
-		{{include:gumbley}}
+<section class="wrap block" id="plans">
+	<div class="head">
+		<h2 class="h1">Pick a size</h2>
+		<p class="lead">
+			Prices are in Canadian dollars. Pay for a year and you’re charged for ten months.
+		</p>
 	</div>
+	{{include:planPanel}}
+	<p class="after"><a class="link" href="{{url:pricing}}">See yearly costs and API rates</a></p>
 </section>
 
-<section class="section">
-	<div class="container feature api">
-		<div>
-			<h2 class="heading">Put it inside your own software</h2>
-			<p class="lead">
-				The API follows the OpenAI chat format, so most existing code needs a new address, a new key
-				and a model name.
-			</p>
-			<a class="link-arrow" href="{{url:models}}">Read the quick start</a>
-		</div>
-		<pre
-			class="code"
-			tabindex="0"
-			aria-label="Example API request"
-		><code>curl https://gumbley.ai/api/chat/completions \
-  -H "Authorization: Bearer $GUMBLEY_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "gumbley-core",
-    "messages": [{
-      "role": "user",
-      "content": "Sort this ticket: billing or repair?"
-    }]
-  }'</code></pre>
-	</div>
-</section>
-
-<section class="section band">
-	<div class="container split">
-		<div>
-			<h2 class="heading">You decide what stays</h2>
-			<p class="lead">
-				Your chats are yours to manage. The controls sit in the app, next to the work.
-			</p>
-		</div>
-		<dl class="facts">
-			<div>
-				<dt>Delete or export a chat</dt>
-				<dd>Remove one conversation, or take a copy with you.</dd>
-			</div>
-			<div>
-				<dt>Use a temporary chat</dt>
-				<dd>It isn’t added to your history.</dd>
-			</div>
-			<div>
-				<dt>Check what it remembers</dt>
-				<dd>Read, edit or turn off saved memories in settings.</dd>
-			</div>
-			<div>
-				<dt>Use one account</dt>
-				<dd>You log in with the same Gumbley account you use for our other services.</dd>
-			</div>
-		</dl>
-	</div>
-</section>
-
-<section class="section">
-	<div class="container split">
-		<div>
-			<h2 class="heading">Three plans, priced by the month</h2>
-			<p class="lead">In Canadian dollars. Pay for a year and you’re charged for ten months.</p>
-			<a class="link-arrow" href="{{url:pricing}}">Compare everything</a>
-		</div>
-		<div class="planlines">{{include:planLines}}</div>
-	</div>
-</section>
-
-<section class="section band">
-	<div class="container narrow">
-		<h2 class="heading">Before you sign up</h2>
-		<details class="accordion">
+<section class="wrap block split">
+	<h2 class="h1">Fair questions</h2>
+	<div>
+		<details class="qa">
 			<summary>Can it get things wrong?</summary>
-			<div>
+			<p>
 				Yes. Check names, dates, figures and anything legal or medical before you act on an answer.
-			</div>
+			</p>
 		</details>
-		<details class="accordion">
+		<details class="qa">
+			<summary>Will it send things without asking?</summary>
+			<p>
+				No. The chat app gives you text to use yourself. The assistant we’re building will wait for
+				your approval before anything goes out.
+			</p>
+		</details>
+		<details class="qa">
 			<summary>Can I change plans later?</summary>
-			<div>Yes. You’ll be able to move up, move down or cancel from the billing page.</div>
+			<p>Yes. You’ll be able to move up, move down or cancel from the billing page.</p>
 		</details>
-		<details class="accordion">
+		<details class="qa">
 			<summary>Is the API included?</summary>
-			<div>
+			<p>
 				API access comes with Plus and Team. What you use is billed separately, per million tokens.
-			</div>
-		</details>
-		<details class="accordion">
-			<summary>Can I buy the Gumbley assistant today?</summary>
-			<div>Not yet. It’s in development, and it will be sold separately from the chat plans.</div>
+			</p>
 		</details>
 	</div>
 </section>
 
-<section class="closing-block container">
-	<h2 class="closing">Start with one task you’d rather not do</h2>
-	<div class="actions">
-		<a class="btn btn-lg btn-primary" href="{{url:signup}}">Choose a plan</a
-		><a class="btn btn-lg" href="{{login}}">Log in</a>
-	</div>
+<section class="finale">
+	<h2 class="h0">What’s at the top of your pile?</h2>
+	<a class="btn btn-lg btn-primary" href="{{url:signup}}">Get started</a>{{art:row|Seven gumdrop
+	helpers of different sizes in a row, some of them waving}}
 </section>

@@ -1,84 +1,97 @@
-<section class="field tall">
-	<div class="container field-in">
+<section class="stage-green first">
+	<div class="wrap stage-in">
 		<div>
-			<h1 class="display">Gumbley does the legwork and checks with you</h1>
+			<h1 class="h0">It does the errand. You press the button.</h1>
 			<p class="lead">
-				A personal assistant for the jobs that take ten small steps. It’s in development and not on
-				sale yet.
+				Gumbley is a personal assistant for jobs with ten small steps. It’s in development and not
+				on sale yet.
 			</p>
-			<a class="btn btn-lg btn-light" href="mailto:{{email}}?subject=Gumbley%20assistant"
+			<a class="btn btn-lg btn-white" href="mailto:{{email}}?subject=Gumbley%20assistant"
 				>Ask about early access</a
 			>
-			<p class="small field-note">Or write to {{email}}</p>
+			<p class="small">Or write to {{email}}</p>
 		</div>
-		{{include:gumbley}}
+		{{art:approve!|A large gumdrop helper beside a big green approve button}}
 	</div>
 </section>
 
-<section class="section">
-	<div class="container split wide-right">
-		<div>
-			<h2 class="heading">It stops where it matters</h2>
-			<p class="lead">
-				Try the approval step. Gumbley prepares the work, shows you what it’s about to do, and
-				waits.
-			</p>
-		</div>
-		<div class="approval" data-approval>
-			<div class="window-top">
-				<b>Move Friday’s dentist visit</b><span class="caption muted">Concept, not live</span>
-			</div>
-			<ol class="tasklist">
-				<li class="done">Found the appointment: Friday, 2:30 pm</li>
-				<li class="done">Checked your calendar: Tuesday morning is free</li>
-				<li class="done">Wrote a message to the clinic</li>
-			</ol>
-			<div class="field">
-				<label for="draft">Message to the clinic</label
-				><textarea class="input" id="draft" rows="4">
+<section class="wrap block split">
+	<div>
+		<h2 class="h1">Try the button</h2>
+		<p class="lead">Here’s how a task should end. Edit the message if you like, then decide.</p>
+	</div>
+	<div class="sheet lift" data-approval>
+		<p class="chat-top"><b>Move Friday’s dentist visit</b><span>Concept, not live</span></p>
+		<ul class="ticks">
+			<li>Found the appointment: Friday, 2:30 pm</li>
+			<li>Checked your calendar: Tuesday morning is free</li>
+			<li>Wrote a message to the clinic</li>
+		</ul>
+		<div class="field">
+			<label for="draft">Message to the clinic</label
+			><textarea class="input" id="draft" rows="4">
 Hello, could I move my Friday 2:30 pm visit to Tuesday morning? Any time before noon works. Thank you.</textarea>
-			</div>
-			<div class="actions start" data-approval-actions>
-				<button type="button" class="btn btn-lg btn-primary" data-approve="yes">
-					Approve message</button
-				><button type="button" class="btn btn-lg" data-approve="no">Don’t send</button>
-			</div>
-			<p class="result" data-approval-result role="status"></p>
 		</div>
+		<div class="actions start" data-approval-actions>
+			<button type="button" class="btn btn-lg btn-primary" data-approve="yes">
+				Approve message</button
+			><button type="button" class="btn btn-lg" data-approve="no">Don’t send</button>
+		</div>
+		<div class="result" data-approval-result role="status"></div>
 	</div>
 </section>
 
-<section class="section band">
-	<div class="container split">
-		<div>
-			<h2 class="heading">What we’re building toward</h2>
-			<p class="lead">These are plans, so details may change before launch.</p>
-		</div>
-		<dl class="facts">
-			<div>
-				<dt>Whole tasks</dt>
-				<dd>
-					Give it a goal, like booking a repair or collecting quotes, and it works through the
-					steps.
-				</dd>
-			</div>
-			<div>
-				<dt>Your say on every send</dt>
-				<dd>Messages, bookings and payments wait for your approval.</dd>
-			</div>
-			<div>
-				<dt>A clear record</dt>
-				<dd>See what it did, what it used and what it still needs from you.</dd>
-			</div>
-			<div>
-				<dt>Limits you set</dt>
-				<dd>Choose which accounts it can reach, and disconnect any of them.</dd>
-			</div>
-		</dl>
+<section class="wrap block">
+	<div class="head">
+		<h2 class="h1">Errands we’re designing for</h2>
+		<p class="lead">These are plans, and details may change before launch.</p>
 	</div>
+	<ul class="errands">
+		<li class="blush">
+			<b>Reschedule something</b
+			><span>Find the booking, check your calendar, draft the message.</span>
+		</li>
+		<li class="butter">
+			<b>Collect three quotes</b
+			><span>Write to each company and line up the answers in one table.</span>
+		</li>
+		<li class="sky">
+			<b>Keep the house stocked</b
+			><span>Notice what’s due, build the order and wait for your OK.</span>
+		</li>
+		<li class="mint">
+			<b>Chase what’s owed</b><span>Spot the late invoice and prepare a polite reminder.</span>
+		</li>
+	</ul>
 </section>
-<section class="closing-block container">
-	<h2 class="closing">The chat app is where it starts</h2>
-	<p class="lead">Gumbley will use the same account and the same models.</p>
-	<div class="actions"><a class="btn btn-lg btn-primary" href="{{url:pricing}}">See plans</a></div>
+
+<section class="wrap block split">
+	<div>
+		<h2 class="h1">The rules it will follow</h2>
+		<p class="lead">An assistant is only useful if you can leave it alone for an hour.</p>
+	</div>
+	<dl class="facts">
+		<div>
+			<dt>Ask before anything leaves</dt>
+			<dd>Messages, bookings and payments wait for your approval.</dd>
+		</div>
+		<div>
+			<dt>Show the work</dt>
+			<dd>Every step it took stays on a list you can open.</dd>
+		</div>
+		<div>
+			<dt>Stay inside the fence</dt>
+			<dd>You choose which accounts it can reach, and you can disconnect any of them.</dd>
+		</div>
+		<div>
+			<dt>Say “I’m not sure”</dt>
+			<dd>When it has to guess, it tells you and asks one question.</dd>
+		</div>
+	</dl>
+</section>
+<section class="finale">
+	<h2 class="h0">Meet the rest of the family today</h2>
+	<p class="lead">The chat app uses the same account.</p>
+	<a class="btn btn-lg btn-primary" href="{{url:chat}}">See the chat app</a>{{art:row|Seven gumdrop
+	helpers in a row}}
 </section>

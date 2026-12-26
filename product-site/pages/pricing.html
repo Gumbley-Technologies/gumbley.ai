@@ -1,135 +1,75 @@
-<section class="container pagehead">
-	<h1 class="title">Choose how you’ll use it</h1>
-	<p class="lead">
-		Every plan includes the chat app on your computer and phone. Prices are in Canadian dollars.
-	</p>
-	<div class="segmented" role="group" aria-label="Billing period">
+<section class="wrap pagehero center">
+	<h1 class="h0">Pick a size</h1>
+	<p class="lead">Change or cancel when you need to. Prices are in Canadian dollars.</p>
+	<div class="seg" role="group" aria-label="Billing period">
 		<button type="button" data-cycle="monthly" aria-pressed="true">Monthly</button
 		><button type="button" data-cycle="yearly" aria-pressed="false">Yearly, two months free</button>
 	</div>
 </section>
-<section class="container">
+<section class="wrap">
 	{{include:planPanel}}
-	<p class="helper center" data-cycle-note>
+	<p class="quiet small center" data-cycle-note>
 		Billed every month. Tax is added at checkout if it applies.
 	</p>
 </section>
-
-<section class="section">
-	<div class="container split">
-		<div>
-			<h2 class="heading">What a year costs</h2>
-			<p class="lead">
-				Set the number of people to see the full bill, not only the monthly figure.
-			</p>
+<section class="wrap block split">
+	<div>
+		<h2 class="h1">What a year costs</h2>
+		<p class="lead">Set the number of people to see the whole bill.</p>
+	</div>
+	<div class="calc">
+		<label class="range"
+			><span>People <output data-out="people">4</output></span
+			><input type="range" id="people" min="1" max="25" value="4"
+		/></label>
+		<div class="tablebox">
+			<table>
+				<thead>
+					<tr>
+						<th>Plan</th>
+						<th class="num">Paid monthly</th>
+						<th class="num">Paid yearly</th>
+					</tr>
+				</thead>
+				<tbody data-year-rows></tbody>
+			</table>
 		</div>
-		<div class="calc" data-yearcalc>
-			<label class="range"
-				><span>People <output data-out="people">4</output></span
-				><input type="range" id="people" min="1" max="25" value="4"
-			/></label>
-			<div class="table-wrap">
-				<table>
-					<thead>
-						<tr>
-							<th>Plan</th>
-							<th class="num">Paid monthly</th>
-							<th class="num">Paid yearly</th>
-						</tr>
-					</thead>
-					<tbody data-year-rows></tbody>
-				</table>
-			</div>
-			<p class="helper">For one person, compare Personal and Plus. Team starts at two people.</p>
-		</div>
+		<p class="quiet small">Team starts at two people.</p>
 	</div>
 </section>
-
-<section class="section band">
-	<div class="container split">
-		<div>
-			<h2 class="heading">API rates</h2>
-			<p class="lead">
-				You pay for what goes in and what comes out. There’s no charge when nothing runs.
-			</p>
-		</div>
-		<div>
-			{{include:rates}}
-			<div class="calc" data-apicalc>
-				<div class="field-row">
-					<div class="field">
-						<label for="api-model">Model</label
-						><select class="input" id="api-model"></select>
-					</div>
-					<div class="field">
-						<label for="api-req">Requests a month</label
-						><input
-							class="input"
-							id="api-req"
-							type="number"
-							inputmode="numeric"
-							min="0"
-							value="10000"
-						/>
-					</div>
-				</div>
-				<div class="field-row">
-					<div class="field">
-						<label for="api-in">Input tokens per request</label
-						><input
-							class="input"
-							id="api-in"
-							type="number"
-							inputmode="numeric"
-							min="0"
-							value="800"
-						/>
-					</div>
-					<div class="field">
-						<label for="api-out">Output tokens per request</label
-						><input
-							class="input"
-							id="api-out"
-							type="number"
-							inputmode="numeric"
-							min="0"
-							value="300"
-						/>
-					</div>
-				</div>
-				<p class="total" aria-live="polite">
-					<span>Estimated cost a month</span><b data-api-total></b>
-				</p>
-			</div>
-		</div>
+<section class="wrap block split">
+	<div>
+		<h2 class="h1">API rates</h2>
+		<p class="lead">For your own software. It’s added to a Plus or Team bill.</p>
+		<a class="link" href="{{url:developers}}">Estimate your cost</a>
 	</div>
+	<div>{{include:rates}}</div>
 </section>
-
-<section class="section">
-	<div class="container narrow">
-		<h2 class="heading">Billing questions</h2>
-		<details class="accordion">
-			<summary>What happens when I reach my message limit?</summary>
-			<div>
+<section class="wrap block split">
+	<h2 class="h1">About the bill</h2>
+	<div>
+		<details class="qa">
+			<summary>What happens at my message limit?</summary>
+			<p>
 				Chat pauses until your next billing date, unless you move to a larger plan. You won’t be
 				charged extra without choosing it.
-			</div>
+			</p>
 		</details>
-		<details class="accordion">
+		<details class="qa">
 			<summary>How does yearly billing work?</summary>
-			<div>
-				You pay for ten months and get twelve. The plan renews once a year until you cancel.
-			</div>
+			<p>You pay for ten months and get twelve. The plan renews once a year until you cancel.</p>
 		</details>
-		<details class="accordion">
+		<details class="qa">
 			<summary>Can I add people to Team later?</summary>
-			<div>Yes. New people are charged for the days left in the current period.</div>
+			<p>Yes. New people are charged for the days left in the current period.</p>
 		</details>
-		<details class="accordion">
+		<details class="qa">
 			<summary>How do I cancel?</summary>
-			<div>
-				From the billing page. You keep the plan until the end of the period you’ve paid for.
-			</div>
+			<p>From the billing page. You keep the plan until the end of the period you’ve paid for.</p>
+		</details>
+		<details class="qa">
+			<summary>Who handles my card?</summary>
+			<p>Stripe. You’ll type your card number on their page, not ours.</p>
 		</details>
 	</div>
 </section>
