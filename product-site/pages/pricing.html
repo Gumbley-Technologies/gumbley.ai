@@ -1,34 +1,135 @@
-<section class="container pagehead"><h1 class="title">Choose how you’ll use it</h1><p class="lead">Every plan includes the chat app on your computer and phone. Prices are in Canadian dollars.</p>
-	<div class="segmented" role="group" aria-label="Billing period"><button type="button" data-cycle="monthly" aria-pressed="true">Monthly</button><button type="button" data-cycle="yearly" aria-pressed="false">Yearly, two months free</button></div>
-</section>
-<section class="container">{{include:planPanel}}<p class="helper center" data-cycle-note>Billed every month. Tax is added at checkout if it applies.</p></section>
-
-<section class="section"><div class="container split">
-	<div><h2 class="heading">What a year costs</h2><p class="lead">Set the number of people to see the full bill, not only the monthly figure.</p></div>
-	<div class="calc" data-yearcalc>
-		<label class="range"><span>People <output data-out="people">4</output></span><input type="range" id="people" min="1" max="25" value="4"></label>
-		<div class="table-wrap"><table><thead><tr><th>Plan</th><th class="num">Paid monthly</th><th class="num">Paid yearly</th></tr></thead><tbody data-year-rows></tbody></table></div>
-		<p class="helper">For one person, compare Personal and Plus. Team starts at two people.</p>
+<section class="container pagehead">
+	<h1 class="title">Choose how you’ll use it</h1>
+	<p class="lead">
+		Every plan includes the chat app on your computer and phone. Prices are in Canadian dollars.
+	</p>
+	<div class="segmented" role="group" aria-label="Billing period">
+		<button type="button" data-cycle="monthly" aria-pressed="true">Monthly</button
+		><button type="button" data-cycle="yearly" aria-pressed="false">Yearly, two months free</button>
 	</div>
-</div></section>
+</section>
+<section class="container">
+	{{include:planPanel}}
+	<p class="helper center" data-cycle-note>
+		Billed every month. Tax is added at checkout if it applies.
+	</p>
+</section>
 
-<section class="section band"><div class="container split">
-	<div><h2 class="heading">API rates</h2><p class="lead">You pay for what goes in and what comes out. There’s no charge when nothing runs.</p></div>
-	<div>{{include:rates}}
-		<div class="calc" data-apicalc>
-			<div class="field-row"><div class="field"><label for="api-model">Model</label><select class="input" id="api-model"></select></div>
-			<div class="field"><label for="api-req">Requests a month</label><input class="input" id="api-req" type="number" inputmode="numeric" min="0" value="10000"></div></div>
-			<div class="field-row"><div class="field"><label for="api-in">Input tokens per request</label><input class="input" id="api-in" type="number" inputmode="numeric" min="0" value="800"></div>
-			<div class="field"><label for="api-out">Output tokens per request</label><input class="input" id="api-out" type="number" inputmode="numeric" min="0" value="300"></div></div>
-			<p class="total" aria-live="polite"><span>Estimated cost a month</span><b data-api-total></b></p>
+<section class="section">
+	<div class="container split">
+		<div>
+			<h2 class="heading">What a year costs</h2>
+			<p class="lead">
+				Set the number of people to see the full bill, not only the monthly figure.
+			</p>
+		</div>
+		<div class="calc" data-yearcalc>
+			<label class="range"
+				><span>People <output data-out="people">4</output></span
+				><input type="range" id="people" min="1" max="25" value="4"
+			/></label>
+			<div class="table-wrap">
+				<table>
+					<thead>
+						<tr>
+							<th>Plan</th>
+							<th class="num">Paid monthly</th>
+							<th class="num">Paid yearly</th>
+						</tr>
+					</thead>
+					<tbody data-year-rows></tbody>
+				</table>
+			</div>
+			<p class="helper">For one person, compare Personal and Plus. Team starts at two people.</p>
 		</div>
 	</div>
-</div></section>
+</section>
 
-<section class="section"><div class="container narrow">
-	<h2 class="heading">Billing questions</h2>
-	<details class="accordion"><summary>What happens when I reach my message limit?</summary><div>Chat pauses until your next billing date, unless you move to a larger plan. You won’t be charged extra without choosing it.</div></details>
-	<details class="accordion"><summary>How does yearly billing work?</summary><div>You pay for ten months and get twelve. The plan renews once a year until you cancel.</div></details>
-	<details class="accordion"><summary>Can I add people to Team later?</summary><div>Yes. New people are charged for the days left in the current period.</div></details>
-	<details class="accordion"><summary>How do I cancel?</summary><div>From the billing page. You keep the plan until the end of the period you’ve paid for.</div></details>
-</div></section>
+<section class="section band">
+	<div class="container split">
+		<div>
+			<h2 class="heading">API rates</h2>
+			<p class="lead">
+				You pay for what goes in and what comes out. There’s no charge when nothing runs.
+			</p>
+		</div>
+		<div>
+			{{include:rates}}
+			<div class="calc" data-apicalc>
+				<div class="field-row">
+					<div class="field">
+						<label for="api-model">Model</label
+						><select class="input" id="api-model"></select>
+					</div>
+					<div class="field">
+						<label for="api-req">Requests a month</label
+						><input
+							class="input"
+							id="api-req"
+							type="number"
+							inputmode="numeric"
+							min="0"
+							value="10000"
+						/>
+					</div>
+				</div>
+				<div class="field-row">
+					<div class="field">
+						<label for="api-in">Input tokens per request</label
+						><input
+							class="input"
+							id="api-in"
+							type="number"
+							inputmode="numeric"
+							min="0"
+							value="800"
+						/>
+					</div>
+					<div class="field">
+						<label for="api-out">Output tokens per request</label
+						><input
+							class="input"
+							id="api-out"
+							type="number"
+							inputmode="numeric"
+							min="0"
+							value="300"
+						/>
+					</div>
+				</div>
+				<p class="total" aria-live="polite">
+					<span>Estimated cost a month</span><b data-api-total></b>
+				</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="section">
+	<div class="container narrow">
+		<h2 class="heading">Billing questions</h2>
+		<details class="accordion">
+			<summary>What happens when I reach my message limit?</summary>
+			<div>
+				Chat pauses until your next billing date, unless you move to a larger plan. You won’t be
+				charged extra without choosing it.
+			</div>
+		</details>
+		<details class="accordion">
+			<summary>How does yearly billing work?</summary>
+			<div>
+				You pay for ten months and get twelve. The plan renews once a year until you cancel.
+			</div>
+		</details>
+		<details class="accordion">
+			<summary>Can I add people to Team later?</summary>
+			<div>Yes. New people are charged for the days left in the current period.</div>
+		</details>
+		<details class="accordion">
+			<summary>How do I cancel?</summary>
+			<div>
+				From the billing page. You keep the plan until the end of the period you’ve paid for.
+			</div>
+		</details>
+	</div>
+</section>

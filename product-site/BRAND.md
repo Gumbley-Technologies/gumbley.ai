@@ -22,14 +22,14 @@ one object.
 
 ## Colour
 
-| Role | Light | Dark |
-|---|---|---|
-| Page | `#FCFCFC` | `#151816` |
-| Band | `#F2F5F3` | `#202421` |
-| Text | `#101312` | `#FFFFFF` |
-| Quiet text | `#5F6663` | `#A3ABA6` |
-| Main button | `#0A7A3B` | `#0C8240` |
-| Link | `#0A7A3B` | `#58D387` |
+| Role          | Light     | Dark      |
+| ------------- | --------- | --------- |
+| Page          | `#FCFCFC` | `#151816` |
+| Band          | `#F2F5F3` | `#202421` |
+| Text          | `#101312` | `#FFFFFF` |
+| Quiet text    | `#5F6663` | `#A3ABA6` |
+| Main button   | `#0A7A3B` | `#0C8240` |
+| Link          | `#0A7A3B` | `#58D387` |
 | Gumbley field | `#0B4A28` | `#0B4A28` |
 
 One green button in view. Everything else is a grey pill or a link. The deep

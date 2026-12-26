@@ -10,14 +10,14 @@ node build.mjs --preview   # dist-preview/  one HTML file, for sharing a draft
 
 Node 22, no packages to install.
 
-| Path | Page |
-|---|---|
-| `/` | Landing page |
-| `/pricing` | Plans, yearly cost, API rates and an estimator |
-| `/models` | Models, quick start, API rates |
-| `/assistant` | Gumbley, the assistant in development |
-| `/signup` | Plan choice and order summary |
-| `/billing` | Plan, usage, card and invoices (sample account) |
+| Path         | Page                                            |
+| ------------ | ----------------------------------------------- |
+| `/`          | Landing page                                    |
+| `/pricing`   | Plans, yearly cost, API rates and an estimator  |
+| `/models`    | Models, quick start, API rates                  |
+| `/assistant` | Gumbley, the assistant in development           |
+| `/signup`    | Plan choice and order summary                   |
+| `/billing`   | Plan, usage, card and invoices (sample account) |
 
 ## Change a price, a plan or a model
 

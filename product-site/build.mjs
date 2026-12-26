@@ -119,7 +119,7 @@ mkdirSync(out, { recursive: true });
 if (single) {
 	const font = readFileSync(join(root, 'assets/fonts/hanken-grotesk-latin-wght-normal.woff2')).toString('base64');
 	const css = read('site.css')
-		.replace(/@font-face\{[^}]*latin-ext[^}]*\}/, '')
+		.replace(/@font-face\s*\{[^}]*latin-ext[^}]*\}/, '')
 		.replace('/_site/fonts/hanken-grotesk-latin-wght-normal.woff2', `data:font/woff2;base64,${font}`);
 	const views = Object.keys(PAGES).map((id) => `<main id="main-${id}" data-view="${id}" data-title="${PAGES[id][1]}"${id === 'home' ? '' : ' hidden'}>${fill(read(`pages/${id}.html`))}</main>`);
 	writeFileSync(join(out, 'index.html'), doc({

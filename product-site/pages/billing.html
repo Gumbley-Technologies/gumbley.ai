@@ -1,10 +1,63 @@
 <section class="container billing" data-billing>
-	<div class="billing-head"><div><h1 class="title">Billing</h1><p class="muted">Sample account. Your own plan shows here once billing opens.</p></div></div>
+	<div class="billing-head">
+		<div>
+			<h1 class="title">Billing</h1>
+			<p class="muted">Sample account. Your own plan shows here once billing opens.</p>
+		</div>
+	</div>
 	<div class="billing-grid">
-		<section class="panel plan-now"><h2 class="row-title">Plus, paid monthly</h2><p class="price"><span data-price="plus"></span> <small>a month</small></p><p class="muted">Renews on January 12, 2027</p><div class="actions start"><a class="btn btn-lg btn-primary" href="{{url:signup}}" data-plan="plus">Change plan</a><button type="button" class="btn btn-lg" data-cancel>Cancel plan</button></div>
-			<div class="confirm" data-cancel-box hidden><p><b>Cancel Plus?</b> You’d keep it until January 12, 2027, and your chats would stay in your account.</p><div class="actions start"><button type="button" class="btn" data-cancel-yes>Cancel plan</button><button type="button" class="btn" data-cancel-no>Keep Plus</button></div></div><p class="result" role="status" data-billing-result></p></section>
-		<section class="panel"><h2 class="row-title">This month’s use</h2><div class="meter"><p><span>Messages</span><b>1,840 of 5,000</b></p><div role="img" aria-label="37 percent used"><i style="width:36.8%"></i></div></div><div class="meter"><p><span>API</span><b>$6.20</b></p><p class="helper">Added to your next invoice.</p></div></section>
-		<section class="panel wide"><h2 class="row-title">Invoices</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>For</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody data-invoices></tbody></table></div></section>
-		<section class="panel"><h2 class="row-title">Payment method</h2><p>Visa ending in 4242</p><p class="muted">Expires 08/28</p><button type="button" class="btn" data-preview-action="Changing a card">Update card</button></section>
+		<section class="panel plan-now">
+			<h2 class="row-title">Plus, paid monthly</h2>
+			<p class="price"><span data-price="plus"></span> <small>a month</small></p>
+			<p class="muted">Renews on January 12, 2027</p>
+			<div class="actions start">
+				<a class="btn btn-lg btn-primary" href="{{url:signup}}" data-plan="plus">Change plan</a
+				><button type="button" class="btn btn-lg" data-cancel>Cancel plan</button>
+			</div>
+			<div class="confirm" data-cancel-box hidden>
+				<p>
+					<b>Cancel Plus?</b> You’d keep it until January 12, 2027, and your chats would stay in
+					your account.
+				</p>
+				<div class="actions start">
+					<button type="button" class="btn" data-cancel-yes>Cancel plan</button
+					><button type="button" class="btn" data-cancel-no>Keep Plus</button>
+				</div>
+			</div>
+			<p class="result" role="status" data-billing-result></p>
+		</section>
+		<section class="panel">
+			<h2 class="row-title">This month’s use</h2>
+			<div class="meter">
+				<p><span>Messages</span><b>1,840 of 5,000</b></p>
+				<div role="img" aria-label="37 percent used"><i style="width: 36.8%"></i></div>
+			</div>
+			<div class="meter">
+				<p><span>API</span><b>$6.20</b></p>
+				<p class="helper">Added to your next invoice.</p>
+			</div>
+		</section>
+		<section class="panel wide">
+			<h2 class="row-title">Invoices</h2>
+			<div class="table-wrap">
+				<table>
+					<thead>
+						<tr>
+							<th>Date</th>
+							<th>For</th>
+							<th class="num">Amount</th>
+							<th>Status</th>
+						</tr>
+					</thead>
+					<tbody data-invoices></tbody>
+				</table>
+			</div>
+		</section>
+		<section class="panel">
+			<h2 class="row-title">Payment method</h2>
+			<p>Visa ending in 4242</p>
+			<p class="muted">Expires 08/28</p>
+			<button type="button" class="btn" data-preview-action="Changing a card">Update card</button>
+		</section>
 	</div>
 </section>

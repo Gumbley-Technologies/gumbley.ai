@@ -12,7 +12,12 @@
 			"for": "For everyday questions, writing and planning",
 			"monthly": 15,
 			"perSeat": false,
-			"points": ["1,000 messages a month", "Gumbley Core", "Upload files and ask about them", "Web search with sources"]
+			"points": [
+				"1,000 messages a month",
+				"Gumbley Core",
+				"Upload files and ask about them",
+				"Web search with sources"
+			]
 		},
 		{
 			"id": "plus",
@@ -21,7 +26,12 @@
 			"monthly": 35,
 			"perSeat": false,
 			"featured": true,
-			"points": ["5,000 messages a month", "Gumbley Core and Gumbley Reason", "Larger files and saved knowledge", "API access, billed by use"]
+			"points": [
+				"5,000 messages a month",
+				"Gumbley Core and Gumbley Reason",
+				"Larger files and saved knowledge",
+				"API access, billed by use"
+			]
 		},
 		{
 			"id": "team",
@@ -30,7 +40,12 @@
 			"monthly": 30,
 			"perSeat": true,
 			"minSeats": 2,
-			"points": ["5,000 messages a month per person", "Everything in Plus", "Shared knowledge and channels", "One bill, managed by an owner"]
+			"points": [
+				"5,000 messages a month per person",
+				"Everything in Plus",
+				"Shared knowledge and channels",
+				"One bill, managed by an owner"
+			]
 		}
 	],
 	"models": [
