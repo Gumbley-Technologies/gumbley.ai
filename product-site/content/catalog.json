@@ -1,0 +1,101 @@
+{
+	"_note": "The one place for plan names, prices, credits, model names and API rates. Every page and calculator reads this file. While `preview` is true the site shows a banner saying these are drafts. `connections` is 'planned' until Gumshoe can really connect to apps, then 'live'.",
+	"preview": true,
+	"connections": "planned",
+	"currency": "USD",
+	"checkoutUrl": null,
+	"contactEmail": "info@gumbleytechnologies.com",
+	"freeCategories": ["mail", "crm", "money"],
+	"plans": [
+		{
+			"id": "free",
+			"name": "Free",
+			"for": "See what he’d do with your week.",
+			"monthly": 0,
+			"yearly": 0,
+			"credits": 1000,
+			"size": "Enough to get to know him",
+			"button": "Try it free",
+			"plus": "What you get",
+			"points": [
+				"Text him, or use your browser",
+				"Connect your inbox, calendar, CRM and books",
+				"He tells you when something needs you"
+			]
+		},
+		{
+			"id": "starter",
+			"name": "Starter",
+			"for": "Keep up with clients every day.",
+			"monthly": 19,
+			"yearly": 15,
+			"credits": 5000,
+			"size": "5 times Free",
+			"button": "Get Starter",
+			"plus": "Everything in Free, and",
+			"points": ["Connect as many apps as you like", "Add him to group chats"]
+		},
+		{
+			"id": "pro",
+			"name": "Pro",
+			"for": "For a business with a lot going on.",
+			"monthly": 49,
+			"yearly": 39,
+			"credits": 15000,
+			"size": "3 times Starter",
+			"featured": true,
+			"button": "Get Pro",
+			"plus": "Everything in Starter, and",
+			"points": [
+				"He can buy things, once you approve the total",
+				"Your logo on what he sends",
+				"New features and connections first"
+			]
+		},
+		{
+			"id": "ultra",
+			"name": "Ultra",
+			"for": "For research and long projects.",
+			"monthly": 99,
+			"yearly": 79,
+			"credits": 45000,
+			"size": "3 times Pro",
+			"button": "Get Ultra",
+			"plus": "Everything in Pro, and",
+			"points": [
+				"Research across the web and long documents",
+				"Outreach lists and big projects",
+				"Priority support"
+			]
+		}
+	],
+	"models": [
+		{
+			"id": "gumbley-core",
+			"name": "Gumbley Core",
+			"line": "Quick answers and everyday writing",
+			"body": "The one to start with. Use it for emails, summaries, quick questions and first drafts.",
+			"input": 1,
+			"output": 4,
+			"status": "In every plan"
+		},
+		{
+			"id": "gumbley-reason",
+			"name": "Gumbley Reason",
+			"line": "Slower, for problems with several steps",
+			"body": "It works through a problem before it answers. Use it for contracts, code, budgets and comparisons. It uses more credits.",
+			"input": 4,
+			"output": 16,
+			"status": "In every plan"
+		},
+		{
+			"id": "gumbley-local",
+			"name": "Gumbley Local",
+			"line": "For work that should stay on our own servers",
+			"body": "Planned for work you would rather not send to an outside model provider.",
+			"input": null,
+			"output": null,
+			"status": "Planned"
+		}
+	]
+}

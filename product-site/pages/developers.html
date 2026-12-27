@@ -1,0 +1,95 @@
+<section class="stage-night first">
+	<div class="wrap stage-in">
+		<div>
+			<h1 class="h0">Put a helper in your code</h1>
+			<p class="lead">One address, one key and the chat format you already know.</p>
+			<a class="btn btn-lg btn-white" href="{{url:signup}}" data-plan="starter">Get API access</a>
+			<p class="small">On any paid plan. Use is billed separately.</p>
+		</div>
+		{{art:api!|Gumshoe plugging a yellow cable into a laptop}}
+	</div>
+</section>
+<section class="wrap block split wide-right">
+	<div>
+		<h2 class="h1">Your first request</h2>
+		<ol class="ladder">
+			<li>
+				<b>Get a key</b><span>Log in, open Settings, then Account, and create an API key.</span>
+			</li>
+			<li><b>Change the address</b><span>Point your code at https://gumbley.ai/api</span></li>
+			<li><b>Name a model</b><span>Start with gumbley-core.</span></li>
+		</ol>
+	</div>
+	<div data-code>
+		<div class="seg" role="group" aria-label="Language">
+			<button type="button" data-lang="curl" aria-pressed="true">curl</button
+			><button type="button" data-lang="python" aria-pressed="false">Python</button
+			><button type="button" data-lang="js" aria-pressed="false">JavaScript</button>
+		</div>
+		<pre class="code tall" tabindex="0" aria-label="Code sample"><code data-code-out></code></pre>
+		<button type="button" class="btn" data-copy-code>Copy code</button>
+	</div>
+</section>
+<section class="wrap block split">
+	<div>
+		<h2 class="h1">Know the bill first</h2>
+		<p class="lead">Put in your own traffic. The estimate uses the rates below.</p>
+	</div>
+	<div>
+		<div class="calc" data-apicalc>
+			<div class="pair">
+				<div class="field">
+					<label for="api-model">Model</label
+					><select class="input" id="api-model"></select>
+				</div>
+				<div class="field">
+					<label for="api-req">Requests a month</label
+					><input
+						class="input"
+						id="api-req"
+						type="number"
+						inputmode="numeric"
+						min="0"
+						value="10000"
+					/>
+				</div>
+				<div class="field">
+					<label for="api-in">Input tokens per request</label
+					><input class="input" id="api-in" type="number" inputmode="numeric" min="0" value="800" />
+				</div>
+				<div class="field">
+					<label for="api-out">Output tokens per request</label
+					><input
+						class="input"
+						id="api-out"
+						type="number"
+						inputmode="numeric"
+						min="0"
+						value="300"
+					/>
+				</div>
+			</div>
+			<p class="total" aria-live="polite">
+				<span>Estimated cost a month</span><b data-api-total></b>
+			</p>
+		</div>
+		{{include:rates}}
+	</div>
+</section>
+<section class="wrap block split">
+	<h2 class="h1">Good habits</h2>
+	<dl class="facts">
+		<div>
+			<dt>Keep the key on your server</dt>
+			<dd>Never put it in a web page or a mobile app. Anyone could copy it.</dd>
+		</div>
+		<div>
+			<dt>Replace a leaked key</dt>
+			<dd>Create a new one in settings. The old one stops working.</dd>
+		</div>
+		<div>
+			<dt>Expect a failed request</dt>
+			<dd>Try again, and wait a little longer each time.</dd>
+		</div>
+	</dl>
+</section>

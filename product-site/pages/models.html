@@ -1,0 +1,35 @@
+<section class="wrap pagehero center">
+	<h1 class="h0">Which one do you need?</h1>
+	<p class="lead">
+		A quick helper for most things, a careful one for hard things, and a homebody on the way.
+	</p>
+</section>
+<section class="wrap"><div class="panel stone">{{include:models}}</div></section>
+<section class="wrap block split" data-chooser>
+	<div>
+		<h2 class="h1">Start from the job</h2>
+		<p class="lead">Pick what you’re doing and we’ll suggest a model.</p>
+	</div>
+	<div>
+		<div class="tabs start" role="group" aria-label="Your job" data-chooser-jobs></div>
+		<div class="sheet flat" aria-live="polite">
+			<h3 class="h2" data-choice-name></h3>
+			<p data-choice-why></p>
+		</div>
+	</div>
+</section>
+<section class="wrap block">
+	<div class="head"><h2 class="h1">Side by side</h2></div>
+	<div data-modelrows class="modelrows"></div>
+</section>
+<section class="wrap block split">
+	<div>
+		<h2 class="h1">API rates</h2>
+		<p class="lead">
+			You only pay these when your own software calls a model. Chat and Gumshoe are covered by your
+			plan.
+		</p>
+		<a class="link" href="{{url:developers}}">Start building</a>
+	</div>
+	<div>{{include:rates}}</div>
+</section>

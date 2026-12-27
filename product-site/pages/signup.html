@@ -1,0 +1,41 @@
+<section class="wrap checkout" data-signup>
+	<form novalidate>
+		<h1 class="h1">Choose a plan</h1>
+		<fieldset>
+			<legend class="h4">Plan</legend>
+			<div class="choices" data-choices></div>
+		</fieldset>
+		<fieldset data-paid>
+			<legend class="h4">Billing period</legend>
+			<div class="seg" role="group" aria-label="Billing period">
+				<button type="button" data-cycle="monthly" aria-pressed="true">Monthly</button
+				><button type="button" data-cycle="yearly" aria-pressed="false">Yearly, save 20%</button>
+			</div>
+		</fieldset>
+		<div class="field">
+			<label for="email">Email for your Gumbley account</label
+			><input
+				class="input"
+				id="email"
+				type="email"
+				autocomplete="email"
+				aria-describedby="email-help"
+			/>
+			<p class="quiet small" id="email-help" data-email-help>
+				Already have an account? Use the same email.
+			</p>
+		</div>
+		<button type="submit" class="btn btn-lg btn-primary full" data-go>Continue to payment</button>
+		<p class="result" role="status" data-signup-result></p>
+	</form>
+	<aside class="summary">
+		<h2 class="h3">Your plan</h2>
+		<dl data-summary></dl>
+		<p class="total"><span>Due today</span><b data-due></b></p>
+		<p class="quiet small" data-renews></p>
+		<p class="quiet small" data-paid>
+			You’ll enter your card on Stripe’s secure page. Prices are in US dollars, and tax is added at
+			checkout if it applies. You can cancel from the billing page.
+		</p>
+	</aside>
+</section>

@@ -1,0 +1,614 @@
+// Behaviour for every page. Each block looks for its own markup and does nothing without it.
+{
+	const $ = (s, r = document) => r.querySelector(s);
+	const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+	const C = JSON.parse($('#catalog').textContent);
+	const plan = (id) => C.plans.find((p) => p.id === id);
+	const cents = (n) =>
+		new Intl.NumberFormat('en-CA', {
+			style: 'currency',
+			currency: C.currency,
+			currencyDisplay: 'narrowSymbol'
+		}).format(n);
+	const whole = (n) => (Number.isInteger(n) ? cents(n).replace(/\.00$/, '') : cents(n));
+	const press = (buttons, on) =>
+		buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === on)));
+	const el = (tag, props = {}, ...kids) => {
+		const n = Object.assign(document.createElement(tag), props);
+		n.append(...kids);
+		return n;
+	};
+	const store = {
+		get: (k) => {
+			try {
+				return sessionStorage.getItem(k);
+			} catch {
+				return null;
+			}
+		},
+		set: (k, v) => {
+			try {
+				sessionStorage.setItem(k, v);
+			} catch {
+				/* private mode: the choice is only not remembered */
+			}
+		}
+	};
+	const today = new Date();
+	const longDate = (d) =>
+		d.toLocaleDateString('en-CA', { day: 'numeric', month: 'long', year: 'numeric' });
+	const addMonths = (d, n) => {
+		const last = new Date(d.getFullYear(), d.getMonth() + n + 1, 0).getDate();
+		return new Date(d.getFullYear(), d.getMonth() + n, Math.min(d.getDate(), last));
+	};
+
+	/* ── Plan and billing period, shared by pricing and sign-up ── */
+	const state = {
+		plan: new URLSearchParams(location.search).get('plan') || store.get('plan') || 'free',
+		cycle: store.get('cycle') === 'yearly' ? 'yearly' : 'monthly'
+	};
+	if (!plan(state.plan)) state.plan = 'free';
+	const rate = (p) => (state.cycle === 'yearly' ? p.yearly : p.monthly);
+	const due = (p) => (state.cycle === 'yearly' ? p.yearly * 12 : p.monthly);
+
+	const paint = () => {
+		store.set('plan', state.plan);
+		store.set('cycle', state.cycle);
+		$$('[data-cycle]').forEach((b) =>
+			b.setAttribute('aria-pressed', String(b.dataset.cycle === state.cycle))
+		);
+		$$('.plans [data-price]').forEach((n) => {
+			n.textContent = whole(rate(plan(n.dataset.price)));
+		});
+		$$('[data-per]').forEach((n) => {
+			n.textContent =
+				state.cycle === 'yearly' ? `a month, ${whole(due(plan(n.dataset.per)))} a year` : 'a month';
+		});
+		$$('[data-cycle-note]').forEach((n) => {
+			n.textContent = `Prices are in US dollars and billed ${state.cycle === 'yearly' ? 'once a year' : 'every month'}. Tax is added at checkout if it applies.`;
+		});
+		const box = $('[data-signup]');
+		if (!box) return;
+		const p = plan(state.plan);
+		const paid = p.monthly > 0;
+		$$('[name=plan]', box).forEach((r) => {
+			const each = plan(r.value);
+			r.checked = r.value === state.plan;
+			if (each.monthly) $('span', r.parentElement).textContent = `${whole(rate(each))} a month`;
+		});
+		$$('[data-paid]', box).forEach((n) => (n.hidden = !paid));
+		const row = (a, b) => el('div', {}, el('dt', { textContent: a }), el('dd', { textContent: b }));
+		const rows = [
+			row('Plan', p.name),
+			row('Credits', `${p.credits.toLocaleString('en-US')} a month`),
+			row('Price', paid ? `${whole(rate(p))} a month` : 'Free')
+		];
+		if (paid && state.cycle === 'yearly') rows.push(row('Billed', '12 months together'));
+		$('[data-summary]', box).replaceChildren(...rows);
+		$('[data-due]', box).textContent = cents(paid ? due(p) : 0);
+		$('[data-renews]', box).textContent = paid
+			? `Renews on ${longDate(addMonths(today, state.cycle === 'yearly' ? 12 : 1))} at the same price.`
+			: 'No card needed. Your credits refill every month.';
+		$('[data-go]', box).textContent = paid ? 'Continue to payment' : 'Create my account';
+		$('[data-signup-result]', box).textContent = '';
+	};
+	$$('[data-cycle]').forEach((b) =>
+		b.addEventListener('click', () => {
+			state.cycle = b.dataset.cycle;
+			paint();
+		})
+	);
+	$$('[data-plan]').forEach((a) =>
+		a.addEventListener('click', () => {
+			state.plan = a.dataset.plan;
+			paint();
+		})
+	);
+
+	/* ── Sign-up ── */
+	const signup = $('[data-signup]');
+	if (signup) {
+		$('[data-choices]', signup).append(
+			...C.plans.map((p) => {
+				const r = el('input', { type: 'radio', name: 'plan', value: p.id, id: `plan-${p.id}` });
+				r.addEventListener('change', () => {
+					state.plan = p.id;
+					paint();
+				});
+				return el(
+					'label',
+					{ className: 'choice', htmlFor: r.id },
+					r,
+					el('b', { textContent: p.name }),
+					el('span', { textContent: '$0' }),
+					el('span', {
+						className: 'quiet',
+						textContent: `${p.credits.toLocaleString('en-US')} credits. ${p.for}`
+					})
+				);
+			})
+		);
+		const email = $('#email');
+		const help = $('[data-email-help]');
+		const helpText = help.textContent;
+		const check = () => {
+			const ok = email.value.trim() !== '' && email.validity.valid;
+			email.setAttribute('aria-invalid', String(!ok));
+			help.textContent = ok ? helpText : 'Enter a full email address, like name@example.com.';
+			return ok;
+		};
+		email.addEventListener('input', () => {
+			if (email.getAttribute('aria-invalid') === 'true') check();
+		});
+		const go = $('[data-go]', signup);
+		const result = $('[data-signup-result]', signup);
+		$('form', signup).addEventListener('submit', async (e) => {
+			e.preventDefault();
+			if (!check()) return email.focus();
+			const paid = plan(state.plan).monthly > 0;
+			if (C.checkoutUrl) {
+				// The email goes in the body. In the address it would end up in logs and history.
+				go.disabled = true;
+				result.textContent = '';
+				try {
+					const reply = await fetch(C.checkoutUrl, {
+						method: 'POST',
+						headers: { 'Content-Type': 'application/json' },
+						body: JSON.stringify({
+							plan: state.plan,
+							cycle: state.cycle,
+							email: email.value.trim()
+						})
+					});
+					if (!reply.ok) throw new Error(`Checkout answered ${reply.status}`);
+					const next = new URL((await reply.json()).url, location.href);
+					// Only ever hand over to Stripe's own page, or stay here.
+					if (next.origin !== 'https://checkout.stripe.com' && next.origin !== location.origin)
+						throw new Error('Unexpected checkout address');
+					location.assign(next);
+				} catch {
+					result.textContent = 'Checkout didn’t open, so nothing was charged. Please try again.';
+				}
+				go.disabled = false;
+				return;
+			}
+			result.textContent = paid
+				? 'Payments aren’t connected yet, so nothing was charged and no account was created.'
+				: 'Sign-up isn’t open yet, so no account was created.';
+		});
+	}
+
+	/* ── Billing (sample account) ── */
+	const billing = $('[data-billing]');
+	if (billing) {
+		const p = plan('starter');
+		$('[data-price]', billing).textContent = whole(p.monthly);
+		$('[data-invoices]', billing).replaceChildren(
+			...['December 12, 2026', 'November 12, 2026', 'October 12, 2026'].map((d) =>
+				el(
+					'tr',
+					{},
+					el('td', { textContent: d }),
+					el('td', { textContent: p.name }),
+					el('td', { className: 'num', textContent: cents(p.monthly) }),
+					el('td', { textContent: 'Paid' })
+				)
+			)
+		);
+		const box = $('[data-cancel-box]', billing);
+		const out = $('[data-billing-result]', billing);
+		const open = $('[data-cancel]', billing);
+		const say = (what) =>
+			(out.textContent = `${what} isn’t connected yet. This is a sample account, so nothing changed.`);
+		open.addEventListener('click', () => {
+			box.hidden = false;
+			out.textContent = '';
+			$('[data-cancel-no]', box).focus();
+		});
+		$('[data-cancel-no]', box).addEventListener('click', () => {
+			box.hidden = true;
+			open.focus();
+		});
+		$('[data-cancel-yes]', box).addEventListener('click', () => {
+			box.hidden = true;
+			say('Cancelling');
+			open.focus();
+		});
+		$$('[data-preview-action]', billing).forEach((b) =>
+			b.addEventListener('click', () => {
+				say(b.dataset.previewAction);
+				out.scrollIntoView({ block: 'center' });
+			})
+		);
+	}
+
+	/* ── API cost estimate ── */
+	const api = $('[data-apicalc]');
+	if (api) {
+		const sel = $('#api-model');
+		const priced = C.models.filter((m) => m.input != null);
+		sel.append(...priced.map((m) => el('option', { value: m.id, textContent: m.name })));
+		const val = (id) => Math.max(0, +$(id).value || 0);
+		const draw = () => {
+			const m = priced.find((x) => x.id === sel.value);
+			$('[data-api-total]').textContent = cents(
+				(val('#api-req') * (val('#api-in') * m.input + val('#api-out') * m.output)) / 1e6
+			);
+		};
+		api.addEventListener('input', draw);
+		draw();
+	}
+
+	/* ── Models ── */
+	const list = $('[data-modelrows]');
+	if (list)
+		list.append(
+			...C.models.map((m) =>
+				el(
+					'article',
+					{ className: 'modelrow' },
+					el(
+						'div',
+						{},
+						el('h2', { className: 'h2', textContent: m.name }),
+						el('code', { textContent: m.id })
+					),
+					el(
+						'div',
+						{},
+						el('p', { className: 'h4', textContent: m.line }),
+						el('p', { className: 'quiet', textContent: m.body })
+					),
+					el(
+						'div',
+						{ className: 'rate' },
+						el('p', { className: 'h4', textContent: m.status }),
+						el('p', {
+							className: 'quiet',
+							textContent:
+								m.input == null
+									? 'No rate set'
+									: `${whole(m.input)} in, ${whole(m.output)} out per million tokens`
+						})
+					)
+				)
+			)
+		);
+
+	const chooser = $('[data-chooser]');
+	if (chooser) {
+		const jobs = [
+			[
+				'Write an email',
+				'gumbley-core',
+				'It answers quickly, and a short draft doesn’t need much working out.'
+			],
+			[
+				'Check a contract',
+				'gumbley-reason',
+				'Terms refer to each other, so it helps to have a model that works through them in order.'
+			],
+			[
+				'Fix some code',
+				'gumbley-reason',
+				'It can follow the problem across several steps before it suggests a change.'
+			],
+			[
+				'Sum up a meeting',
+				'gumbley-core',
+				'Paste your notes and ask for decisions and next steps. Speed matters more than depth here.'
+			],
+			[
+				'Handle private files',
+				'gumbley-local',
+				'This one is planned, not ready. Until it is, don’t upload anything you couldn’t send to an outside provider.'
+			]
+		];
+		const buttons = jobs.map(([t]) => el('button', { type: 'button', textContent: t }));
+		const pick = (i) => {
+			press(buttons, buttons[i]);
+			$('[data-choice-name]', chooser).textContent = C.models.find((m) => m.id === jobs[i][1]).name;
+			$('[data-choice-why]', chooser).textContent = jobs[i][2];
+		};
+		buttons.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+		$('[data-chooser-jobs]', chooser).append(...buttons);
+		pick(0);
+	}
+
+	const code = $('[data-code]');
+	if (code) {
+		const samples = {
+			curl: `curl https://gumbley.ai/api/chat/completions \\\n  -H "Authorization: Bearer $GUMBLEY_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{\n    "model": "gumbley-core",\n    "messages": [\n      {"role": "user", "content": "Write a two-line thank-you note."}\n    ]\n  }'`,
+			python: `import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n    base_url="https://gumbley.ai/api",\n    api_key=os.environ["GUMBLEY_KEY"],\n)\n\nreply = client.chat.completions.create(\n    model="gumbley-core",\n    messages=[{"role": "user", "content": "Write a two-line thank-you note."}],\n)\nprint(reply.choices[0].message.content)`,
+			js: `import OpenAI from "openai";\n\nconst client = new OpenAI({\n  baseURL: "https://gumbley.ai/api",\n  apiKey: process.env.GUMBLEY_KEY,\n});\n\nconst reply = await client.chat.completions.create({\n  model: "gumbley-core",\n  messages: [{ role: "user", content: "Write a two-line thank-you note." }],\n});\nconsole.log(reply.choices[0].message.content);`
+		};
+		const out = $('[data-code-out]', code);
+		const buttons = $$('[data-lang]', code);
+		const copy = $('[data-copy-code]', code);
+		buttons.forEach((b) =>
+			b.addEventListener('click', () => {
+				press(buttons, b);
+				out.textContent = samples[b.dataset.lang];
+				copy.textContent = 'Copy code';
+			})
+		);
+		out.textContent = samples.curl;
+		copy.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText(out.textContent);
+				copy.textContent = 'Copied';
+			} catch {
+				copy.textContent = 'Select the code to copy it';
+			}
+		});
+	}
+
+	/* ── Tabs that swap a panel ── */
+	$$('[data-work]').forEach((box) => {
+		const tabs = $$('[data-tab]', box);
+		tabs.forEach((b) =>
+			b.addEventListener('click', () => {
+				press(tabs, b);
+				$$('[data-tabpanel]', box).forEach(
+					(p) => (p.hidden = p.dataset.tabpanel !== b.dataset.tab)
+				);
+			})
+		);
+	});
+
+	/* ── Approve buttons and copyable messages ── */
+	document.addEventListener('click', async (e) => {
+		const ok = e.target.closest('[data-ok]');
+		if (ok) {
+			ok.textContent = 'Approved';
+			ok.disabled = true;
+		}
+		const copy = e.target.closest('[data-copy]');
+		if (!copy) return;
+		try {
+			await navigator.clipboard.writeText($('p', copy.parentElement).textContent);
+			copy.textContent = 'Copied';
+		} catch {
+			copy.textContent = 'Select the text to copy it';
+		}
+	});
+
+	/* ── Connected apps: search, and jump to a category ── */
+	const library = $('[data-library]');
+	if (library) {
+		const search = $('#app-search');
+		const found = $('[data-found]', library);
+		const panels = $$('[data-catpanel]', library);
+		const request = $('[data-request] a', library);
+		const address = request.href;
+		search.addEventListener('input', () => {
+			const named = search.value.trim();
+			const words = named.toLowerCase().split(/\s+/).filter(Boolean);
+			let count = 0;
+			panels.forEach((p) => {
+				const hits = $$('[data-app]', p).filter((li) => {
+					li.hidden = !words.every((w) => li.dataset.app.includes(w));
+					return !li.hidden;
+				});
+				p.hidden = !hits.length;
+				count += hits.length;
+			});
+			found.textContent = !named
+				? ''
+				: count
+					? `${count} ${count === 1 ? 'app matches' : 'apps match'} “${named}”.`
+					: `Nothing matches “${named}” yet. You can ask for it below.`;
+			request.href = named ? `${address}%3A%20${encodeURIComponent(named)}` : address;
+		});
+		const buttons = $$('[data-cat]', library);
+		buttons.forEach((b) =>
+			b.addEventListener('click', () => {
+				if (search.value) {
+					search.value = '';
+					search.dispatchEvent(new Event('input'));
+				}
+				buttons.forEach((x) => x.removeAttribute('aria-current'));
+				b.setAttribute('aria-current', 'true');
+				const p = panels.find((x) => x.dataset.catpanel === b.dataset.cat);
+				p.scrollIntoView({ block: 'start' });
+				$('h2', p).focus({ preventScroll: true });
+			})
+		);
+	}
+
+	/* ── The header turns solid once the page moves ── */
+	const bar = $('.header');
+	const stick = () => bar.classList.toggle('stuck', scrollY > 24);
+	addEventListener('scroll', stick, { passive: true });
+	stick();
+
+	/* ── Example chats arrive one line at a time ── */
+	const calm = matchMedia('(prefers-reduced-motion: reduce)');
+	if ('IntersectionObserver' in window && !calm.matches && store.get('motion') !== 'off') {
+		const seen = new IntersectionObserver(
+			(entries) =>
+				entries.forEach((e) => {
+					if (!e.isIntersecting) return;
+					seen.unobserve(e.target);
+					$$('.thread > li', e.target).forEach((li, i) =>
+						setTimeout(() => li.classList.add('shown'), 350 + i * 1100)
+					);
+				}),
+			{ threshold: 0.35 }
+		);
+		$$('[data-play]').forEach((c) => {
+			c.classList.add('waiting');
+			seen.observe(c);
+		});
+	}
+
+	/* ── Scenes: play each loop while it is on screen ──
+	   A loop is a video with colour on top and transparency below. One WebGL
+	   canvas joins the halves and copies the result onto the page. Without
+	   WebGL or video, or when less motion is asked for, the still stays. */
+	const unpack = (id, type) => {
+		const packed = document.getElementById(id);
+		if (!packed) return null;
+		const bytes = Uint8Array.from(atob(packed.textContent), (ch) => ch.charCodeAt(0));
+		return URL.createObjectURL(new Blob([bytes], { type }));
+	};
+	const sceneEls = $$('[data-scene]');
+	const joiner = (g) => {
+		const shader = (type, src) => {
+			const x = g.createShader(type);
+			g.shaderSource(x, src);
+			g.compileShader(x);
+			return x;
+		};
+		const prog = g.createProgram();
+		g.attachShader(
+			prog,
+			shader(
+				g.VERTEX_SHADER,
+				'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}'
+			)
+		);
+		g.attachShader(
+			prog,
+			shader(
+				g.FRAGMENT_SHADER,
+				'precision highp float;varying vec2 v;uniform sampler2D t;uniform float e;void main(){float y=clamp(v.y,e,1.-e)*.5;float a=texture2D(t,vec2(v.x,y+.5)).r;a=a<.06?0.:a*a;gl_FragColor=vec4(min(texture2D(t,vec2(v.x,y)).rgb,vec3(a)),a);}'
+			)
+		);
+		g.linkProgram(prog);
+		if (!g.getProgramParameter(prog, g.LINK_STATUS)) return null;
+		g.useProgram(prog);
+		g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
+		g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW);
+		const at = g.getAttribLocation(prog, 'p');
+		g.enableVertexAttribArray(at);
+		g.vertexAttribPointer(at, 2, g.FLOAT, false, 0, 0);
+		g.bindTexture(g.TEXTURE_2D, g.createTexture());
+		g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE);
+		g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+		g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR);
+		const edge = g.getUniformLocation(prog, 'e');
+		return (video, canvas) => {
+			const w = video.videoWidth;
+			const h = video.videoHeight / 2;
+			if (g.canvas.width !== w || g.canvas.height !== h) {
+				g.canvas.width = w;
+				g.canvas.height = h;
+			}
+			g.viewport(0, 0, w, h);
+			g.uniform1f(edge, 1 / h);
+			g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, video);
+			g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+			// Shrink here, not in the page: browsers scale a canvas roughly, which leaves jagged edges.
+			const wide = Math.min(w, Math.round(canvas.clientWidth * devicePixelRatio) || w);
+			const tall = Math.round((h * wide) / w);
+			if (canvas.width !== wide || canvas.height !== tall) {
+				canvas.width = wide;
+				canvas.height = tall;
+			}
+			const c = canvas.getContext('2d');
+			c.globalCompositeOperation = 'copy';
+			c.imageSmoothingQuality = 'high';
+			c.drawImage(g.canvas, 0, 0, wide, tall);
+		};
+	};
+	const gl =
+		sceneEls.length &&
+		'IntersectionObserver' in window &&
+		document.createElement('canvas').getContext('webgl', { preserveDrawingBuffer: true });
+	const join = gl && joiner(gl);
+	if (join) {
+		const toggle = $('[data-motion]');
+		const loops = new Map();
+		let onScreen = [];
+		let stopped = store.get('motion') === 'off';
+		let frame = 0;
+		const addresses = {};
+		const address = (name) =>
+			(addresses[name] ??= unpack(`loop-${name}`, 'video/mp4') ?? `/_site/scenes/${name}.mp4`);
+		const loopFor = (box) => {
+			if (!loops.has(box)) {
+				const video = el('video', { muted: true, loop: true, playsInline: true });
+				video.src = address(box.dataset.scene);
+				const canvas = el('canvas');
+				canvas.setAttribute('aria-hidden', 'true');
+				box.append(canvas);
+				loops.set(box, { video, canvas, shown: -1 });
+			}
+			return loops.get(box);
+		};
+		const moving = () => !stopped && !calm.matches && onScreen.length > 0;
+		const tick = () => {
+			frame = 0;
+			onScreen.forEach((box) => {
+				const one = loops.get(box);
+				if (!one || one.video.readyState < 2 || one.video.currentTime === one.shown) return;
+				one.shown = one.video.currentTime;
+				join(one.video, one.canvas);
+				box.classList.add('playing');
+			});
+			if (moving()) frame = requestAnimationFrame(tick);
+		};
+		const update = () => {
+			loops.forEach((one, box) => {
+				if (!moving() || !onScreen.includes(box)) one.video.pause();
+			});
+			if (moving()) {
+				onScreen.forEach((box) =>
+					loopFor(box)
+						.video.play()
+						.catch(() => {})
+				);
+				if (!frame) frame = requestAnimationFrame(tick);
+			}
+			toggle.hidden = calm.matches;
+			document.documentElement.classList.toggle('still', stopped);
+			toggle.textContent = stopped ? 'Play animations' : 'Pause animations';
+		};
+		const watch = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((e) => {
+					onScreen = onScreen.filter((box) => box !== e.target);
+					if (e.isIntersecting) onScreen.push(e.target);
+				});
+				update();
+			},
+			{ rootMargin: '80px' }
+		);
+		sceneEls.forEach((box) => watch.observe(box));
+		calm.addEventListener('change', update);
+		toggle.addEventListener('click', () => {
+			stopped = !stopped;
+			store.set('motion', stopped ? 'off' : 'on');
+			update();
+		});
+		update();
+	}
+
+	/* ── Single-file preview: one view per hash ── */
+	const views = $$('[data-view]');
+	if (views.length) {
+		const stills = {};
+		const show = () => {
+			const id = decodeURIComponent(location.hash.slice(1));
+			const view = views.find((v) => v.dataset.view === id) ?? views[0];
+			$$('[data-still]', view).forEach((img) => {
+				const name = img.dataset.still;
+				img.src = stills[name] ??= unpack(`still-${name}`, 'image/webp');
+				img.removeAttribute('data-still');
+			});
+			views.forEach((v) => (v.hidden = v !== view));
+			document.body.dataset.page = view.dataset.view;
+			$$('[data-nav]').forEach((a) =>
+				a.dataset.nav === view.dataset.section
+					? a.setAttribute('aria-current', 'page')
+					: a.removeAttribute('aria-current')
+			);
+			$$('.menu').forEach((m) => (m.open = false));
+			scrollTo(0, 0);
+		};
+		addEventListener('hashchange', show);
+		show();
+	}
+	paint();
+}
