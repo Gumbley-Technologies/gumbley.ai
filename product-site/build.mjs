@@ -22,6 +22,9 @@ const root = dirname(fileURLToPath(import.meta.url));
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const single = process.argv.includes('--preview');
 const catalog = JSON.parse(read('content/catalog.json'));
+// The form posts an email address here, so it has to be our own server.
+if (catalog.checkoutUrl !== null && !/^\/[\w-]+(\/[\w-]+)*$/.test(catalog.checkoutUrl))
+	throw new Error('checkoutUrl must be a path on this site, like /checkout/start');
 
 const login = (single ? 'https://gumbley.ai' : '') + '/oauth/oidc/login';
 const path = (id) => (id === 'home' ? '/' : `/${id}`);
@@ -45,11 +48,14 @@ const webpSize = (buf) => {
 	if (kind === 'VP8 ') return [buf.readUInt16LE(26) & 0x3fff, buf.readUInt16LE(28) & 0x3fff];
 	throw new Error(`Unexpected WebP type ${kind}`);
 };
+// Shapes go in the stylesheet: the content security policy refuses style attributes.
+const shapes = new Map();
 const art = (name, alt, eager) => {
 	const buf = readFileSync(join(root, `assets/art/${name}.webp`));
 	const [w, h] = webpSize(buf);
+	shapes.set(name, `.art-${name} {\n\taspect-ratio: ${w} / ${h};\n}\n`);
 	const src = single ? `data-still="${name}"` : `src="/_site/art/${name}.webp"`;
-	return `<span class="scene art-${name}" data-scene="${name}" style="aspect-ratio:${w}/${h}"><img ${src} width="${w}" height="${h}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></span>`;
+	return `<span class="scene art-${name}" data-scene="${name}"><img ${src} width="${w}" height="${h}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></span>`;
 };
 
 // The single-file preview carries every still and loop once, as text. site.js unpacks what a page needs.
@@ -184,6 +190,8 @@ ${js}
 </html>
 `;
 
+const css = read('site.css') + [...shapes.values()].join('');
+
 const given = process.argv.indexOf('--out');
 const out =
 	given > 0 ? resolve(process.argv[given + 1]) : join(root, single ? 'dist-preview' : 'dist');
@@ -194,7 +202,7 @@ if (given > 0) {
 mkdirSync(out, { recursive: true });
 
 if (single) {
-	const css = read('site.css')
+	const inlineCss = css
 		.replace(/@font-face\s*\{[^}]*latin-ext[^}]*\}/, '')
 		.replace(
 			/\/_site\/fonts\/([\w-]+\.woff2)/g,
@@ -212,7 +220,7 @@ if (single) {
 			title: 'Gumbley AI product site',
 			desc: PAGES.home.desc,
 			head: '<meta name="claude:search" content="Clickable preview of the Gumbley AI product website: home, product tour, 54 connected apps, pricing, use cases, comparisons, partners, sign-up and billing. Animated 3D scenes of Gumshoe, a blue jelly mascot, doing chores. Prices are drafts and payments are off.">',
-			css: `<style>${css}</style>`,
+			css: `<style>${inlineCss}</style>`,
 			body: header('home') + mains.join('\n') + footer,
 			js: `${pack('assets/art', 'still')}${pack('assets/scenes', 'loop')}<script>${read('site.js')}</script>`
 		})
@@ -235,7 +243,7 @@ if (single) {
 		);
 	}
 	cpSync(join(root, 'assets'), join(out, '_site'), { recursive: true });
-	cpSync(join(root, 'site.css'), join(out, '_site/site.css'));
+	writeFileSync(join(out, '_site/site.css'), css);
 	cpSync(join(root, 'site.js'), join(out, '_site/site.js'));
 }
 const lost = [...linked].filter((id) => !PAGES[id]);

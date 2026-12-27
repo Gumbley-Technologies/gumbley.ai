@@ -970,6 +970,9 @@ td:last-child {
 	border-radius: 9px;
 	background: var(--blue);
 }
+.meter .sample {
+	width: 36.8%;
+}
 @media (min-width: 900px) {
 	.billing-grid {
 		grid-template-columns: 1.6fr 1fr;

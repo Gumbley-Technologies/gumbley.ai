@@ -65,8 +65,6 @@ OUT=/tmp/frames python3 scenes.py .9 8 0 0 24 write:0 write:1 write:2  # all thr
 python3 export.py /tmp/frames write                                    # writes the still and the loop
 ```
 
-The page needs `media-src 'self'` if a content security policy is set.
-
 ## Change a price, a plan or a model
 
 Edit `content/catalog.json`. Every page and calculator reads it. Some questions
@@ -79,14 +77,32 @@ prices and terms are final.
 `connections: "planned"` makes every app page say "In development". Change it to
 `"live"` only when people can really connect the apps.
 
+## Security rules
+
+These pages share an address with the app, so a script that ran here could act
+as whoever is signed in. `nginx.conf` therefore sends a content security policy
+that allows this site's own files and nothing else:
+
+- No inline scripts, no `onclick=`, no `style=`. Put them in `site.js` and
+  `site.css`. The browser silently drops them otherwise.
+- No outside scripts, fonts, pictures or trackers.
+- Put text on the page with `textContent`. `innerHTML` is refused.
+
+`deploy/site.Dockerfile` pins nginx to an exact patched build, which means it
+never updates itself. When [nginx publishes a fix](https://nginx.org/en/security_advisories.html),
+change the version and digest there and rebuild.
+
 ## What isn't connected
 
 - **Gumshoe's work.** Texting him, connecting apps, credits and approvals are
   described here but not built. Don't take payment for them before they work.
 - **Payments.** Stripe is the chosen provider. `checkoutUrl` is `null`, so "Continue to payment" says that
-  nothing was charged. Set it to a checkout endpoint and the form goes there with
-  `plan`, `cycle` and `email`. The endpoint must look up the price
-  itself and never trust an amount from the browser.
+  nothing was charged. Set it to a path on this site, such as `/checkout/start`,
+  and the form posts JSON there with `plan`, `cycle` and `email`. It answers
+  `{"url": "https://checkout.stripe.com/…"}`; any other site is refused. The
+  endpoint must look up the price itself and never trust an amount from the
+  browser, check the email itself, limit how often one address can call it, and
+  treat an order as paid only when Stripe's signed webhook says so.
 - **New accounts.** Access is granted by hand today. After a payment, something
   has to create the account and give it access.
 - **Billing page.** Shows a sample account until it can read a real one.
@@ -99,10 +115,15 @@ Both live on one domain. The proxy uses three rules:
    site. None of them is an Open WebUI route (checked against 0.14.3, which does
    use `/channels`, so the messaging pages are not called that). Check again
    before an Open WebUI upgrade.
-2. `/` goes to this site when the request has no `token` cookie, and to Open
-   WebUI when it does. Open WebUI sets that cookie at login, so people who are
-   signed in still land in their chats.
+2. `/` goes to Open WebUI when the request has a `token` or `oauth_session_id`
+   cookie, and to this site when it has neither. `token` alone isn't enough: in
+   0.14.3 it lasts 15 minutes and the app renews it, so someone coming back later
+   has only `oauth_session_id`, which lasts as long as the sign-in. This only
+   picks a page. The app still checks who they are.
 3. Everything else goes to Open WebUI, as it does now.
+
+The proxy should also drop the `Cookie` header on requests to this site, which
+has no use for anyone's sign-in.
 
 "Log in" links straight to `/oauth/oidc/login`, which starts the existing single
 sign-on.

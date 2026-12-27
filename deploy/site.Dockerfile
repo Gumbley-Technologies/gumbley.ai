@@ -5,11 +5,20 @@
 # one can be rebuilt or rolled back alone. Build from the repository root:
 #
 #   docker build -f deploy/site.Dockerfile -t gumbley-site .
-FROM node:22-alpine AS build
+#
+# Both images are pinned by digest, so a rebuild gives the same result. They
+# don't update themselves: when nginx publishes a security fix, change the
+# version and digest below. https://nginx.org/en/security_advisories.html
+FROM node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 AS build
 WORKDIR /site
 COPY product-site/ ./
 RUN node build.mjs
 
-FROM nginxinc/nginx-unprivileged:1.29-alpine
-COPY product-site/nginx.conf /etc/nginx/conf.d/default.conf
+FROM nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
+RUN rm -rf /usr/share/nginx/html/* /etc/nginx/conf.d
+COPY product-site/nginx.conf /etc/nginx/nginx.conf
 COPY --from=build /site/dist/ /usr/share/nginx/html/
+USER nginx
+EXPOSE 8080
+ENTRYPOINT ["nginx", "-g", "daemon off;"]
+CMD []

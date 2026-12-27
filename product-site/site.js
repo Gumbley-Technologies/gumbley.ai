@@ -140,19 +140,39 @@
 		email.addEventListener('input', () => {
 			if (email.getAttribute('aria-invalid') === 'true') check();
 		});
-		$('form', signup).addEventListener('submit', (e) => {
+		const go = $('[data-go]', signup);
+		const result = $('[data-signup-result]', signup);
+		$('form', signup).addEventListener('submit', async (e) => {
 			e.preventDefault();
 			if (!check()) return email.focus();
 			const paid = plan(state.plan).monthly > 0;
 			if (C.checkoutUrl) {
-				const q = new URLSearchParams({
-					plan: state.plan,
-					cycle: state.cycle,
-					email: email.value.trim()
-				});
-				return location.assign(`${C.checkoutUrl}?${q}`);
+				// The email goes in the body. In the address it would end up in logs and history.
+				go.disabled = true;
+				result.textContent = '';
+				try {
+					const reply = await fetch(C.checkoutUrl, {
+						method: 'POST',
+						headers: { 'Content-Type': 'application/json' },
+						body: JSON.stringify({
+							plan: state.plan,
+							cycle: state.cycle,
+							email: email.value.trim()
+						})
+					});
+					if (!reply.ok) throw new Error(`Checkout answered ${reply.status}`);
+					const next = new URL((await reply.json()).url, location.href);
+					// Only ever hand over to Stripe's own page, or stay here.
+					if (next.origin !== 'https://checkout.stripe.com' && next.origin !== location.origin)
+						throw new Error('Unexpected checkout address');
+					location.assign(next);
+				} catch {
+					result.textContent = 'Checkout didn’t open, so nothing was charged. Please try again.';
+				}
+				go.disabled = false;
+				return;
 			}
-			$('[data-signup-result]', signup).textContent = paid
+			result.textContent = paid
 				? 'Payments aren’t connected yet, so nothing was charged and no account was created.'
 				: 'Sign-up isn’t open yet, so no account was created.';
 		});
