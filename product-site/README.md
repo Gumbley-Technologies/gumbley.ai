@@ -54,7 +54,7 @@ animations" in the footer.
 props, and `art/scenes.py` says what happens in each scene. A scene has three acts
 (the `S_` function is act 0, the `A_` function acts 1 and 2). Each act starts
 from the same pose and is played there and back, so a loop runs for about eleven
-seconds. `hero`, `herom` and `row` are not on a page today, so only their scripts
+seconds. The three models share one scene with two acts. `hero`, `herom` and `row` are not on a page today, so only their scripts
 are kept. To change one (it needs `pip install bpy numpy pillow` and
 ffmpeg):
 

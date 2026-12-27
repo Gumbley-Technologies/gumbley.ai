@@ -479,13 +479,17 @@
 			g.uniform1f(edge, 1 / h);
 			g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, video);
 			g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
-			if (canvas.width !== w || canvas.height !== h) {
-				canvas.width = w;
-				canvas.height = h;
+			// Shrink here, not in the page: browsers scale a canvas roughly, which leaves jagged edges.
+			const wide = Math.min(w, Math.round(canvas.clientWidth * devicePixelRatio) || w);
+			const tall = Math.round((h * wide) / w);
+			if (canvas.width !== wide || canvas.height !== tall) {
+				canvas.width = wide;
+				canvas.height = tall;
 			}
 			const c = canvas.getContext('2d');
 			c.globalCompositeOperation = 'copy';
-			c.drawImage(g.canvas, 0, 0);
+			c.imageSmoothingQuality = 'high';
+			c.drawImage(g.canvas, 0, 0, wide, tall);
 		};
 	};
 	const gl =
