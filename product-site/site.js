@@ -445,7 +445,9 @@
 	/* ── Scenes: play each loop while it is on screen ──
 	   A loop is a video with colour on top and transparency below. One WebGL
 	   canvas joins the halves and copies the result onto the page. Without
-	   WebGL or video, or when less motion is asked for, the still stays. */
+	   WebGL or video, or when less motion is asked for, the still stays.
+	   Some browsers play the video but hand WebGL empty frames, so the still
+	   only goes once something has really been drawn. */
 	const unpack = (id, type) => {
 		const packed = document.getElementById(id);
 		if (!packed) return null;
@@ -517,11 +519,18 @@
 		'IntersectionObserver' in window &&
 		document.createElement('canvas').getContext('webgl', { preserveDrawingBuffer: true });
 	const join = gl && joiner(gl);
-	if (join) {
+	const probe = join && el('canvas', { width: 16, height: 16 }).getContext('2d', { willReadFrequently: true });
+	const drawn = (canvas) => {
+		probe.clearRect(0, 0, 16, 16);
+		probe.drawImage(canvas, 0, 0, 16, 16);
+		return probe.getImageData(0, 0, 16, 16).data.some((v, i) => i % 4 === 3 && v > 8);
+	};
+	if (probe) {
 		const toggle = $('[data-motion]');
 		const loops = new Map();
 		let onScreen = [];
 		let stopped = store.get('motion') === 'off';
+		let broken = false;
 		let frame = 0;
 		const addresses = {};
 		const address = (name) =>
@@ -533,11 +542,11 @@
 				const canvas = el('canvas');
 				canvas.setAttribute('aria-hidden', 'true');
 				box.append(canvas);
-				loops.set(box, { video, canvas, shown: -1 });
+				loops.set(box, { video, canvas, shown: -1, ok: false, blank: 0 });
 			}
 			return loops.get(box);
 		};
-		const moving = () => !stopped && !calm.matches && onScreen.length > 0;
+		const moving = () => !stopped && !broken && !calm.matches && onScreen.length > 0;
 		const tick = () => {
 			frame = 0;
 			onScreen.forEach((box) => {
@@ -545,7 +554,10 @@
 				if (!one || one.video.readyState < 2 || one.video.currentTime === one.shown) return;
 				one.shown = one.video.currentTime;
 				join(one.video, one.canvas);
-				box.classList.add('playing');
+				if (one.ok) return;
+				one.ok = drawn(one.canvas);
+				if (one.ok) box.classList.add('playing');
+				else if (++one.blank > 30) giveUp();
 			});
 			if (moving()) frame = requestAnimationFrame(tick);
 		};
@@ -565,6 +577,13 @@
 			document.documentElement.classList.toggle('still', stopped);
 			toggle.textContent = stopped ? 'Play animations' : 'Pause animations';
 		};
+		// Back to the stills for good: no picture is coming, or the browser took WebGL away.
+		const giveUp = () => {
+			broken = true;
+			sceneEls.forEach((box) => box.classList.remove('playing'));
+			update();
+		};
+		gl.canvas.addEventListener('webglcontextlost', giveUp);
 		const watch = new IntersectionObserver(
 			(entries) => {
 				entries.forEach((e) => {
