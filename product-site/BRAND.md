@@ -50,27 +50,32 @@ glasses are the one exception, for Gumbley Reason.
 - He always breathes, blinks about once a loop and looks at his work. When the work
   is done he looks up at you.
 - He is soft. He squashes before a jump and stretches in the air.
-- Loops last about three seconds. Every loop has a still, and motion can be paused.
+- Loops last about eleven seconds: three small things in turn, with a rest between
+  them. Every loop has a still, and motion can be paused.
+- Example chats arrive one message at a time. Nothing else on the page moves unless
+  it is a row of short examples, and those stop under the pointer.
 
 ## Colour
 
 All of it comes from him: his blues, his aqua and his lime, with navy for words.
 
-| Role        | Light     | Dark      | Use                         |
-| ----------- | --------- | --------- | --------------------------- |
-| Page        | `#FBFCFF` | `#0B1024` | Behind everything           |
-| Text        | `#101B47` | `#F3F6FF` |                             |
-| Quiet text  | `#525C80` | `#A6B1D2` |                             |
-| Main button | `#1550D6` | `#6DB4FF` | One main action per section |
-| Stone       | `#EFF3FC` | `#141B39` | Tools, lists, tables        |
-| Lime        | `#DCF8BD` | `#24401C` | Reading, the featured plan  |
-| Lilac       | `#E3DFFF` | `#2C2760` | Writing                     |
-| Sky         | `#D3E6FF` | `#16305F` | Planning, everyday use      |
-| Aqua        | `#C3F4EE` | `#0C4350` | Teams, the current choice   |
-| Lagoon      | `#A9EFE6` | `#0A3B4B` | The assistant               |
-| Night       | `#0C1538` | `#0C1538` | Developers                  |
+| Role        | Light     | Dark      | Use                           |
+| ----------- | --------- | --------- | ----------------------------- |
+| Page        | `#FBFCFF` | `#0B1024` | Behind everything             |
+| Text        | `#101B47` | `#F3F6FF` |                               |
+| Quiet text  | `#525C80` | `#A6B1D2` |                               |
+| Main button | `#1550D6` | `#6DB4FF` | One main action per section   |
+| Stone       | `#EFF3FC` | `#141B39` | Tools, lists, tables          |
+| Lime        | `#DCF8BD` | `#24401C` | Reading, the featured plan    |
+| Lilac       | `#E3DFFF` | `#2C2760` | Writing                       |
+| Sky         | `#D3E6FF` | `#16305F` | Planning, everyday use        |
+| Aqua        | `#C3F4EE` | `#0C4350` | Teams, the current choice     |
+| Ground      | `#BDEEF0` | `#0D3346` | The end of every page         |
+| Approve     | `#FFC93C` | `#FFC93C` | Only the button that says yes |
+| Night       | `#0C1538` | `#0C1538` | Developers                    |
 
-The only gradient is the one on Gumshoe himself. Panels and buttons stay flat.
+Two skies use Gumshoe's own fade: the top of the home page, and the end of every
+page, where he looks over the edge of the footer. Panels and buttons stay flat.
 
 ## Type and shape
 
@@ -81,9 +86,17 @@ colour, and no border or shadow.
 ## Voice
 
 Plain, warm, short. Talk to "you". Say what gets done, then who decides. Name real
-tasks: a chipped mug, a lease, three dinners. No exclamation marks, no hype, no
+tasks: a late invoice, a moved visit, a three-star review. No exclamation marks, no hype, no
 invented numbers or customers. When something is a draft or a sample, say so next
-to it.
+to it. Write "he" for Gumshoe, never "the AI".
+
+## Chats on the page
+
+Small pictures of a conversation do most of the explaining. The person's words are
+blue and on the right, his are pale and on the left. Keep each to five messages or
+fewer. What he did on his own is a quiet line with an icon ("Checked open
+invoices"). What needs a yes is a card with the exact words and a yellow button.
+Other companies' apps are letter tiles in our colours, not their logos.
 
 ## Designing the Gumshoe assistant
 

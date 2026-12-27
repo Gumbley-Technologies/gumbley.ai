@@ -1,50 +1,71 @@
 {
-	"_note": "The one place for plan names, prices, limits, model names and API rates. Every page and calculator reads this file. While `preview` is true the site shows a banner saying these are drafts.",
+	"_note": "The one place for plan names, prices, credits, model names and API rates. Every page and calculator reads this file. While `preview` is true the site shows a banner saying these are drafts. `connections` is 'planned' until Gumshoe can really connect to apps, then 'live'.",
 	"preview": true,
-	"currency": "CAD",
+	"connections": "planned",
+	"currency": "USD",
 	"checkoutUrl": null,
 	"contactEmail": "info@gumbleytechnologies.com",
-	"yearlyMonthsCharged": 10,
+	"freeCategories": ["mail", "crm", "money"],
 	"plans": [
 		{
-			"id": "personal",
-			"name": "Personal",
-			"for": "For everyday questions, writing and planning",
-			"monthly": 15,
-			"perSeat": false,
+			"id": "free",
+			"name": "Free",
+			"for": "See what he’d do with your week.",
+			"monthly": 0,
+			"yearly": 0,
+			"credits": 1000,
+			"size": "Enough to get to know him",
+			"button": "Try it free",
+			"plus": "What you get",
 			"points": [
-				"1,000 messages a month",
-				"Gumbley Core",
-				"Upload files and ask about them",
-				"Web search with sources"
+				"Text him, or use your browser",
+				"Connect your inbox, calendar, CRM and books",
+				"He tells you when something needs you"
 			]
 		},
 		{
-			"id": "plus",
-			"name": "Plus",
-			"for": "For people who use it at work every day",
-			"monthly": 35,
-			"perSeat": false,
+			"id": "starter",
+			"name": "Starter",
+			"for": "Keep up with clients every day.",
+			"monthly": 19,
+			"yearly": 15,
+			"credits": 5000,
+			"size": "5 times Free",
+			"button": "Get Starter",
+			"plus": "Everything in Free, and",
+			"points": ["Connect as many apps as you like", "Add him to group chats"]
+		},
+		{
+			"id": "pro",
+			"name": "Pro",
+			"for": "For a business with a lot going on.",
+			"monthly": 49,
+			"yearly": 39,
+			"credits": 15000,
+			"size": "3 times Starter",
 			"featured": true,
+			"button": "Get Pro",
+			"plus": "Everything in Starter, and",
 			"points": [
-				"5,000 messages a month",
-				"Gumbley Core and Gumbley Reason",
-				"Larger files and saved knowledge",
-				"API access, billed by use"
+				"He can buy things, once you approve the total",
+				"Your logo on what he sends",
+				"New features and connections first"
 			]
 		},
 		{
-			"id": "team",
-			"name": "Team",
-			"for": "For two or more people sharing work",
-			"monthly": 30,
-			"perSeat": true,
-			"minSeats": 2,
+			"id": "ultra",
+			"name": "Ultra",
+			"for": "For research and long projects.",
+			"monthly": 99,
+			"yearly": 79,
+			"credits": 45000,
+			"size": "3 times Pro",
+			"button": "Get Ultra",
+			"plus": "Everything in Pro, and",
 			"points": [
-				"5,000 messages a month per person",
-				"Everything in Plus",
-				"Shared knowledge and channels",
-				"One bill, managed by an owner"
+				"Research across the web and long documents",
+				"Outreach lists and big projects",
+				"Priority support"
 			]
 		}
 	],
@@ -62,10 +83,10 @@
 			"id": "gumbley-reason",
 			"name": "Gumbley Reason",
 			"line": "Slower, for problems with several steps",
-			"body": "It works through a problem before it answers. Use it for contracts, code, budgets and comparisons.",
+			"body": "It works through a problem before it answers. Use it for contracts, code, budgets and comparisons. It uses more credits.",
 			"input": 4,
 			"output": 16,
-			"status": "In Plus and Team"
+			"status": "In every plan"
 		},
 		{
 			"id": "gumbley-local",

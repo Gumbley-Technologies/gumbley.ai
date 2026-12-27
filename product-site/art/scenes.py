@@ -1,8 +1,9 @@
-"""Every scene is a function of p, which runs 0 to 1. Players go there and back, so p=0 and p=1 are the two ends of a loop.
+"""Every scene is a function of p, which runs 0 to 1, and of act, which says what happens. Players go there and back
+through each act, and every act starts from the same pose at p=0, so acts can follow each other in any order.
 
-    python3 scenes.py <scale> <samples> <threads, 0 = all> <first> <last> <scene> ...
+    python3 scenes.py <scale> <samples> <threads, 0 = all> <first> <last> <scene>[:act] ...
 
-    Frames run from 0 to STEPS and land in $OUT/<scene>/. Finished frames are skipped.
+    Frames run from 0 to STEPS and land in $OUT/<scene>/ as <act>-<frame>.png. Finished frames are skipped.
 """
 import os, sys, time
 import lib
@@ -134,15 +135,129 @@ def S_row(p):
         gum((-7.2 + i * 2.4, (i % 2) * .6, .55 * j), (3 - i) * 3, s, t, look=(max(-1, min(1, c)) * .7, .3), arms=[(1, (1.2, -.42, a)), (-1, (-1.2, -.42, a))], kick=j, sq=.09 * pre - .1 * j + .012, mouth=.9 * j, brow=j, blink=shut(p, (.45, .7, .85, .2, .3, .5, .6)[i]))
     cam((0, 0, 1.45), 41, 10, 0, 78)
 
-SZ = dict(hero=(1840, 640), herom=(800, 720), write=(880, 800), read=(880, 800), plan=(880, 800), approve=(900, 800), api=(960, 800), models=(1440, 700), one=(560, 480), plus=(560, 480), team=(960, 640), row=(1680, 540))
+# ── More to do: acts 1 and 2 ──
+# Each begins in the pose its scene has at p=0. o rises from 0 to 1 and stays there, which gives the player a place to hold.
+def hop(p, n=1): return abs(math.sin(math.pi * n * p)) ** 1.0 * (1 if p < 1 else 0)
+def go(a, b, o): return tuple(x + (y - x) * o for x, y in zip(a, b))
+
+def A_one(p, act):
+    o = osc(p); floor(); light(1.1)
+    if act == 1:                                                       # leans over for a closer look at you
+        gum((0, 0, 0), 10, 1.2, look=(.1 + .45 * o, .2 - .25 * o), arms=[(1, go((1.28, -.4, 1.42), (1.2, -.6, .6), o)), (-1, go((-1.28, -.45, .52), (-1.05, -.9, .9), o))], sq=breath(p, 4, .03), lean=(.2 * o, .16 * o), blink=shut(p, .55), brow=.9 * o, mouth=.35 * o)
+    else:                                                              # jumps for joy
+        j = hop(p, 2) * o ** .5; gum((0, 0, .5 * j), 10, 1.2, look=(.1, .2 + .2 * o), arms=[(1, go((1.28, -.4, 1.42), (1.22, -.42, 1.62), o)), (-1, go((-1.28, -.45, .52), (-1.22, -.42, 1.62), o))], sq=.03 * (1 - o) - .1 * j + .05 * o, kick=j, mouth=.95 * o, brow=.8 * o)
+    cam((0, -.1, 1.35), 11.6, 13, 0, 75)
+
+def A_plus(p, act):
+    o = osc(p); floor(); light(1.1); laptop((1.25, -.2, 0), -22, 1.05, 0 if act == 1 else p); paper((-1.7, -1.5, 0), 14, s=1.0); L, R = (-1.2, -.6, .5), (1.12, -.8, .55)
+    if act == 1:                                                       # stops to think
+        gum((-.75, .2, 0), 14, 1.2, look=(.5 - .75 * o, -.3 + .95 * o), arms=[(1, go(R, (.7, -1.15, .5), o)), (-1, go(L, (-.62, -1.12, .98), o))], sq=breath(p, 4), lean=(.05 - .12 * o, .05), blink=shut(p, .5), brow=.8 * o)
+    else:                                                              # it worked
+        h = hop(p, 3) * o ** .5; gum((-.75, .2, .16 * h), 14, 1.2, look=(.5 - .4 * o, -.3 + .6 * o), arms=[(1, go(R, (1.22, -.5, 1.55), o)), (-1, go(L, (-1.22, -.5, 1.55), o))], sq=breath(p, 4) - .05 * h, kick=.6 * h, lean=(.05, .05), mouth=.9 * o, brow=.8 * o)
+    cam((.05, -.25, 1.15), 12.8, 17, 0, 75)
+
+def A_write(p, act):
+    o = osc(p); floor(); light(1.1); paper((.35, -1.5, 0), 8, s=1.75, upto=.35); envelope((-2.05, -1.15, 0), 24, s=1.1); envelope((2.35, .3, 0), -18, s=1.1, color='#FFF3D6', seal=BLUE); L, R, T = (-1.25, -.4, .5), (.8, -1.12, .86), (-.1, -.95, .06)
+    if act == 1:                                                       # lifts the pencil and looks for the word
+        HW = go(R, (1.0, -.95, 1.15), o); T = go(T, (.62, -1.35, 1.05), o)
+        gum((-.55, .55, 0), 10, 1.3, look=(.2 - .5 * o, -.75 + 1.4 * o), arms=[(1, HW), (-1, go(L, (-.6, -1.12, .98), o))], sq=breath(p), lean=(-.06 * o, .09 - .06 * o), blink=shut(p, .55), brow=.8 * o)
+    else:                                                              # leans in to read it back
+        HW = go(R, (1.12, -.85, .95), o); T = go(T, (.95, -.95, .3), o)
+        gum((-.55, .55, 0), 10, 1.3, look=(.2 + .35 * math.sin(math.pi * 3 * p) * o, -.75 - .1 * o), arms=[(1, HW), (-1, go(L, (-1.1, -.85, .45), o))], sq=breath(p), lean=(.05 * o, .09 + .13 * o), blink=shut(p, .7), brow=.4 * o, mouth=.4 * o)
+    held_pencil(T, palm((-.55, .55, 0), 10, 1.3, HW)); cam((.1, -.35, 1.05), 13.4, 25, -6, 70)
+
+def A_read(p, act):
+    o = osc(p); floor(); light(1.1); paper((.55, -1.35, 0), -8, s=1.95, mark=3); paper((2.35, .7, 0), -22, s=1.2, color='#FFF7DE'); L, R, T = (-1.25, -.4, .55), (.72, -1.08, .8), (.1, -1.6, .55)
+    if act == 1:                                                       # down to the small print
+        HR = go(R, (.95, -1.15, .62), o); T = go(T, (.75, -2.15, .4), o)
+        gum((-.85, .6, 0), 20, 1.3, look=(.1 + .25 * o, -.75 - .15 * o), arms=[(1, HR), (-1, go(L, (-1.1, -.85, .45), o))], sq=breath(p), lean=(.06 * o, .1 + .13 * o), blink=shut(p, .6), brow=.3 * o)
+    else:                                                              # looks up at you, something doesn't add up
+        HR = go(R, (1.05, -.9, .7), o); T = go(T, (.6, -1.75, .45), o)
+        gum((-.85, .6, 0), 20, 1.3, look=(.1 - .2 * o, -.75 + 1.05 * o), arms=[(1, HR), (-1, go(L, (-.6, -1.12, .98), o))], sq=breath(p), lean=(-.1 * o, .1 - .06 * o), blink=shut(p, .5), brow=.9 * o)
+    held_glass(palm((-.85, .6, 0), 20, 1.3, HR), T, 1.05); cam((.3, -.25, 1.05), 13.8, 26, 6, 70)
+
+def A_plan(p, act):
+    o = osc(p); floor(); light(1.1); calendar((-.95, -1.9, 0), 10, 1.2, pick=9); ball(.22, (1.75, -1.75, .22), mat('#FF9F1C', .3, .5)); L, R = (-1.25, -.4, 1.25), (1.15, -.65, .85); h = 0
+    if act == 1:                                                       # reaches into the bag
+        gum((-.75, .5, 0), 14, 1.3, look=(.5 + .35 * o, .15 + .1 * o), arms=[(1, go(R, (1.42, -.5, 1.42), o)), (-1, go(L, (-1.25, -.4, .6), o))], sq=breath(p, 4), lean=(.16 * o, 0), blink=shut(p, .5), brow=.6 * o, mouth=.4 * o); w = 5 * math.sin(math.pi * 6 * p) * math.sin(math.pi * p)
+    else:                                                              # checks the date on the calendar
+        gum((-.75, .5, 0), 14, 1.3, look=(.5 - 1.0 * o, .15 - 1.0 * o), arms=[(1, go(R, (.75, -1.15, .5), o)), (-1, go(L, (-.95, -1.0, .62), o))], sq=breath(p, 4), lean=(-.05 * o, .14 * o), blink=shut(p, .5), brow=.4 * o); w = 0; h = .5 * hop(p, 3)
+    bag((1.45, .35, 0), -14 + w, 1.45); ball(.26, (.95, -1.5, .26 + h), mat('#F2452F', .18, .8, .15), scale=(1.06, 1, .92) if h < .07 else (1, 1, 1)); cam((.05, -.4, 1.1), 13.2, 24, -5, 70)
+
+def A_approve(p, act):
+    o = osc(p); l0 = pop(0, .3, .16); floor(); light(1.15, 1.2); button((1.35, -1.1, 0), 1.45); R, L = (1.12, -.82, 1.12), (-1.28, -.45, .6); G = (.45 * l0 + .05, -.55 * l0); N = (.05 * l0, .06 * l0)
+    if act == 1:                                                       # reads the letter once more
+        gum((-.95, .4, 0), 16, 1.6, look=(G[0] - .6 * o, G[1] - .75 * o), arms=[(1, go(R, (1.2, -.6, .7), o)), (-1, go(L, (-1.0, -1.0, .72), o))], sq=breath(p, 2, .03), lean=(N[0] - .07 * o, N[1] + .13 * o), blink=shut(p, .6), brow=.3 * o)
+    else:                                                              # waves you over
+        w = math.sin(math.pi * 6 * p) * o; gum((-.95, .4, 0), 16, 1.6, look=(G[0] - .1 * o, G[1] + .4 * o), arms=[(1, go(R, (1.22 + .13 * w, -.5, 1.55 + .05 * w), o)), (-1, go(L, (-1.2, -.6, .5), o))], sq=breath(p, 2, .03), lean=(N[0] + .06 * w, N[1]), blink=shut(p, .45), brow=.8 * o, mouth=.8 * o)
+    envelope((-1.55, -2.25, 0), 16, s=1.35, seal=BLUE); cam((.1, -.4, 1.45), 15.6, 18, 4, 72)
+
+def A_api(p, act):
+    o = osc(p); floor(); light(1.1); laptop((1.5, .1, 0), -20, 1.35, 0); ha = (1.08, -.9, .62); L = (-1.25, -.35, 1.1); lift = .35 if act == 1 else 0; k = mat('#FFC93C', .35, .5)
+    if act == 1: gum((-1.35, .45, 0), 14, 1.25, look=(.55 + .25 * o, .15 - .25 * o), arms=[(1, ha), (-1, go(L, (-.62, -1.12, .98), o))], sq=breath(p, 4), lean=(.1 * o, .05 * o), blink=shut(p, .55), brow=.7 * o)   # watches the blocks
+    else:                                                              # turns to you and cheers
+        h = hop(p, 3) * o ** .5; gum((-1.35, .45, 0), 14, 1.25, look=(.55 - .5 * o, .15 + .15 * o), arms=[(1, ha), (-1, go(L, (-1.22, -.42, 1.62), o))], sq=breath(p, 4) - .06 * h, lean=(-.05 * o, 0), mouth=.9 * o, brow=.8 * o)
+    tube([tuple(palm((-1.35, .45, 0), 14, 1.25, ha)), (.15, -1.3, .14), (-.85, -2.0, .09), (.4, -2.35, .09), (1.4, -1.6, .09), (.75, -.55, .1)], .07, k); capsule((.75, -.55, .1), (.95, -.3, .12), .12, mat('#1A2447', .3, .6))
+    for i, (x, y, z, c) in enumerate([(3.0, -1.5, 0, '#FF6B4A'), (2.5, -1.85, 0, '#22D3C5'), (2.78, -1.65, .42, '#FFC93C')]): u = lift * hop(p, 2) * (1.6 if i == 2 else .5 if i == 1 else .8) * (1 if p < 1 else 0); box((.42, .42, .42), (x, y, z + .21 + u), mat(c, .4, .5), .07, rot=(0, 0, 12 + i * 17 + 90 * o * (act == 1) * (i == 2)))
+    cam((.4, -.5, 1.05), 15.4, 23, 0, 70)
+
+def A_team(p, act):
+    o = osc(p); floor(); light(1.15, 1.2)
+    for i, (x, y, yw, s, l) in enumerate([(-3.0, -.1, 22, 1.0, .3), (-1.15, 1.35, 8, 1.12, .1), (1.0, 1.35, -6, 1.02, -.1), (3.25, -.2, -20, 1.06, -.3)]):
+        t0 = pop(0, (.15, .85, .6, .35)[i], .14) * (1 - o); u0 = (0, 1, 1, 0)[i] * .7 * t0; R, L = (1.15, -.65, .6 + u0), (-1.15, -.65, .6 + (.7 * t0 if i in (0, 3) else 0)); w = math.sin(math.pi * 6 * p + i) * o
+        if act == 1: h = 0; look = (l + (-.35, -.2, .2, .35)[i] * o, -.45 + .6 * t0 + .75 * o); arms = [(1, go(R, (1.22 + .1 * w, -.45, 1.5) if i % 2 == 0 else (1.15, -.65, .6), o)), (-1, go(L, (-1.22 + .1 * w, -.45, 1.5) if i % 2 else (-1.15, -.65, .6), o))]; m = .8 * o   # everyone waves
+        else: h = pop(p, .3 + .15 * i, .09) if p < 1 else 0; look = (l + (.3, .2, -.2, -.3)[i] * o, -.45 + .6 * t0 - .2 * o + .7 * h); arms = [(1, go(R, (1.0, -.95, .55 + .9 * h), o)), (-1, go(L, (-1.0, -.95, .55 + .9 * h), o))]; m = .8 * h                                       # one after another they get it
+        gum((x, y, .28 * h), yw, s, look=look, arms=arms, sq=breath(p, 2 + 2 * (i % 2), .03) - .05 * h, kick=h, lean=(.05 * t0 + .04 * w * (act == 1), .05), mouth=max(.85 * t0, m), brow=max(t0, m), blink=shut(p, (.5, .4, .65, .55)[i]))
+    paper((-.35, -1.35, 0), -8, s=1.45, mark=2); paper((.95, -1.5, 0), 12, s=1.15, color='#FFF7DE'); cam((.1, -.1, 1.1), 18.6, 22, 0, 72)
+
+def A_row(p, act):
+    floor(); light(1.2, 1.7); o = osc(p)
+    for i, (s, t, l) in enumerate([(.85, 1, .3), (1.15, 1, .15), (.95, 1.25, 0), (1.3, 1, 0), (.9, 1, -.1), (1.1, 1.2, -.2), (.95, 1, -.3)]):
+        j0 = pop(0, .08 + i * .14, .1); q0 = pop(0, .08 + i * .14 - .13, .06); u = 1 - min(1, 3 * p); u = u * u; c = (-.5 - i) / 3.5; k0 = max(-1, min(1, c)) * .7; sway = math.sin(math.pi * 3 * p) * (1 if p < 1 else 0)
+        j = j0 * u + (hop(p, 3) * .8 * o if act == 2 else 0); a = .52 + 1.0 * j0 * u + (1.0 * o if act == 2 else .15 * abs(sway))     # act 1 sways together, act 2 jumps together
+        gum((-7.2 + i * 2.4, (i % 2) * .6, .55 * j), (3 - i) * 3, s, t, look=(k0 * (1 - o) + (.6 * sway if act == 1 else l * .3) * o, .3), arms=[(1, (1.2, -.42, a)), (-1, (-1.2, -.42, a))], kick=j, sq=.09 * q0 * u - .1 * j + .012, lean=(.2 * sway * o if act == 1 else 0, 0), mouth=max(.9 * j0 * u, (.9 if act == 2 else .35) * o), brow=max(j0 * u, .7 * o), blink=shut(p, (.45, .7, .6, .5, .55, .5, .6)[i]))
+    cam((0, 0, 1.45), 41, 10, 0, 78)
+
+def A_models(p, act):
+    o = osc(p); floor(); light(1.2, 1.4); h = hop(p, 2) * o                                                                                    # the reader looks up, the others wave
+    gum((-3.7, -.35, .3 * h), 12, .92, look=(.3 + .4 * o, .1), arms=[(1, (1.2, -.45, 1.0 + .5 * o)), (-1, (-1.2, -.45, 1.0 - .4 * o))], sq=.09 - .13 * h, mouth=.4 + .3 * o, kick=h, brow=.6, blink=shut(p, .5), eye=1.05)
+    g = gum((0, 0, 0), 0, 1.08, tall=1.42, look=(-.45 + .5 * o, -.6 + .85 * o), arms=[(1, go((.85, -1.05, .74), (1.05, -.95, .8), o)), (-1, go((-.85, -1.05, .74), (-1.05, -.95, .8), o))], sq=breath(p, 2, .02), blink=shut(p, .55), brow=.8 * o, mouth=.5 * o); glasses(g, 1.42, -.45 + .5 * o); paper((0, -1.66, .8), 0, s=1.1, rot=(38, 0, 0))
+    house((3.95, .25, 0), 1.12, -6); w = math.sin(math.pi * 6 * p) * o; gum((3.95, -.1, 0), -8, .92, look=(-.4 * o, .1), arms=[(-1, (-1.15, -.6, .5)), (1, go((1.12, -.5, .5), (1.0 + .08 * w, -.95, 1.35), o))], lean=(.05 * w, 0), sq=breath(p), blink=shut(p, .7), mouth=.6 * o, brow=.5 * o); cam((.1, -.2, 1.75), 26, 14, 0, 72)
+
+def A_hero(p, act):
+    o = osc(p); floor(); light(1.25, 1.7); pile(); HR = go((.8, -1.12, .74), (1.05, -.9, .7), o)
+    gum((-4.5, .35, 0), 16, 1.12, look=(.25 + .35 * o, -.8 + 1.0 * o), arms=[(1, HR), (-1, go((-1.25, -.4, .5), (-.6, -1.12, .98), o))], lean=(-.06 * o, .06 - .04 * o), sq=breath(p), blink=shut(p, .5), brow=.9 * o); held_glass(palm((-4.5, .35, 0), 16, 1.12, HR), go((-3.9, -2.0, .5), (-3.45, -2.1, .45), o), .95); paper((-3.55, -1.9, 0), -6, s=1.7, mark=3)
+    h = hop(p, 3) * o; g = gum((-1.0, 1.75, .12 * h), 28, 1.0, look=(.4 - .9 * o, .3 - .1 * o), arms=[(1, (.7, -1.1, .66 + .12 * h)), (-1, (-.7, -1.1, .66 + .12 * h))], lean=(-.06 * o, .04), sq=.05 - .07 * h, mouth=.7 * o, brow=.6 * o, blink=shut(p, .4)); q = parcel((0, -1.48, .46 + .16 * h), 0, .85); q.parent = g      # tosses the parcel
+    HW = go((-.95, -1.12, .8), (-1.05, -.95, 1.05), o); paper((2.15, -2.15, 0), 8, s=1.6, upto=.45)
+    gum((2.95, .1, 0), -20, 1.12, look=(-.5 + .55 * o, -.8 + 1.35 * o), arms=[(-1, HW), (1, go((1.25, -.35, .5), (.62, -1.12, .98), o))], sq=breath(p, 2), lean=(-.04 + .08 * o, .08 - .05 * o), blink=shut(p, .6), brow=.8 * o); held_pencil(go((1.75, -1.55, .06), (1.35, -1.5, .75), o), palm((2.95, .1, 0), -20, 1.12, HW), .085, 1.8)   # looks for the word
+    j = hop(p, 2) * o; button((7.0, -1.3, 0), 1.35); gum((8.6, .75, .4 * j), -14, 1.25, look=(-.15 - .1 * o, .35), arms=[(-1, go((-1.25, -.8, .95), (-1.22, -.42, 1.6), o)), (1, go((1.25, -.35, 1.42), (1.22, -.42, 1.6), o))], sq=.035 - .1 * j, kick=j, mouth=.9 * o, brow=.8 * o); cam((-1.05, -.35, 1.0), 48, 22, 0, 72)
+
+def A_herom(p, act):
+    o = osc(p); j = hop(p, 2) * o; l = -.9 * pop(0, .55, .1); floor(); light(1.15, 1.2); button((1.15, -1.15, 0), 1.15); gum((-.75, .3, .35 * j), 14, 1.35, look=(.15, .35 + l), arms=[(1, go((1.15, -.98, 1.02), (1.22, -.5, 1.58), o)), (-1, go((-1.25, -.35, 1.4), (-1.22, -.42, 1.6), o))], sq=.035 - .1 * j, kick=j, mouth=.95 * o, brow=.8 * o)
+    envelope((-2.1, -1.9, 0), 22); envelope((-2.05, -1.85, .08), -6, color='#FFF3D6', seal=BLUE); paper((-.35, -2.7, 0), -10, mark=3); bag((2.2, 1.6, 0), -16, 1.1); parcel((-2.9, 1.3, 0), 20, 1.1); cam((-.1, -.4, 1.1), 15.4, 22, 0, 68)
+
+# Looks over the edge of the footer. The bottom of the picture is the edge, so there is no floor and no shadow.
+def over(z, **k): light(1.15); gum((0, 0, z), 4, 2.0, **k); cam((0, 0, 3.6), 17.6, 4, 0, 78)
+REST = {1: (1.02, -.75, 1.02), -1: (-1.02, -.75, 1.02)}
+
+def S_peek(p):
+    o = osc(p); s = math.sin(math.pi * 2 * p) * math.sin(math.pi * p) ** .5
+    over(-.1 + .12 * o, look=(.75 * s, .1 + .15 * o), arms=[(k, REST[k]) for k in REST], sq=breath(p, 2, .02), lean=(.07 * s, .05), blink=shut(p, .5), brow=.6 * o, mouth=.35 * o)
+
+def A_peek(p, act):
+    o = osc(p); w = math.sin(math.pi * 6 * p) * o
+    if act == 1: over(-.1 + .12 * o, look=(.1 * o, .1 + .15 * o), arms=[(1, REST[1]), (-1, go(REST[-1], (-1.24 + .14 * w, -.45, 1.6 + .04 * w), o))], sq=breath(p, 2, .02), lean=(-.05 * w, .05), blink=shut(p, .3), brow=.8 * o, mouth=.8 * o)   # waves
+    else: d = math.sin(math.pi * min(1, p / .5)) ** 2 if p < .5 else 0; h = hop(max(0, p - .5) * 2, 1); over(-.1 - 1.15 * d + .35 * h + .12 * o, look=(0, .1 + .3 * h), arms=[(k, go(REST[k], (k * 1.22, -.42, 1.6), h)) for k in REST], sq=breath(p, 2, .02) + .06 * d - .06 * h, lean=(0, .05), blink=shut(p, .25), brow=.8 * o, mouth=.9 * o)   # ducks, then pops up
+
+SZ = dict(hero=(1840, 640), herom=(800, 720), write=(880, 800), read=(880, 800), plan=(880, 800), approve=(900, 800), api=(960, 800), models=(1440, 700), one=(560, 480), plus=(560, 480), team=(960, 640), row=(1680, 540), peek=(1100, 640))
 if __name__ == '__main__':
     scale, spp, thr, a, b = float(sys.argv[1]), *map(int, sys.argv[2:6])
     for k in sys.argv[6:]:
-        os.makedirs(f'{OUT}/{k}', exist_ok=True)
+        k, act = (k.split(':') + ['0'])[:2]; act = int(act); os.makedirs(f'{OUT}/{k}', exist_ok=True)
         for i in range(a, b + 1):
-            out = f'{OUT}/{k}/{i:02d}.png'
+            out = f'{OUT}/{k}/{act}-{i:02d}.png'
             if os.path.exists(out): continue
             w, h = SZ[k]; s = reset(int(w * scale), int(h * scale), spp); t = time.time()
             s.cycles.max_bounces = 5; s.cycles.use_adaptive_sampling = True; s.cycles.adaptive_threshold = .04
             if thr: s.render.threads_mode = 'FIXED'; s.render.threads = thr
-            globals()['S_' + k](i / STEPS); render(out); print('T', k, i, round(time.time() - t, 1), flush=True)
+            globals()['A_' + k](i / STEPS, act) if act else globals()['S_' + k](i / STEPS); render(out); print('T', k, act, i, round(time.time() - t, 1), flush=True)

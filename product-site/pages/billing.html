@@ -7,35 +7,37 @@
 	</div>
 	<div class="billing-grid">
 		<section class="tile plan-now">
-			<h2 class="h4">Plus, paid monthly</h2>
-			<p class="price"><span data-price="plus"></span> <small>a month</small></p>
+			<h2 class="h4">Starter, paid monthly</h2>
+			<p class="price"><span data-price="starter"></span> <small>a month</small></p>
 			<p class="quiet">Renews on January 12, 2027</p>
 			<div class="actions start">
-				<a class="btn btn-lg btn-primary" href="{{url:signup}}" data-plan="plus">Change plan</a
+				<a class="btn btn-lg btn-primary" href="{{url:signup}}" data-plan="pro">Change plan</a
 				><button type="button" class="btn btn-lg" data-cancel>Cancel plan</button>
 			</div>
 			<div class="confirm" data-cancel-box hidden>
 				<p>
-					<b>Cancel Plus?</b> You’d keep it until January 12, 2027, and your chats would stay in
+					<b>Cancel Starter?</b> You’d keep it until January 12, 2027, and your chats would stay in
 					your account.
 				</p>
 				<div class="actions start">
 					<button type="button" class="btn" data-cancel-yes>Cancel plan</button
-					><button type="button" class="btn" data-cancel-no>Keep Plus</button>
+					><button type="button" class="btn" data-cancel-no>Keep Starter</button>
 				</div>
 			</div>
 			<p class="result" role="status" data-billing-result></p>
 		</section>
 		<section class="tile">
-			<h2 class="h4">This month’s use</h2>
+			<h2 class="h4">Credits this month</h2>
 			<div class="meter">
-				<p><span>Messages</span><b>1,840 of 5,000</b></p>
+				<p><span>Used</span><b>1,840 of 5,000</b></p>
 				<div role="img" aria-label="37 percent used"><i style="width: 36.8%"></i></div>
+				<p class="quiet small">Refills on January 12, 2027.</p>
 			</div>
 			<div class="meter">
-				<p><span>API</span><b>$6.20</b></p>
-				<p class="quiet small">Added to your next invoice.</p>
+				<p><span>Added credits</span><b>0</b></p>
+				<p class="quiet small">Credits you add last 12 months.</p>
 			</div>
+			<button type="button" class="btn" data-preview-action="Adding credits">Add credits</button>
 		</section>
 		<section class="tile wide">
 			<h2 class="h4">Invoices</h2>

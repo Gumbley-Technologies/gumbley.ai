@@ -44,14 +44,12 @@
 
 	/* ── Plan and billing period, shared by pricing and sign-up ── */
 	const state = {
-		plan: new URLSearchParams(location.search).get('plan') || store.get('plan') || 'plus',
-		cycle: store.get('cycle') === 'yearly' ? 'yearly' : 'monthly',
-		seats: 2
+		plan: new URLSearchParams(location.search).get('plan') || store.get('plan') || 'free',
+		cycle: store.get('cycle') === 'yearly' ? 'yearly' : 'monthly'
 	};
-	if (!plan(state.plan)) state.plan = 'plus';
-	const seatsFor = (p) => (p.perSeat ? state.seats : 1);
-	const due = (p, seats, cycle) =>
-		p.monthly * seats * (cycle === 'yearly' ? C.yearlyMonthsCharged : 1);
+	if (!plan(state.plan)) state.plan = 'free';
+	const rate = (p) => (state.cycle === 'yearly' ? p.yearly : p.monthly);
+	const due = (p) => (state.cycle === 'yearly' ? p.yearly * 12 : p.monthly);
 
 	const paint = () => {
 		store.set('plan', state.plan);
@@ -60,31 +58,38 @@
 			b.setAttribute('aria-pressed', String(b.dataset.cycle === state.cycle))
 		);
 		$$('.plans [data-price]').forEach((n) => {
-			n.textContent = whole(
-				due(plan(n.dataset.price), 1, state.cycle) / (state.cycle === 'yearly' ? 12 : 1)
-			);
+			n.textContent = whole(rate(plan(n.dataset.price)));
+		});
+		$$('[data-per]').forEach((n) => {
+			n.textContent =
+				state.cycle === 'yearly' ? `a month, ${whole(due(plan(n.dataset.per)))} a year` : 'a month';
 		});
 		$$('[data-cycle-note]').forEach((n) => {
-			n.textContent =
-				(state.cycle === 'yearly' ? 'Billed once a year, for ten months.' : 'Billed every month.') +
-				' Tax is added at checkout if it applies.';
+			n.textContent = `Prices are in US dollars and billed ${state.cycle === 'yearly' ? 'once a year' : 'every month'}. Tax is added at checkout if it applies.`;
 		});
 		const box = $('[data-signup]');
 		if (!box) return;
 		const p = plan(state.plan);
-		const n = seatsFor(p);
-		$$('[name=plan]', box).forEach((r) => (r.checked = r.value === state.plan));
-		$('[data-seats]', box).hidden = !p.perSeat;
+		const paid = p.monthly > 0;
+		$$('[name=plan]', box).forEach((r) => {
+			const each = plan(r.value);
+			r.checked = r.value === state.plan;
+			if (each.monthly) $('span', r.parentElement).textContent = `${whole(rate(each))} a month`;
+		});
+		$$('[data-paid]', box).forEach((n) => (n.hidden = !paid));
 		const row = (a, b) => el('div', {}, el('dt', { textContent: a }), el('dd', { textContent: b }));
-		const rows = [row('Plan', p.name)];
-		if (p.perSeat) rows.push(row('People', String(n)));
-		rows.push(row('Price', `${whole(p.monthly)} a month${p.perSeat ? ' each' : ''}`));
-		if (state.cycle === 'yearly')
-			rows.push(row('Months charged', `${C.yearlyMonthsCharged} of 12`));
+		const rows = [
+			row('Plan', p.name),
+			row('Credits', `${p.credits.toLocaleString('en-US')} a month`),
+			row('Price', paid ? `${whole(rate(p))} a month` : 'Free')
+		];
+		if (paid && state.cycle === 'yearly') rows.push(row('Billed', '12 months together'));
 		$('[data-summary]', box).replaceChildren(...rows);
-		$('[data-due]', box).textContent = cents(due(p, n, state.cycle));
-		$('[data-renews]', box).textContent =
-			`Renews on ${longDate(addMonths(today, state.cycle === 'yearly' ? 12 : 1))} at the same price.`;
+		$('[data-due]', box).textContent = cents(paid ? due(p) : 0);
+		$('[data-renews]', box).textContent = paid
+			? `Renews on ${longDate(addMonths(today, state.cycle === 'yearly' ? 12 : 1))} at the same price.`
+			: 'No card needed. Your credits refill every month.';
+		$('[data-go]', box).textContent = paid ? 'Continue to payment' : 'Create my account';
 		$('[data-signup-result]', box).textContent = '';
 	};
 	$$('[data-cycle]').forEach((b) =>
@@ -115,22 +120,13 @@
 					{ className: 'choice', htmlFor: r.id },
 					r,
 					el('b', { textContent: p.name }),
+					el('span', { textContent: '$0' }),
 					el('span', {
-						textContent: `${whole(p.monthly)} ${p.perSeat ? 'per person a month' : 'a month'}`
-					}),
-					el('span', { className: 'quiet', textContent: p.for })
+						className: 'quiet',
+						textContent: `${p.credits.toLocaleString('en-US')} credits. ${p.for}`
+					})
 				);
 			})
-		);
-		const seats = $('#seats');
-		const setSeats = (n) => {
-			state.seats = Math.min(500, Math.max(2, Math.round(n) || 2));
-			seats.value = state.seats;
-			paint();
-		};
-		seats.addEventListener('change', () => setSeats(+seats.value));
-		$$('[data-step]', signup).forEach((b) =>
-			b.addEventListener('click', () => setSeats(state.seats + +b.dataset.step))
 		);
 		const email = $('#email');
 		const help = $('[data-email-help]');
@@ -147,24 +143,25 @@
 		$('form', signup).addEventListener('submit', (e) => {
 			e.preventDefault();
 			if (!check()) return email.focus();
+			const paid = plan(state.plan).monthly > 0;
 			if (C.checkoutUrl) {
 				const q = new URLSearchParams({
 					plan: state.plan,
 					cycle: state.cycle,
-					seats: seatsFor(plan(state.plan)),
 					email: email.value.trim()
 				});
 				return location.assign(`${C.checkoutUrl}?${q}`);
 			}
-			$('[data-signup-result]', signup).textContent =
-				'Payments aren’t connected yet, so nothing was charged and no account was created.';
+			$('[data-signup-result]', signup).textContent = paid
+				? 'Payments aren’t connected yet, so nothing was charged and no account was created.'
+				: 'Sign-up isn’t open yet, so no account was created.';
 		});
 	}
 
 	/* ── Billing (sample account) ── */
 	const billing = $('[data-billing]');
 	if (billing) {
-		const p = plan('plus');
+		const p = plan('starter');
 		$('[data-price]', billing).textContent = whole(p.monthly);
 		$('[data-invoices]', billing).replaceChildren(
 			...['December 12, 2026', 'November 12, 2026', 'October 12, 2026'].map((d) =>
@@ -172,7 +169,7 @@
 					'tr',
 					{},
 					el('td', { textContent: d }),
-					el('td', { textContent: 'Plus' }),
+					el('td', { textContent: p.name }),
 					el('td', { className: 'num', textContent: cents(p.monthly) }),
 					el('td', { textContent: 'Paid' })
 				)
@@ -205,28 +202,7 @@
 		);
 	}
 
-	/* ── Pricing calculators ── */
-	const people = $('#people');
-	if (people) {
-		const draw = () => {
-			const n = +people.value;
-			$('[data-out=people]').textContent = n;
-			const rows = C.plans
-				.filter((p) => (n === 1 ? !p.perSeat : p.perSeat || p.id === 'plus'))
-				.map((p) =>
-					el(
-						'tr',
-						{},
-						el('td', { textContent: p.perSeat || n === 1 ? p.name : `${p.name}, ${n} accounts` }),
-						el('td', { className: 'num', textContent: whole(p.monthly * n * 12) }),
-						el('td', { className: 'num', textContent: whole(due(p, n, 'yearly')) })
-					)
-				);
-			$('[data-year-rows]').replaceChildren(...rows);
-		};
-		people.addEventListener('input', draw);
-		draw();
-	}
+	/* ── API cost estimate ── */
 	const api = $('[data-apicalc]');
 	if (api) {
 		const sel = $('#api-model');
@@ -347,216 +323,115 @@
 		});
 	}
 
-	/* ── Home: three scripted jobs that recompute ── */
-	const copyText = async (text) => {
-		try {
-			await navigator.clipboard.writeText(text);
-			return true;
-		} catch {
-			return false;
-		}
-	};
-	const jobs = $('[data-jobs]');
-	if (jobs) {
-		const tabs = $$('[data-job]', jobs);
+	/* ── Tabs that swap a panel ── */
+	$$('[data-work]').forEach((box) => {
+		const tabs = $$('[data-tab]', box);
 		tabs.forEach((b) =>
 			b.addEventListener('click', () => {
 				press(tabs, b);
-				$$('[data-panel]', jobs).forEach((p) => (p.hidden = p.dataset.panel !== b.dataset.job));
+				$$('[data-tabpanel]', box).forEach(
+					(p) => (p.hidden = p.dataset.tabpanel !== b.dataset.tab)
+				);
 			})
 		);
+	});
 
-		const letters = {
-			warm: 'Hi Priya, I’m so sorry your mugs arrived chipped. That’s no way to start a morning. We’re packing a new set for you at no cost, and you can keep or recycle the old ones. Is the address on your order still right?',
-			short:
-				'Hi Priya, sorry about the chipped mugs. We’ll send a new set for free, and there’s no need to return the old ones. Is your address still the same?',
-			formal:
-				'Dear Priya, thank you for letting us know that your mugs arrived damaged. We apologize for the inconvenience. We will send a replacement set at no charge, and no return is required. Please confirm your delivery address.'
-		};
-		const letter = $('[data-letter]', jobs);
-		const tones = $$('[data-tone]', jobs);
-		const copy = $('[data-copy-letter]', jobs);
-		const setTone = (b) => {
-			press(tones, b);
-			letter.textContent = letters[b.dataset.tone];
-			copy.textContent = 'Copy reply';
-		};
-		tones.forEach((b) => b.addEventListener('click', () => setTone(b)));
-		copy.addEventListener('click', async () => {
-			copy.textContent = (await copyText(letter.textContent))
-				? 'Copied'
-				: 'Select the text to copy it';
+	/* ── Approve buttons and copyable messages ── */
+	document.addEventListener('click', async (e) => {
+		const ok = e.target.closest('[data-ok]');
+		if (ok) {
+			ok.textContent = 'Approved';
+			ok.disabled = true;
+		}
+		const copy = e.target.closest('[data-copy]');
+		if (!copy) return;
+		try {
+			await navigator.clipboard.writeText($('p', copy.parentElement).textContent);
+			copy.textContent = 'Copied';
+		} catch {
+			copy.textContent = 'Select the text to copy it';
+		}
+	});
+
+	/* ── Connected apps: search, and jump to a category ── */
+	const library = $('[data-library]');
+	if (library) {
+		const search = $('#app-search');
+		const found = $('[data-found]', library);
+		const panels = $$('[data-catpanel]', library);
+		const request = $('[data-request] a', library);
+		const address = request.href;
+		search.addEventListener('input', () => {
+			const named = search.value.trim();
+			const words = named.toLowerCase().split(/\s+/).filter(Boolean);
+			let count = 0;
+			panels.forEach((p) => {
+				const hits = $$('[data-app]', p).filter((li) => {
+					li.hidden = !words.every((w) => li.dataset.app.includes(w));
+					return !li.hidden;
+				});
+				p.hidden = !hits.length;
+				count += hits.length;
+			});
+			found.textContent = !named
+				? ''
+				: count
+					? `${count} ${count === 1 ? 'app matches' : 'apps match'} “${named}”.`
+					: `Nothing matches “${named}” yet. You can ask for it below.`;
+			request.href = named ? `${address}%3A%20${encodeURIComponent(named)}` : address;
 		});
-		setTone(tones[0]);
-
-		const end = $('#lease-end');
-		const notice = $('[data-notice]', jobs);
-		const drawNotice = () => {
-			const [y, m, d] = end.value.split('-').map(Number);
-			if (!y) return (notice.textContent = 'Choose the date your lease ends.');
-			const by = new Date(y, m - 1, d - 60);
-			notice.textContent =
-				by < today
-					? `The deadline was ${longDate(by)}. Talk to your landlord now.`
-					: `Give written notice by ${longDate(by)}.`;
-		};
-		end.addEventListener('input', drawNotice);
-		drawNotice();
-
-		const eaters = $('#eaters');
-		const budget = $('#budget');
-		const drawDinners = () => {
-			const n = +eaters.value;
-			const max = +budget.value;
-			const meals = [
-				['Chickpea curry with rice', 3.5],
-				['Sheet-pan chicken and potatoes', 6],
-				['Pasta with greens and beans', 3.75]
-			];
-			const total = () => meals.reduce((t, [, c]) => t + c * n, 0);
-			const swaps = [];
-			if (total() > max) {
-				meals[1] = ['Egg fried rice', 2.75];
-				swaps.push('the chicken for egg fried rice');
-			}
-			if (total() > max) {
-				meals[2] = ['Lentil soup and toast', 2.25];
-				swaps.push('the pasta for lentil soup');
-			}
-			$('[data-out=eaters]').textContent = n;
-			$('[data-out=budget]').textContent = whole(max);
-			const row = (a, b, c = '') =>
-				el(
-					'tr',
-					{ className: c },
-					el('td', { textContent: a }),
-					el('td', { className: 'num', textContent: b })
-				);
-			$('[data-dinners]', jobs).replaceChildren(
-				...meals.map(([t, c]) => row(t, cents(c * n))),
-				row('Total', cents(total()), 'sumrow')
-			);
-			const left = max - total();
-			const swapped = swaps.length ? `I swapped ${swaps.join(' and ')}. ` : '';
-			$('[data-dinner-note]', jobs).textContent =
-				left < 0
-					? `${swapped}It’s still ${cents(-left)} over. Try a bigger budget or fewer people.`
-					: `${swapped}${left ? `That leaves ${cents(left)}.` : 'That’s exactly your budget.'} Prices are estimates.`;
-		};
-		[eaters, budget].forEach((i) => i.addEventListener('input', drawDinners));
-		drawDinners();
-	}
-
-	const prompts = $('[data-prompts]');
-	if (prompts) {
-		const lines = {
-			home: [
-				'Turn this list of chores into a plan for Saturday. We have two adults and three hours.',
-				'Explain this insurance letter in plain words and tell me if I have to do anything.',
-				'Write a kind message asking my neighbour to keep their dog in at night.'
-			],
-			work: [
-				'Turn these notes into decisions, owners and deadlines. List anything that has no owner.',
-				'Read this contract and pull out every date, cost and notice period.',
-				'Shorten this update to five sentences for someone who missed the project.'
-			],
-			shop: [
-				'Write a product description from these facts. Don’t add anything I haven’t told you.',
-				'Draft a reply to this two-star review. Apologize once and offer a fix.',
-				'Compare these three supplier quotes in a table, with delivery included.'
-			],
-			school: [
-				'Quiz me on this chapter, one question at a time. Tell me why when I’m wrong.',
-				'Find the weakest argument in my essay. Don’t rewrite it.',
-				'Explain this formula with an example from cooking.'
-			]
-		};
-		const tabs = $$('[data-place]', prompts);
-		const status = $('[data-prompt-status]', prompts);
-		const draw = (b) => {
-			press(tabs, b);
-			status.textContent = '';
-			$('[data-prompt-list]', prompts).replaceChildren(
-				...lines[b.dataset.place].map((t) => {
-					const c = el('button', { type: 'button', className: 'btn', textContent: 'Copy' });
-					c.setAttribute('aria-label', `Copy: ${t}`);
-					c.addEventListener('click', async () => {
-						const ok = await copyText(t);
-						$$('button', c.closest('ul')).forEach((x) => (x.textContent = 'Copy'));
-						if (ok) c.textContent = 'Copied';
-						status.textContent = ok
-							? 'Copied. Paste it into a new chat.'
-							: 'Your browser blocked copying. Select the text instead.';
-					});
-					return el('li', {}, el('span', { textContent: t }), c);
-				})
-			);
-		};
-		tabs.forEach((b) => b.addEventListener('click', () => draw(b)));
-		draw(tabs[0]);
-	}
-
-	/* ── Business: the visitor's own numbers ── */
-	const worth = $('[data-worth]');
-	if (worth) {
-		const get = (id) => +$(id, worth).value;
-		const draw = () => {
-			const n = get('#w-people');
-			const mins = get('#w-min');
-			const rate = get('#w-rate');
-			const value = ((n * mins) / 60) * rate * (52 / 12);
-			const cost = plan('team').monthly * n;
-			$('[data-out=w-people]').textContent = n;
-			$('[data-out=w-min]').textContent = mins;
-			$('[data-out=w-rate]').textContent = whole(rate);
-			$('[data-w-value]').textContent = `${cents(value)} a month`;
-			$('[data-w-cost]').textContent = `${cents(cost)} a month`;
-			$('[data-w-label]').textContent =
-				value >= cost ? 'Worth more than it costs by' : 'Costs more than it saves by';
-			$('[data-w-net]').textContent = cents(Math.abs(value - cost));
-		};
-		worth.addEventListener('input', draw);
-		draw();
-	}
-
-	/* ── Assistant: the approval step ── */
-	const approval = $('[data-approval]');
-	if (approval) {
-		const result = $('[data-approval-result]', approval);
-		const actions = $('[data-approval-actions]', approval);
-		const draft = $('#draft');
-		$$('[data-approve]', approval).forEach((b) =>
+		const buttons = $$('[data-cat]', library);
+		buttons.forEach((b) =>
 			b.addEventListener('click', () => {
-				const yes = b.dataset.approve === 'yes';
-				const again = el('button', {
-					type: 'button',
-					className: 'btn',
-					textContent: 'Try it again'
-				});
-				again.addEventListener('click', () => {
-					result.replaceChildren();
-					actions.hidden = false;
-					draft.disabled = false;
-					$('[data-approve]', approval).focus();
-				});
-				result.replaceChildren(
-					yes
-						? 'Approved. In the finished product, the message would go out now. '
-						: 'Nothing was sent. Gumbley would ask what you’d like to change. ',
-					again
-				);
-				actions.hidden = true;
-				draft.disabled = true;
-				again.focus();
+				if (search.value) {
+					search.value = '';
+					search.dispatchEvent(new Event('input'));
+				}
+				buttons.forEach((x) => x.removeAttribute('aria-current'));
+				b.setAttribute('aria-current', 'true');
+				const p = panels.find((x) => x.dataset.catpanel === b.dataset.cat);
+				p.scrollIntoView({ block: 'start' });
+				$('h2', p).focus({ preventScroll: true });
 			})
 		);
+	}
+
+	/* ── The header turns solid once the page moves ── */
+	const bar = $('.header');
+	const stick = () => bar.classList.toggle('stuck', scrollY > 24);
+	addEventListener('scroll', stick, { passive: true });
+	stick();
+
+	/* ── Example chats arrive one line at a time ── */
+	const calm = matchMedia('(prefers-reduced-motion: reduce)');
+	if ('IntersectionObserver' in window && !calm.matches && store.get('motion') !== 'off') {
+		const seen = new IntersectionObserver(
+			(entries) =>
+				entries.forEach((e) => {
+					if (!e.isIntersecting) return;
+					seen.unobserve(e.target);
+					$$('.thread > li', e.target).forEach((li, i) =>
+						setTimeout(() => li.classList.add('shown'), 350 + i * 1100)
+					);
+				}),
+			{ threshold: 0.35 }
+		);
+		$$('[data-play]').forEach((c) => {
+			c.classList.add('waiting');
+			seen.observe(c);
+		});
 	}
 
 	/* ── Scenes: play each loop while it is on screen ──
 	   A loop is a video with colour on top and transparency below. One WebGL
 	   canvas joins the halves and copies the result onto the page. Without
 	   WebGL or video, or when less motion is asked for, the still stays. */
-	const calm = matchMedia('(prefers-reduced-motion: reduce)');
+	const unpack = (id, type) => {
+		const packed = document.getElementById(id);
+		if (!packed) return null;
+		const bytes = Uint8Array.from(atob(packed.textContent), (ch) => ch.charCodeAt(0));
+		return URL.createObjectURL(new Blob([bytes], { type }));
+	};
 	const sceneEls = $$('[data-scene]');
 	const joiner = (g) => {
 		const shader = (type, src) => {
@@ -624,12 +499,9 @@
 		let onScreen = [];
 		let stopped = store.get('motion') === 'off';
 		let frame = 0;
-		const address = (name) => {
-			const packed = document.getElementById(`loop-${name}`);
-			if (!packed) return `/_site/scenes/${name}.mp4`;
-			const bytes = Uint8Array.from(atob(packed.textContent), (ch) => ch.charCodeAt(0));
-			return URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
-		};
+		const addresses = {};
+		const address = (name) =>
+			(addresses[name] ??= unpack(`loop-${name}`, 'video/mp4') ?? `/_site/scenes/${name}.mp4`);
 		const loopFor = (box) => {
 			if (!loops.has(box)) {
 				const video = el('video', { muted: true, loop: true, playsInline: true });
@@ -666,6 +538,7 @@
 				if (!frame) frame = requestAnimationFrame(tick);
 			}
 			toggle.hidden = calm.matches;
+			document.documentElement.classList.toggle('still', stopped);
 			toggle.textContent = stopped ? 'Play animations' : 'Pause animations';
 		};
 		const watch = new IntersectionObserver(
@@ -691,13 +564,19 @@
 	/* ── Single-file preview: one view per hash ── */
 	const views = $$('[data-view]');
 	if (views.length) {
+		const stills = {};
 		const show = () => {
-			const id = views.some((v) => v.dataset.view === location.hash.slice(1))
-				? location.hash.slice(1)
-				: 'home';
-			views.forEach((v) => (v.hidden = v.dataset.view !== id));
+			const id = decodeURIComponent(location.hash.slice(1));
+			const view = views.find((v) => v.dataset.view === id) ?? views[0];
+			$$('[data-still]', view).forEach((img) => {
+				const name = img.dataset.still;
+				img.src = stills[name] ??= unpack(`still-${name}`, 'image/webp');
+				img.removeAttribute('data-still');
+			});
+			views.forEach((v) => (v.hidden = v !== view));
+			document.body.dataset.page = view.dataset.view;
 			$$('[data-nav]').forEach((a) =>
-				a.dataset.nav === id
+				a.dataset.nav === view.dataset.section
 					? a.setAttribute('aria-current', 'page')
 					: a.removeAttribute('aria-current')
 			);
