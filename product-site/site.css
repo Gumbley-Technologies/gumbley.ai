@@ -21,21 +21,21 @@
 
 :root {
 	color-scheme: light dark;
-	--bg: light-dark(#fcfcfc, #141715);
-	--ink: light-dark(#101712, #f4f7f4);
-	--ink-2: light-dark(#566059, #a3ada6);
-	--line: light-dark(#10171224, #ffffff24);
-	--fill: light-dark(#1017120f, #ffffff1a);
-	--card: light-dark(#ffffff, #1e2320);
-	--stone: light-dark(#f1f3f1, #1c201d);
-	--butter: light-dark(#ffe9a8, #3b3213);
-	--sky: light-dark(#cfe8ff, #15304a);
-	--blush: light-dark(#ffd9d0, #46261d);
-	--mint: light-dark(#cdefd7, #15402a);
-	--green: light-dark(#0b7a3b, #35c874);
-	--on-green: light-dark(#ffffff, #06200f);
-	--forest: #0e3b24;
-	--night: #13263a;
+	--bg: light-dark(#fbfcff, #0b1024);
+	--ink: light-dark(#101b47, #f3f6ff);
+	--ink-2: light-dark(#525c80, #a6b1d2);
+	--line: light-dark(#101b4724, #ffffff24);
+	--fill: light-dark(#101b470f, #ffffff1a);
+	--card: light-dark(#ffffff, #1a2244);
+	--stone: light-dark(#eff3fc, #141b39);
+	--lime: light-dark(#dcf8bd, #24401c);
+	--sky: light-dark(#d3e6ff, #16305f);
+	--lilac: light-dark(#e3dfff, #2c2760);
+	--aqua: light-dark(#c3f4ee, #0c4350);
+	--blue: light-dark(#1550d6, #6db4ff);
+	--on-blue: light-dark(#ffffff, #071233);
+	--lagoon: light-dark(#a9efe6, #0a3b4b);
+	--night: #0c1538;
 	--error: light-dark(#b3261e, #ff9a8f);
 	--display: Gabarito, 'Trebuchet MS', system-ui, sans-serif;
 	--text: Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -94,10 +94,9 @@ textarea {
 	color: inherit;
 }
 :focus-visible {
-	outline: 3px solid light-dark(#0b7a3b, #35c874);
+	outline: 3px solid var(--blue);
 	outline-offset: 3px;
 }
-.stage-green :focus-visible,
 .stage-night :focus-visible,
 .night :focus-visible {
 	outline-color: #fff;
@@ -402,7 +401,7 @@ main:not(:has(.finale)) {
 		background-color 0.15s;
 }
 .btn:hover {
-	background: light-dark(#1017121f, #ffffff2b);
+	background: light-dark(#101b471f, #ffffff2b);
 }
 .btn:active {
 	transform: scale(0.97);
@@ -421,16 +420,16 @@ main:not(:has(.finale)) {
 	color: var(--bg);
 }
 .btn-primary {
-	background: var(--green);
-	color: var(--on-green);
+	background: var(--blue);
+	color: var(--on-blue);
 }
 .btn-primary:hover {
-	background: light-dark(#096330, #56d88d);
+	background: light-dark(#0f3fb0, #93c8ff);
 }
 .btn-white,
 .btn-white:hover {
 	background: #fff;
-	color: #101712;
+	color: #101b47;
 }
 .btn-icon {
 	width: 52px;
@@ -445,7 +444,7 @@ main:not(:has(.finale)) {
 	font-weight: 600;
 	text-decoration-thickness: 2px;
 	text-underline-offset: 5px;
-	text-decoration-color: var(--green);
+	text-decoration-color: var(--blue);
 }
 .link:hover {
 	text-decoration-color: currentColor;
@@ -488,7 +487,7 @@ main:not(:has(.finale)) {
 	cursor: pointer;
 }
 .seg [aria-pressed='true'] {
-	background: light-dark(#fff, #3a423d);
+	background: light-dark(#fff, #33407a);
 	box-shadow: 0 1px 4px #0002;
 }
 .field label {
@@ -501,7 +500,7 @@ main:not(:has(.finale)) {
 	width: 100%;
 	min-height: 54px;
 	padding: 12px 18px;
-	border: 1px solid light-dark(#10171280, #ffffff80);
+	border: 1px solid light-dark(#101b4780, #ffffff80);
 	border-radius: 18px;
 	background: var(--card);
 }
@@ -542,7 +541,7 @@ textarea.input {
 	width: 100%;
 	height: 36px;
 	margin: 0;
-	accent-color: var(--green);
+	accent-color: var(--blue);
 }
 
 /* Home opening */
@@ -631,17 +630,17 @@ textarea.input {
 .stone {
 	background: var(--stone);
 }
-.mint {
-	background: var(--mint);
+.aqua {
+	background: var(--aqua);
 }
-.butter {
-	background: var(--butter);
+.lime {
+	background: var(--lime);
 }
 .sky {
 	background: var(--sky);
 }
-.blush {
-	background: var(--blush);
+.lilac {
+	background: var(--lilac);
 }
 .night {
 	background: var(--night);
@@ -650,14 +649,14 @@ textarea.input {
 .panel {
 	padding: clamp(28px, 5vw, 80px);
 }
-.butter .lead,
+.lime .lead,
 .sky .lead,
-.blush .lead,
-.mint .lead {
-	color: light-dark(#2f3a33, #d5ddd7);
+.lilac .lead,
+.aqua .lead,
+.stage-lagoon .lead {
+	color: light-dark(#2b3763, #d3dcf5);
 }
 .night .lead,
-.stage-green .lead,
 .stage-night .lead {
 	color: #ffffffd9;
 }
@@ -747,7 +746,7 @@ blockquote cite {
 	color: var(--ink-2);
 }
 mark {
-	background: var(--butter);
+	background: var(--lime);
 	color: inherit;
 	border-radius: 4px;
 	padding-inline: 3px;
@@ -880,7 +879,7 @@ mark {
 	top: 0.36em;
 	width: 14px;
 	height: 8px;
-	border: solid var(--green);
+	border: solid var(--blue);
 	border-width: 0 0 3px 3px;
 	border-radius: 1px;
 	transform: rotate(-45deg);
@@ -959,17 +958,17 @@ mark {
 }
 
 /* Full-width scenes */
-.stage-green,
+.stage-lagoon,
 .stage-night {
 	margin-top: clamp(80px, 10vw, 152px);
-	color: #fff;
 	overflow: hidden;
 }
-.stage-green {
-	background: var(--forest);
+.stage-lagoon {
+	background: var(--lagoon);
 }
 .stage-night {
 	background: var(--night);
+	color: #fff;
 }
 .first {
 	margin-top: 0;
@@ -1069,7 +1068,7 @@ mark {
 	max-width: 85%;
 	padding: 11px 17px;
 	border-radius: 22px;
-	background: var(--mint);
+	background: var(--aqua);
 }
 .it {
 	max-width: 95%;
@@ -1081,8 +1080,8 @@ mark {
 	margin: 0;
 	padding: 22px 24px;
 	border-radius: 24px;
-	background: #0b1722;
-	color: #e8f1f7;
+	background: #060b20;
+	color: #e6eeff;
 	font:
 		15px/1.6 ui-monospace,
 		SFMono-Regular,
@@ -1197,14 +1196,14 @@ td:last-child {
 	background: var(--sky);
 }
 .plan-plus {
-	background: var(--butter);
+	background: var(--lime);
 }
 .plan-team {
-	background: var(--mint);
+	background: var(--aqua);
 }
 .plan .quiet,
 .plan small {
-	color: light-dark(#2f3a33, #d5ddd7);
+	color: light-dark(#2b3763, #d3dcf5);
 }
 .plan .btn {
 	margin-block: 6px 10px;
@@ -1279,7 +1278,7 @@ td:last-child {
 	width: 22px;
 	height: 22px;
 	margin: 0;
-	accent-color: var(--green);
+	accent-color: var(--blue);
 }
 .choice b {
 	font: 500 22px/1.2 var(--display);
@@ -1288,14 +1287,14 @@ td:last-child {
 	grid-column: 2 / -1;
 }
 .choice:has(:checked) {
-	background: var(--mint);
-	box-shadow: inset 0 0 0 2px var(--green);
+	background: var(--aqua);
+	box-shadow: inset 0 0 0 2px var(--blue);
 }
 .choice:has(:checked) .quiet {
 	color: inherit;
 }
 .choice:has(:focus-visible) {
-	outline: 3px solid var(--green);
+	outline: 3px solid var(--blue);
 	outline-offset: 3px;
 }
 @media (max-width: 480px) {
@@ -1327,11 +1326,11 @@ td:last-child {
 	align-self: start;
 	padding: 32px;
 	border-radius: 32px;
-	background: var(--butter);
+	background: var(--lime);
 }
 .summary .quiet,
 .summary dt {
-	color: light-dark(#4a4326, #d9d3bd);
+	color: light-dark(#33472a, #d0e2c5);
 }
 [data-summary] {
 	display: grid;
@@ -1375,10 +1374,10 @@ td:last-child {
 	width: 100%;
 }
 .plan-now {
-	background: var(--butter);
+	background: var(--lime);
 }
 .plan-now .quiet {
-	color: light-dark(#4a4326, #d9d3bd);
+	color: light-dark(#33472a, #d0e2c5);
 }
 .confirm {
 	display: grid;
@@ -1406,7 +1405,7 @@ td:last-child {
 	display: block;
 	height: 100%;
 	border-radius: 9px;
-	background: var(--green);
+	background: var(--blue);
 }
 @media (min-width: 900px) {
 	.billing-grid {

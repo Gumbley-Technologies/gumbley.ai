@@ -38,6 +38,7 @@ for name in sys.argv[2:] or sorted(p.name for p in src.iterdir()):
         if veil is None: veil = min(float(np.percentile(np.concatenate([a[:4].ravel(), a[:, :4].ravel(), a[:, -4:].ravel()]), 90)) + 0.01, 0.3)
         soft = np.clip((a - veil) / (1 - veil), 0, 1) * near; toe = np.clip(soft / 0.22, 0, 1)
         im[..., 3] = np.where(a > 0.93, a, soft * toe * (2 - toe))      # shadows ease out instead of stopping at a line
+        dim = np.clip(1 - im[..., :3].max(-1) / .12, 0, 1) * (a < 0.93); im[..., :3] += dim[..., None] * np.array([.05, .17, .40], np.float32)   # shadows in the brand's navy, not grey
         frames.append((im * 255 + 0.5).astype(np.uint8))
     seen = np.max([f[..., 3] for f in frames], 0) > 4
     ys, xs = np.where(seen); x0, y0 = xs.min(), ys.min(); w = (xs.max() - x0 + 1) // 2 * 2; h = (ys.max() - y0 + 1) // 2 * 2
@@ -45,7 +46,7 @@ for name in sys.argv[2:] or sorted(p.name for p in src.iterdir()):
     Image.fromarray(frames[0]).save(site / f'assets/art/{name}.webp', quality=86, method=6)
     out = site / f'assets/scenes/{name}.mp4'
     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h * 2}', '-r', str(FPS), '-i', '-',
-        '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '23', '-aq-mode', '3', '-g', '48',
+        '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '18', '-aq-mode', '3', '-g', '48',
         '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', '-an', str(out)], stdin=subprocess.PIPE)
     back = [frames[-1]] * 6 + frames[-5:0:-5] if name in RESET else frames[-2:0:-1]
     for f in frames + back:

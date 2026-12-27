@@ -14,7 +14,7 @@ Node 22, no packages to install.
 | ------------- | -------------------------------------------------------- |
 | `/`           | Landing page with three examples people can change       |
 | `/chat`       | The chat app: files, writing, privacy controls, phone    |
-| `/assistant`  | Gumbley, the assistant in development                    |
+| `/assistant`  | Gumshoe, the assistant in development                    |
 | `/models`     | Models, a chooser and API rates                          |
 | `/developers` | Quick start, cost estimator and key safety               |
 | `/business`   | Team plan and a calculator that uses the visitor's input |
@@ -24,13 +24,14 @@ Node 22, no packages to install.
 
 ## Scenes
 
-The characters are made for this site with Blender, from the scripts in `art/`.
+Gumshoe is made for this site with Blender, from the scripts in `art/`, after
+the mascot artwork.
 `{{art:name|Alt text}}` in a page places one: a still in `assets/art/`, and a loop
 in `assets/scenes/` that `site.js` plays over it while it is on screen. The still
 stays when a visitor asks their device for less motion, or presses "Pause
 animations" in the footer.
 
-`art/lib.py` builds Gumbley (body, sugar, face, arms), `art/base.py` holds simple
+`art/lib.py` builds Gumshoe (body, hood, face, arms), `art/base.py` holds simple
 props, and each `S_` function in `art/scenes.py` says what happens in a scene as
 `p` runs from 0 to 1. To change one (it needs `pip install bpy numpy pillow` and
 ffmpeg):

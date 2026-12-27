@@ -26,7 +26,7 @@ const PAGES = {
 	],
 	assistant: [
 		'/assistant',
-		'Gumbley, the assistant | Gumbley AI',
+		'Gumshoe, the assistant | Gumbley AI',
 		'A personal assistant in development at Gumbley AI. It asks before it acts.'
 	],
 	models: ['/models', 'Models | Gumbley AI', 'Find out which Gumbley model suits the job.'],
@@ -178,8 +178,8 @@ const doc = ({ title, desc, css, head = '', body, js }) => `<!DOCTYPE html>
 <title>${title}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="${desc}">
-<meta name="theme-color" content="#FCFCFC" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141715" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FBFCFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1024" media="(prefers-color-scheme: dark)">
 ${head}
 ${css}
 </head>
@@ -212,7 +212,7 @@ if (single) {
 		doc({
 			title: 'Gumbley AI product site',
 			desc: PAGES.home[2],
-			head: '<meta name="claude:search" content="Clickable preview of the Gumbley AI product website: home, chat, assistant, models, developers, business, pricing, plan sign-up and billing. Animated 3D scenes of a sugar-coated green gumdrop character doing chores. Prices are drafts and payments are off.">',
+			head: '<meta name="claude:search" content="Clickable preview of the Gumbley AI product website: home, chat, assistant, models, developers, business, pricing, plan sign-up and billing. Animated 3D scenes of Gumshoe, a blue jelly mascot, doing chores. Prices are drafts and payments are off.">',
 			css: `<style>${css}</style>`,
 			body: header('home') + views.join('\n') + footer,
 			js: `${loops()}<script>${read('site.js')}</script>`

@@ -9,7 +9,7 @@ def reset(w,h,samples=48):
     s.render.resolution_x=w; s.render.resolution_y=h; s.render.film_transparent=True
     s.render.image_settings.file_format='PNG'; s.render.image_settings.color_mode='RGBA'; s.render.image_settings.compression=15
     s.view_settings.view_transform='Standard'
-    W=D.worlds.new('w'); s.world=W; W.use_nodes=True; b=W.node_tree.nodes['Background']; b.inputs[0].default_value=(.93,.96,1,1); b.inputs[1].default_value=.75
+    W=D.worlds.new('w'); s.world=W; W.use_nodes=True; b=W.node_tree.nodes['Background']; b.inputs[0].default_value=(.93,.96,1,1); b.inputs[1].default_value=.62
     global M; M={}
     return s
 def lin(h): 
@@ -67,32 +67,25 @@ def tube(points,r,m,parent=None,cyclic=False,res=10):
     return o
 def capsule(a,b,r,m,parent=None):
     tube([a,b],r,m,parent); ball(r,a,m,parent); ball(r,b,m,parent)
-GREEN='#17B45A'; INK='#0C1F14'
-def bez(p0,p1,p2,p3,n): 
-    return [tuple((1-t)**3*a+3*(1-t)**2*t*b+3*(1-t)*t*t*c+t**3*d for a,b,c,d in zip(p0,p1,p2,p3)) for t in [i/n for i in range(n+1)]]
-PROF=[((x-120)/100,(224-y)/100) for x,y in bez((120,16),(190,16),(214,92),(220,184),40)+bez((220,184),(221,206),(206,224),(184,224),14)[1:]]
-def rad(z):
-    for (r1,z1),(r2,z2) in zip(PROF,PROF[1:]):
-        if z2<=z<=z1: return r1+(r2-r1)*((z1-z)/((z1-z2) or 1))
-    return .5
+BLUE='#0A63E0'
 # props
 def envelope(loc,yaw=0,parent=None,color='#FFFFFF',seal='#FF7A59',s=1,rot=None):
     e=empty(loc,yaw,s,parent,rot and [math.radians(a) for a in rot]); box((1.2,.8,.07),(0,0,.035),mat(color,.65),.03,e)
-    L=mat('#CBD5D0',.7); tube([(-.56,.36,.075),(0,-.03,.082)],.009,L,e,res=3); tube([(.56,.36,.075),(0,-.03,.082)],.009,L,e,res=3); cyl(.1,.03,(0,-.03,.09),mat(seal,.4,.3),e,b=.012); return e
+    L=mat('#C8D1E3',.7); tube([(-.56,.36,.075),(0,-.03,.082)],.009,L,e,res=3); tube([(.56,.36,.075),(0,-.03,.082)],.009,L,e,res=3); cyl(.1,.03,(0,-.03,.09),mat(seal,.4,.3),e,b=.012); return e
 def calendar(loc,yaw=0,s=1,parent=None,pick=9,rot=None):
     e=empty(loc,yaw,s,parent,rot and [math.radians(a) for a in rot]); box((1.5,1.45,.12),(0,0,.06),mat('#FFFFFF',.6),.06,e); box((1.5,.36,.13),(0,.55,.065),mat('#FF6B4A',.45,.2),.06,e)
-    for x in(-.42,.42): tube([(x,.62,.1),(x,.72,.26),(x,.84,.1)],.035,mat('#3A4540',.3,metal=.6),e)
+    for x in(-.42,.42): tube([(x,.62,.1),(x,.72,.26),(x,.84,.1)],.035,mat('#38415C',.3,metal=.6),e)
     for i in range(12):
-        c=i%4;r=i//4; on=i==pick; box((.24,.22,.05 if on else .02),(-.51+c*.34,.2-r*.3,.13),mat(GREEN if on else '#DDE4E0',.5),.02,e,seg=3)
+        c=i%4;r=i//4; on=i==pick; box((.24,.22,.05 if on else .02),(-.51+c*.34,.2-r*.3,.13),mat(BLUE if on else '#DCE3F1',.5),.02,e,seg=3)
     return e
 def pencil(a,b,parent=None,c='#FFC93C',r=.075):
     a=Vector(a);b=Vector(b); d=(b-a); L=d.length; q=d.to_track_quat('Z','Y'); e=empty(a,parent=parent); e.rotation_mode='QUATERNION'; e.rotation_quaternion=q
-    lathe([(1e-4,0),(.022,.06)],mat('#25302A',.5),e,n=24); lathe([(.022,.06),(r,.26)],mat('#F1D3A8',.7),e,n=24); cyl(r,L-.36,(0,0,.26+(L-.36)/2),mat(c,.35,.3),e,b=.008,n=6*4); cyl(r*1.03,.05,(0,0,L-.085),mat('#C9D1CD',.25,metal=.9),e,b=.01); cyl(r,.1,(0,0,L-.03),mat('#FF8D86',.6),e,b=.03); return e
+    lathe([(1e-4,0),(.022,.06)],mat('#1A2447',.5),e,n=24); lathe([(.022,.06),(r,.26)],mat('#F1D3A8',.7),e,n=24); cyl(r,L-.36,(0,0,.26+(L-.36)/2),mat(c,.35,.3),e,b=.008,n=6*4); cyl(r*1.03,.05,(0,0,L-.085),mat('#C9D1CD',.25,metal=.9),e,b=.01); cyl(r,.1,(0,0,L-.03),mat('#FF8D86',.6),e,b=.03); return e
 def check(loc,s,m,parent=None):
     e=empty(loc,0,s,parent)
     for a,b in(((-.26,0,0),(-.07,-.19,0)),((-.07,-.19,0),(.3,.21,0))): capsule(a,b,.055,m,e)
 def magnifier(loc,parent=None,rot=(0,0,0),s=1):
-    e=empty(loc,0,s,parent,[math.radians(a) for a in rot]); n=24; tube([(.42*math.cos(2*math.pi*i/8),.42*math.sin(2*math.pi*i/8),0) for i in range(8)],.06,mat('#25302A',.3,.4),e,True); cyl(.4,.04,(0,0,0),mat('#EAF7FF',.02,trans=.95),e,b=.015); capsule((0,-.5,0),(0,-1.15,0),.085,mat('#FF6B4A',.35,.4),e); return e
+    e=empty(loc,0,s,parent,[math.radians(a) for a in rot]); n=24; tube([(.42*math.cos(2*math.pi*i/8),.42*math.sin(2*math.pi*i/8),0) for i in range(8)],.06,mat('#1A2447',.3,.4),e,True); cyl(.4,.04,(0,0,0),mat('#EAF7FF',.02,trans=.95),e,b=.015); capsule((0,-.5,0),(0,-1.15,0),.085,mat('#FF6B4A',.35,.4),e); return e
 def floor():
     o=obj([(-60,-60,0),(60,-60,0),(60,60,0),(-60,60,0)],[(0,1,2,3)],mat('#FFFFFF',.9),False); o.is_shadow_catcher=True; return o
 def area(loc,target,size,power,color=(1,1,1)):
