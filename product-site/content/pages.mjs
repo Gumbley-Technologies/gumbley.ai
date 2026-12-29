@@ -1,6 +1,6 @@
 // Words for the product, use case, messaging and comparison pages. views.mjs lays them out.
 //
-// Chat lines:  '> text' is you, '+ icon|text' is a step he took, plain text is Gumshoe,
+// Chat lines:  '> text' is you, '+ icon|text' is a step he took, plain text is Gumbley,
 //              { to, via, text } is a draft waiting for your OK, { job, when } is a repeating job,
 //              { rows: [[name, detail, status, tone]] } is a short list. Tones: done, wait.
 
@@ -44,7 +44,7 @@ export const features = [
 			'> Show me Dina’s'
 		],
 		whatTitle: 'What he does with your email',
-		what: 'Gumshoe connects to Gmail or Outlook and reads new messages as they arrive. He answers in your tone, checks your calendar before he offers a time, and keeps each reply as a draft until you say send.',
+		what: 'Gumbley connects to Gmail or Outlook and reads new messages as they arrive. He answers in your tone, checks your calendar before he offers a time, and keeps each reply as a draft until you say send.',
 		exTitle: 'A question comes in at 7:40',
 		exText:
 			'He writes the answer before you’ve found your glasses. You read it, fix a word if you like, and say yes.',
@@ -138,7 +138,7 @@ export const features = [
 			'> Offer him that'
 		],
 		whatTitle: 'What he does with your schedule',
-		what: 'Gumshoe works with Google, Outlook or iCloud calendars and with booking tools such as Calendly and Acuity. Ask him to book, move or remind, and he drafts the message to the client along with the change.',
+		what: 'Gumbley works with Google, Outlook or iCloud calendars and with booking tools such as Calendly and Acuity. Ask him to book, move or remind, and he drafts the message to the client along with the change.',
 		exTitle: 'Moving a visit takes two texts',
 		exText:
 			'He checks your week, picks a gap that leaves time to drive there, and writes to the client.',
@@ -218,7 +218,7 @@ export const features = [
 			'> Agreed. Show me Birchwood'
 		],
 		whatTitle: 'What he does with your invoices',
-		what: 'Gumshoe reads QuickBooks, FreshBooks or Kick and compares what you’ve billed with what has arrived. He drafts invoices and reminders with the real amount and date. He can’t move your money.',
+		what: 'Gumbley reads QuickBooks, FreshBooks or Kick and compares what you’ve billed with what has arrived. He drafts invoices and reminders with the real amount and date. He can’t move your money.',
 		exTitle: 'The reminder nobody likes writing',
 		exText:
 			'Friendly the first time, clearer the second. You see the wording before your client does.',
@@ -303,7 +303,7 @@ export const features = [
 			'> Reply to both. Say sorry to Sam'
 		],
 		whatTitle: 'What he does with your reviews',
-		what: 'Gumshoe watches your Google Business Profile. When a job is finished he drafts a request for a review, and when one arrives he drafts the reply. Bad ones reach you straight away.',
+		what: 'Gumbley watches your Google Business Profile. When a job is finished he drafts a request for a review, and when one arrives he drafts the reply. Bad ones reach you straight away.',
 		exTitle: 'A three-star review, handled well',
 		exText: 'He looks up the job first, so the apology is about what happened.',
 		ex: [
@@ -382,7 +382,7 @@ export const features = [
 			'> Show me the invoice'
 		],
 		whatTitle: 'What’s in the brief',
-		what: 'Gumshoe looks across the apps you’ve connected and sends one message at the time you choose. It covers the day’s bookings, what changed overnight, money in and out, and anything waiting for your OK.',
+		what: 'Gumbley looks across the apps you’ve connected and sends one message at the time you choose. It covers the day’s bookings, what changed overnight, money in and out, and anything waiting for your OK.',
 		exTitle: 'Two minutes, and you’re caught up',
 		exText: 'Answer from the same chat. He gets on with it while you find your keys.',
 		ex: [
@@ -961,7 +961,7 @@ export const channels = [
 		name: 'iMessage and SMS',
 		icon: 'smartphone',
 		card: 'He’s a contact in your phone. Text him like anyone else.',
-		h1: 'Gumshoe in your messages',
+		h1: 'Gumbley in your messages',
 		sub: 'Save his number and send a text. There’s no app to open and nothing to learn.',
 		chat: [
 			'> What’s first tomorrow?',
@@ -999,8 +999,8 @@ export const channels = [
 		id: 'whatsapp',
 		name: 'WhatsApp',
 		icon: 'message-circle',
-		card: 'The same Gumshoe, in the app your clients and crew already use.',
-		h1: 'Gumshoe on WhatsApp',
+		card: 'The same Gumbley, in the app your clients and crew already use.',
+		h1: 'Gumbley on WhatsApp',
 		sub: 'Message him in WhatsApp, forward him anything and get the answer in the same chat.',
 		chat: [
 			'> Forwarded: “Can you do the 12th instead?”',
@@ -1042,10 +1042,10 @@ export const channels = [
 		name: 'Slack',
 		icon: 'message-square-text',
 		card: 'Mention him in a channel and the answer comes back in the thread.',
-		h1: 'Gumshoe in your team’s Slack',
+		h1: 'Gumbley in your team’s Slack',
 		sub: 'Send him a direct message, or mention him where the conversation is already happening.',
 		chat: [
-			'> @Gumshoe are we free to start Birch Lane on the 9th?',
+			'> @Gumbley are we free to start Birch Lane on the 9th?',
 			'Yes. Theo and Marta are both on, and the tiles arrive on the 8th.',
 			'> Book it and tell the client',
 			'It’s on the calendar. The client email is waiting for Lena’s OK.'
@@ -1054,7 +1054,7 @@ export const channels = [
 			[
 				'Answer in the thread',
 				'Everyone sees the same answer, with the source.',
-				'“@Gumshoe what did we quote?”'
+				'“@Gumbley what did we quote?”'
 			],
 			['Sum up a channel', 'For anyone who was off yesterday.', '“What did I miss?”'],
 			[
@@ -1081,16 +1081,16 @@ export const channels = [
 	}
 ];
 
-/* ── Compare ── Rows are [what, Gumshoe, the other option]. */
+/* ── Compare ── Rows are [what, Gumbley, the other option]. */
 export const compares = [
 	{
 		id: 'ai-chatbots',
 		name: 'AI chatbots',
 		icon: 'bot',
 		card: 'A chatbot answers questions. He also knows your calendar, and can act on it.',
-		h1: 'Gumshoe or a general AI chatbot?',
+		h1: 'Gumbley or a general AI chatbot?',
 		short:
-			'Use a chatbot when you want to think, write or learn. Use Gumshoe when something has to happen in your own apps, such as a reply, a booking or a reminder. Your plan includes the Gumbley AI chat app too, so you don’t have to pick only one.',
+			'Use a chatbot when you want to think, write or learn. Use Gumbley when something has to happen in your own apps, such as a reply, a booking or a reminder. Your plan includes the Gumbley AI chat app too, so you don’t have to pick only one.',
 		them: 'AI chatbot',
 		a: 'a chatbot',
 		rows: [
@@ -1139,9 +1139,9 @@ export const compares = [
 		name: 'AI receptionists',
 		icon: 'headset',
 		card: 'A receptionist picks up the phone. He looks after everything that follows.',
-		h1: 'Gumshoe or an AI receptionist?',
+		h1: 'Gumbley or an AI receptionist?',
 		short:
-			'An AI receptionist answers calls in your place. Gumshoe doesn’t pick up the phone. He texts back the calls you miss, then handles the booking, the reminder and the invoice. If the phone never stops, you may want both.',
+			'An AI receptionist answers calls in your place. Gumbley doesn’t pick up the phone. He texts back the calls you miss, then handles the booking, the reminder and the invoice. If the phone never stops, you may want both.',
 		them: 'AI receptionist',
 		a: 'an AI receptionist',
 		rows: [
@@ -1154,7 +1154,7 @@ export const compares = [
 			['Best at', 'Work before and after the call', 'The call itself']
 		],
 		price:
-			'Receptionists often charge by the call or by the minute, so a busy month costs more. Gumshoe is a flat monthly plan with a set number of credits.',
+			'Receptionists often charge by the call or by the minute, so a busy month costs more. Gumbley is a flat monthly plan with a set number of credits.',
 		pickUs: [
 			'You miss a few calls a day, not fifty',
 			'You’d like to see what’s said to clients',
@@ -1166,7 +1166,7 @@ export const compares = [
 			'You’re happy for software to speak for you'
 		],
 		faq: [
-			['Can Gumshoe answer my phone?', 'No. He works with texts, emails and the apps you connect.'],
+			['Can Gumbley answer my phone?', 'No. He works with texts, emails and the apps you connect.'],
 			[
 				'Can I use him with a receptionist service?',
 				'Yes. If it books into your calendar or sends you an email, he’ll pick it up from there.'
@@ -1179,9 +1179,9 @@ export const compares = [
 		name: 'Virtual assistants',
 		icon: 'user-check',
 		card: 'A person brings judgment. He brings six in the morning.',
-		h1: 'Gumshoe or a human virtual assistant?',
+		h1: 'Gumbley or a human virtual assistant?',
 		short:
-			'A good assistant can handle a delicate call, spot trouble and grow with you. Gumshoe can’t replace that. He’s for the small, regular work that doesn’t fill a person’s week, and for the hours when nobody’s at a desk.',
+			'A good assistant can handle a delicate call, spot trouble and grow with you. Gumbley can’t replace that. He’s for the small, regular work that doesn’t fill a person’s week, and for the hours when nobody’s at a desk.',
 		them: 'Human assistant',
 		a: 'a person',
 		rows: [
@@ -1207,7 +1207,7 @@ export const compares = [
 		],
 		faq: [
 			[
-				'Can my assistant use Gumshoe?',
+				'Can my assistant use Gumbley?',
 				'Yes. Add them to a group chat on Starter or up, and choose what they can approve.'
 			],
 			[
@@ -1222,9 +1222,9 @@ export const compares = [
 		name: 'Automation tools',
 		icon: 'workflow',
 		card: 'Automations follow the rule you built. He follows what you meant.',
-		h1: 'Gumshoe or an automation tool?',
+		h1: 'Gumbley or an automation tool?',
 		short:
-			'Automation tools are great when the same thing has to happen the same way every time. Gumshoe is better when the wording, the person or the decision changes. You set him up with a sentence, not a flowchart.',
+			'Automation tools are great when the same thing has to happen the same way every time. Gumbley is better when the wording, the person or the decision changes. You set him up with a sentence, not a flowchart.',
 		them: 'Automation tool',
 		a: 'an automation tool',
 		rows: [
@@ -1237,7 +1237,7 @@ export const compares = [
 			['Best at', 'Work that needs reading', 'Work that needs moving']
 		],
 		price:
-			'Automation tools tend to charge by the number of steps or runs. Gumshoe uses credits, and a longer task uses more.',
+			'Automation tools tend to charge by the number of steps or runs. Gumbley uses credits, and a longer task uses more.',
 		pickUs: [
 			'Each case is a little different',
 			'You don’t want to maintain a flowchart',
@@ -1265,9 +1265,9 @@ export const compares = [
 		name: 'CRM software',
 		icon: 'contact',
 		card: 'A CRM stores the record. He does the work the record is about.',
-		h1: 'Gumshoe or a CRM?',
+		h1: 'Gumbley or a CRM?',
 		short:
-			'They do different jobs. A CRM is the place your client records live. Gumshoe reads those records, keeps them current and does the follow-up. If you don’t have a CRM, he can start from your contacts and your inbox.',
+			'They do different jobs. A CRM is the place your client records live. Gumbley reads those records, keeps them current and does the follow-up. If you don’t have a CRM, he can start from your contacts and your inbox.',
 		them: 'CRM software',
 		a: 'a CRM',
 		rows: [
@@ -1279,7 +1279,7 @@ export const compares = [
 			['Learning curve', 'Send a text', 'A few evenings'],
 			['Best at', 'One busy owner', 'A sales team sharing a process']
 		],
-		price: 'CRMs often charge for each user. Gumshoe has one price per plan.',
+		price: 'CRMs often charge for each user. Gumbley has one price per plan.',
 		pickUs: [
 			'You have a CRM and nobody updates it',
 			'You don’t want one, but leads slip through',
@@ -1304,9 +1304,9 @@ export const compares = [
 		name: 'Personal assistant apps',
 		icon: 'sparkles',
 		card: 'Those look after your life. He looks after your business.',
-		h1: 'Gumshoe or a personal assistant app?',
+		h1: 'Gumbley or a personal assistant app?',
 		short:
-			'Personal assistant apps are made for your own errands, travel and reminders. Gumshoe is made for work that has clients in it, so he knows about quotes, invoices and what you can’t send without checking.',
+			'Personal assistant apps are made for your own errands, travel and reminders. Gumbley is made for work that has clients in it, so he knows about quotes, invoices and what you can’t send without checking.',
 		them: 'Personal assistant app',
 		a: 'a personal assistant app',
 		rows: [
@@ -1319,7 +1319,7 @@ export const compares = [
 			['Best at', 'Keeping clients looked after', 'Keeping you organized']
 		],
 		price:
-			'Many are free or bundled with a phone or an AI plan. Gumshoe has a free plan too, so you can try both on the same week.',
+			'Many are free or bundled with a phone or an AI plan. Gumbley has a free plan too, so you can try both on the same week.',
 		pickUs: [
 			'You have clients to answer',
 			'Your work runs on bookings and invoices',
@@ -1375,7 +1375,7 @@ export const work = [
 		id: 'brief',
 		tab: 'Morning brief',
 		art: 'plan',
-		alt: 'Gumshoe with a bag of groceries and a calendar',
+		alt: 'Gumbley with a bag of groceries and a calendar',
 		link: 'product/daily-brief',
 		title: 'Start the day already caught up.',
 		text: 'He’s been through the calendar and the inbox before you’re out of bed.',
@@ -1391,7 +1391,7 @@ export const work = [
 		id: 'leads',
 		tab: 'New leads',
 		art: 'write',
-		alt: 'Gumshoe writing on a large sheet with a yellow pencil',
+		alt: 'Gumbley writing on a large sheet with a yellow pencil',
 		link: 'use-cases/lead-follow-up',
 		title: 'The first good answer often wins.',
 		text: 'He reads the inquiry, checks your dates and drafts a proper reply.',
@@ -1407,7 +1407,7 @@ export const work = [
 		id: 'follow',
 		tab: 'Follow-ups',
 		art: 'one',
-		alt: 'Gumshoe waving',
+		alt: 'Gumbley waving',
 		link: 'use-cases/proposal-follow-up',
 		title: 'He remembers, so it isn’t awkward.',
 		text: 'Anyone who’s gone quiet gets one friendly nudge at the right time.',
@@ -1423,7 +1423,7 @@ export const work = [
 		id: 'remind',
 		tab: 'Reminders',
 		art: 'approve',
-		alt: 'Gumshoe beside a big yellow approve button',
+		alt: 'Gumbley beside a big yellow approve button',
 		link: 'product/scheduling',
 		title: 'Fewer people forget to turn up.',
 		text: 'Tomorrow’s clients get the time, the address and where to park.',
@@ -1439,7 +1439,7 @@ export const work = [
 		id: 'money',
 		tab: 'Invoices',
 		art: 'read',
-		alt: 'Gumshoe reading a document through a magnifying glass',
+		alt: 'Gumbley reading a document through a magnifying glass',
 		link: 'product/invoices-and-payments',
 		title: 'The money you’ve already earned.',
 		text: 'He knows what’s late and writes the note you’ve been putting off.',
@@ -1455,7 +1455,7 @@ export const work = [
 		id: 'reviews',
 		tab: 'Reviews',
 		art: 'team',
-		alt: 'Four Gumshoes gathered around shared papers',
+		alt: 'Four Gumbleys gathered around shared papers',
 		link: 'product/reviews',
 		title: 'Every review gets a real answer.',
 		text: 'By name, about their job, and never posted until you’ve read it.',

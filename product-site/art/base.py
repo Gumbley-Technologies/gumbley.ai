@@ -1,5 +1,5 @@
 """Scene setup, simple shapes, plain props, lights and camera."""
-import bpy, math, sys
+import bpy, json, math, sys
 from mathutils import Vector, Matrix
 D=bpy.data
 def reset(w,h,samples=48):
@@ -85,7 +85,9 @@ def check(loc,s,m,parent=None):
     e=empty(loc,0,s,parent)
     for a,b in(((-.26,0,0),(-.07,-.19,0)),((-.07,-.19,0),(.3,.21,0))): capsule(a,b,.055,m,e)
 def magnifier(loc,parent=None,rot=(0,0,0),s=1):
-    e=empty(loc,0,s,parent,[math.radians(a) for a in rot]); n=24; tube([(.42*math.cos(2*math.pi*i/8),.42*math.sin(2*math.pi*i/8),0) for i in range(8)],.06,mat('#1A2447',.3,.4),e,True); cyl(.4,.04,(0,0,0),mat('#EAF7FF',.02,trans=.95),e,b=.015); capsule((0,-.5,0),(0,-1.15,0),.085,mat('#FF6B4A',.35,.4),e); return e
+    e=empty(loc,0,s,parent,[math.radians(a) for a in rot]); n=24; tube([(.42*math.cos(2*math.pi*i/8),.42*math.sin(2*math.pi*i/8),0) for i in range(8)],.06,mat('#1A2447',.3,.4),e,True)
+    d=obj([(.362*math.cos(math.pi*i/24),.362*math.sin(math.pi*i/24),0) for i in range(48)],[tuple(range(48))],None,False,e); d['glass']=1; d.hide_render=True      # the glass itself: see glass()
+    capsule((0,-.5,0),(0,-1.15,0),.085,mat('#FF6B4A',.35,.4),e); return e
 def floor():
     o=obj([(-60,-60,0),(60,-60,0),(60,60,0),(-60,60,0)],[(0,1,2,3)],mat('#FFFFFF',.9),False); o.is_shadow_catcher=True; return o
 def area(loc,target,size,power,color=(1,1,1)):
@@ -94,3 +96,14 @@ def cam(target,dist,elev,azim=0,lens=85,shift=(0,0)):
     c=D.cameras.new('c'); c.lens=lens; c.shift_x,c.shift_y=shift; o=D.objects.new('c',c); bpy.context.collection.objects.link(o); e=math.radians(elev); a=math.radians(azim); t=Vector(target)
     o.location=t+Vector((dist*math.cos(e)*math.sin(a),-dist*math.cos(e)*math.cos(a),dist*math.sin(e))); o.rotation_euler=(t-o.location).to_track_quat('-Z','Y').to_euler(); bpy.context.scene.camera=o; return o
 def render(p): bpy.context.scene.render.filepath=p; bpy.ops.render.render(write_still=True)
+def glass(p):
+    """Where the magnifying glass sits in the picture. export.py makes what is inside it bigger, which stays sharp where bent glass smears."""
+    from bpy_extras.object_utils import world_to_camera_view as see
+    s=bpy.context.scene; bpy.context.view_layer.update()
+    for o in D.objects:
+        if 'glass' in o: q=[see(s,s.camera,o.matrix_world@v.co) for v in o.data.vertices]; open(p,'w').write(json.dumps([[c.x*s.render.resolution_x,(1-c.y)*s.render.resolution_y] for c in q]))
+def outline(p):
+    """The same picture as a clean cut-out: many samples, no light. The denoiser leaves a render's own edges rough."""
+    s=bpy.context.scene; m=D.materials.new('cut'); m.use_nodes=True; t=m.node_tree; e=t.nodes.new('ShaderNodeEmission'); t.links.new(e.outputs[0],t.nodes['Material Output'].inputs[0])
+    for o in D.objects: o.hide_render=o.hide_render or o.is_shadow_catcher or o.type=='LIGHT'
+    bpy.context.view_layer.material_override=m; c=s.cycles; c.samples=20; c.max_bounces=0; c.use_denoising=False; c.use_adaptive_sampling=False; render(p)

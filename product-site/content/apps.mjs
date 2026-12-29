@@ -33,7 +33,7 @@ export const apps = [
 		pitch:
 			'Gmail and Google Calendar in one connection, so the reply and the booking happen together.',
 		lead: 'He reads the message, then looks at the calendar.',
-		over: 'Most emails about work are really about a date. Gumshoe checks your week before he writes back, so the times he offers are times you have.',
+		over: 'Most emails about work are really about a date. Gumbley checks your week before he writes back, so the times he offers are times you have.',
 		read: ['Emails and attachments', 'Your calendars and free times', 'Labels and threads'],
 		change: [
 			'Send an email you approved',
@@ -193,7 +193,7 @@ export const apps = [
 		line: 'Works with your Bonsai clients, projects and invoices.',
 		pitch: 'Ask what is signed, what is unpaid and what is due.',
 		lead: 'Your freelance desk, in one answer.',
-		over: 'Contracts, time and invoices sit in different places in Bonsai. Gumshoe reads across them, so one question gets one answer.',
+		over: 'Contracts, time and invoices sit in different places in Bonsai. Gumbley reads across them, so one question gets one answer.',
 		read: ['Clients and projects', 'Contracts and proposals', 'Invoices and tracked time'],
 		change: ['Create a client or project', 'Draft an invoice', 'Send a reminder you approved'],
 		does: [
@@ -253,7 +253,7 @@ export const apps = [
 		line: 'Finds leads and deals, adds new ones and keeps notes tidy.',
 		pitch: 'New leads go in, old ones stay current, and you do it by text.',
 		lead: 'The record gets written while you drive.',
-		over: 'CRMs go stale because updating them is one more job at the end of the day. Tell Gumshoe what happened and he fills in the fields.',
+		over: 'CRMs go stale because updating them is one more job at the end of the day. Tell Gumbley what happened and he fills in the fields.',
 		read: ['Leads, contacts and accounts', 'Deals and stages', 'Notes and tasks'],
 		change: ['Add a lead', 'Update a deal or stage', 'Write a note or task'],
 		does: [
@@ -871,7 +871,7 @@ export const apps = [
 		line: 'Uses your Granola notes to write the follow-up.',
 		pitch: 'The call ends, and the follow-up is nearly written.',
 		lead: 'From the notes to the next step.',
-		over: 'Granola keeps the notes. Gumshoe reads them and turns what was agreed into an email, a task or a date.',
+		over: 'Granola keeps the notes. Gumbley reads them and turns what was agreed into an email, a task or a date.',
 		read: ['Meeting notes and summaries', 'Transcripts'],
 		change: ['Nothing. This one is read only'],
 		does: [
@@ -1001,7 +1001,7 @@ export const apps = [
 		line: 'Reads balances and transactions. It can’t move money.',
 		pitch: 'See if a payment has landed without logging in to the bank.',
 		lead: 'He can look. He can’t touch.',
-		over: 'You sign in with your bank through Plaid, so Gumshoe never sees your password. The link is read only: no transfers, no payments.',
+		over: 'You sign in with your bank through Plaid, so Gumbley never sees your password. The link is read only: no transfers, no payments.',
 		read: ['Balances', 'Transactions and pending payments'],
 		change: ['Nothing. This one is read only'],
 		does: [

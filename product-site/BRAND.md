@@ -1,29 +1,29 @@
 # Gumbley AI brand guide
 
-For the product site, and the starting point for the app and the Gumshoe
+For the product site, and the starting point for the app and the Gumbley
 assistant when those are designed.
 
 ## The idea
 
-Gumshoe does the legwork. You keep the final say. Every page, message and screen
+Gumbley does the legwork. You keep the final say. Every page, message and screen
 should make both halves true: work gets done, and the person can see it, change
 it or stop it.
 
 ## Names
 
 - **Gumbley AI** is the company's product: the chat app, the models and the API.
-- **Gumshoe** is the mascot and the personal assistant. He is "he". Use the name
-  for the character and the assistant only; models stay Gumbley Core, Reason and
-  Local.
+- **Gumbley** is the mascot and the personal assistant. He is "he". On its own the
+  name always means him, so write "Gumbley AI" in full for the product, the plans
+  and the chat app. Models are Gumbley Core, Reason and Local.
 
 ## Logo
 
-The logo is Gumshoe, flat, in `assets/mark.svg`: a blue to lime body, his hood
+The logo is Gumbley, flat, in `assets/mark.svg`: a blue to lime body, his hood
 over one side, and his face tipped to the right. Set "Gumbley AI" beside it in
 Gabarito 500. Keep clear space of a quarter of the mark's width. Don't recolour
 it, mirror it, straighten his head or move the hood to the other side.
 
-## Gumshoe
+## Gumbley
 
 He is smooth, glossy jelly. The colour falls from royal blue at the crown through
 sky and aqua to lime at the base. A thick hood grows from the back of his head
@@ -35,7 +35,7 @@ glasses are the one exception, for Gumbley Reason.
 - Give every scene one job, and put the thing being worked on in front. What he
   uses rests against the tip of a paddle.
 - The big yellow button means "you decide". Use it only where a person approves
-  something.
+  something. He shows it to you and never presses it himself.
 - A quick helper is small, a careful one is tall with glasses, and one that stays
   on our own servers sits in a house.
 - Props are chunky and real: cardboard, paper with a lifted corner, a grocery bag
@@ -47,11 +47,14 @@ glasses are the one exception, for Gumbley Reason.
 - **Thinking:** one paddle up with a finger raised, the other across his middle.
 - **Curious:** he leans, arms out, and looks at the thing.
 - **Delighted:** he jumps with his feet up, arms wide and mouth open.
+- Things behave as they do on a real desk. Pages, books and calendars face him, not
+  us. He writes from the far edge of the page toward himself. Nothing moves until
+  he moves it, and no paddle goes through anything.
 - He always breathes, blinks about once a loop and looks at his work. When the work
   is done he looks up at you.
 - He is soft. He squashes before a jump and stretches in the air.
-- Loops last about eleven seconds: three small things in turn, with a rest between
-  them. Every loop has a still, and motion can be paused.
+- Loops last seven to eleven seconds: two to five small things in turn, with a rest
+  between them. Every loop has a still, and motion can be paused.
 - Example chats arrive one message at a time. Nothing else on the page moves unless
   it is a row of short examples, and those stop under the pointer.
 
@@ -74,7 +77,7 @@ All of it comes from him: his blues, his aqua and his lime, with navy for words.
 | Approve     | `#FFC93C` | `#FFC93C` | Only the button that says yes |
 | Night       | `#0C1538` | `#0C1538` | Developers                    |
 
-Two skies use Gumshoe's own fade: the top of the home page, and the end of every
+Two skies use Gumbley's own fade: the top of the home page, and the end of every
 page, where he looks over the edge of the footer. Panels and buttons stay flat.
 
 ## Type and shape
@@ -88,7 +91,7 @@ colour, and no border or shadow.
 Plain, warm, short. Talk to "you". Say what gets done, then who decides. Name real
 tasks: a late invoice, a moved visit, a three-star review. No exclamation marks, no hype, no
 invented numbers or customers. When something is a draft or a sample, say so next
-to it. Write "he" for Gumshoe, never "the AI".
+to it. Write "he" for Gumbley, never "the AI".
 
 ## Chats on the page
 
@@ -98,7 +101,7 @@ fewer. What he did on his own is a quiet line with an icon ("Checked open
 invoices"). What needs a yes is a card with the exact words and a yellow button.
 Other companies' apps are letter tiles in our colours, not their logos.
 
-## Designing the Gumshoe assistant
+## Designing the Gumbley assistant
 
 - **Show the steps.** List what it did in plain past tense: "Found the
   appointment".

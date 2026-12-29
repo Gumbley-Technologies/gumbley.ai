@@ -1,4 +1,4 @@
-"""Gumshoe, the Gumbley AI mascot: a smooth jelly body that fades from blue to lime, a floppy hood, paddle arms and a face that can act."""
+"""Gumbley, the Gumbley AI mascot: a smooth jelly body that fades from blue to lime, a floppy hood, paddle arms and a face that can act."""
 import numpy as np
 import base
 from base import *
@@ -27,7 +27,7 @@ def skin(kind, H=2.18):
     at = N.new('ShaderNodeAttribute'); at.attribute_name = 'fade'; ramp = N.new('ShaderNodeValToRGB'); L.new(at.outputs['Fac'], ramp.inputs[0])
     stops = {'body': ((0, '#C4F98C'), (.1, '#74EDAA'), (.23, '#12DCC8'), (.41, '#00A2E2'), (.6, '#006ADC'), (.78, '#0A35BE'), (1, '#2234BE')),
              'hood': ((0, '#10C0E0'), (.3, '#0784DC'), (.65, '#0849CC'), (1, '#0C40C8')),
-             'limb': ((0, '#04A2BA'), (.5, '#0492C6'), (1, '#0474CE')),
+             'limb': ((0, '#04A2BA'), (.55, '#0499CC'), (1, '#0597DE')),
              'foot': ((0, '#0CBE9C'), (1, '#0494B4'))}[kind]
     el = ramp.color_ramp.elements
     while len(el) < len(stops): el.new(.5)
@@ -79,7 +79,7 @@ def gum(loc=(0, 0, 0), yaw=0, s=1, tall=1, look=(0, 0), smile=1, arms=None, pare
         sq=0, lean=(0, 0), blink=0, mouth=0, brow=0, feet=True, point=None, kick=0, detail=1, seed=1):
     """look: gaze (sideways, up), -1..1.  sq: squash (+) or stretch (-).  lean: (sideways, forward).
     blink: 0 open, 1 shut.  mouth: 0 smile, 1 wide open.  brow: 0 calm, 1 surprised.  arms: [(side, tip of the paddle)].
-    point: side of the arm that holds up a finger.  kick: 1 lifts the feet, for jumps."""
+    point: (side, how far out) of a raised finger.  kick: 1 lifts the feet, for jumps."""
     e = empty(loc, yaw, s, parent); e.rotation_euler = (math.radians(-tilt), 0, math.radians(yaw)); H = 2.18 * tall
     lean = (lean[0] + .05, lean[1])
 
@@ -149,9 +149,9 @@ def gum(loc=(0, 0, 0), yaw=0, s=1, tall=1, look=(0, 0), smile=1, arms=None, pare
         n = 40; C = curve(a, mid_, tip, n); u = np.linspace(0, 1, n); dr_ = C[-1] - C[-2]; dr_ /= np.linalg.norm(dr_); k = np.sin(np.linspace(0, np.pi / 2, 14))[1:]
         rt = .23; C = np.vstack([C - dr_ * rt * .35, C[-1] - dr_ * rt * .35 + dr_ * k[:, None] * rt * 1.05]); W = np.r_[.09 + (rt - .09) * smooth(0, .85, u), rt * np.sqrt(np.clip(1 - k ** 2, 0, 1)) + 1e-4]
         sweep(C, W, skin('limb'), e, flat=.88)
-        if point == side:
-            b0 = tip - dr_ * .05; sweep(b0 + dr_ * np.linspace(0, .38, 20)[:, None], .098 * np.sqrt(np.clip(1 - np.clip((np.linspace(0, .38, 20) - .28) / .1, 0, 1) ** 2, 1e-4, 1)), skin('limb'), e, nu=24, fade=np.linspace(.3, 0, 20))
-            sweep(curve(b0 + np.array([side * .1, -.14, -.04]), b0 + np.array([0, -.22, .02]), b0 + np.array([-side * .1, -.16, .05]), 16), .075 * np.sqrt(np.clip(1 - np.linspace(-.98, .98, 16) ** 4, 1e-4, 1)), skin('limb'), e, nu=20, fade=np.full(16, .2))
+        if point and point[0] == side and point[1] > .02:                  # the finger grows out of the paddle and sinks back into it
+            f = point[1]; b0 = tip - dr_ * (.05 + .2 * (1 - f)); sweep(b0 + dr_ * np.linspace(0, .38, 20)[:, None], .098 * np.sqrt(np.clip(1 - np.clip((np.linspace(0, .38, 20) - .28) / .1, 0, 1) ** 2, 1e-4, 1)), skin('limb'), e, nu=24, fade=np.linspace(.3, 0, 20))
+            q0 = np.array([0, .2 * (1 - f), 0]); sweep(curve(b0 + q0 + np.array([side * .1, -.14, -.04]), b0 + q0 + np.array([0, -.22, .02]), b0 + q0 + np.array([-side * .1, -.16, .05]), 16), .075 * np.sqrt(np.clip(1 - np.linspace(-.98, .98, 16) ** 4, 1e-4, 1)), skin('limb'), e, nu=20, fade=np.full(16, .2))
     if feet:
         nu, nv = 48, 28; t = np.linspace(0, np.pi, nv); T, A = np.meshgrid(np.linspace(0, 2 * np.pi, nu, endpoint=False), t)
         for side in (-1, 1):
@@ -179,25 +179,24 @@ def rough(m, scale=60, strength=.25):
     return m
 
 
-def bag(loc, yaw=0, s=1, parent=None):
-    """A paper grocery bag with a zigzag top, creases and real groceries."""
+def fruit(loc, r, c, parent=None):
+    """A tomato or an orange with its leafy top."""
+    x, y, z = loc; ball(r, loc, mat(c, .18, .8, .15), parent, (1, 1, .9))
+    for a in (0, 1.3, 2.6, 3.9, 5.2): tube([(x, y, z + r * .86), (x + r * .5 * math.cos(a), y + r * .5 * math.sin(a), z + r * .95)], r * .09, mat('#3F8F3A', .6), parent, res=3)
+
+
+def bag(loc, yaw=0, s=1, parent=None, tomato=(-.22, -.08, 1.06)):
+    """A paper grocery bag with a zigzag top, creases and real groceries. tomato: where that one is, in the bag's own space."""
     e = empty(loc, yaw, s, parent); k = rough(mat('#DFAA70', .85), 18, .5); d = rough(mat('#C48E55', .9), 18, .5)
     for x, y, w, l in ((0, -.3, .9, 0), (0, .3, .9, 0), (-.45, 0, .6, 90), (.45, 0, .6, 90)):
         n = 9; v = [(-w / 2, 0, 0), (w / 2, 0, 0)] + [(w / 2 - w * i / (2 * n), 0, 1.05 + (.045 if i % 2 else 0)) for i in range(2 * n + 1)]
         o = obj(v, [tuple(range(len(v)))], k, False, e); o.location = (x, y, 0); o.rotation_euler = (0, 0, math.radians(l)); m = o.modifiers.new('t', 'SOLIDIFY'); m.thickness = .02
     box((.82, .5, .02), (0, 0, .8), d, .005, e, seg=1); box((.3, .012, .3), (0, -.317, .5), mat('#1B62DE', .6), .06, e)
-    for x, y, z, r, c in ((-.22, -.08, 1.06, .2, '#F2452F'), (.2, -.12, 1.05, .17, '#FF9F1C')):
-        ball(r, (x, y, z), mat(c, .18, .8, .15), e, (1, 1, .9)); [tube([(x, y, z + r * .86), (x + .09 * math.cos(a), y + .09 * math.sin(a), z + r * .98)], .016, mat('#3F8F3A', .6), e, res=3) for a in (0, 1.3, 2.6, 3.9, 5.2)]
+    fruit(tomato, .2, '#F2452F', e); fruit((.2, -.12, 1.05), .17, '#FF9F1C', e)
     L = mat('#6CBF4B', .45, .2, .2)
     for i in range(7):
         a = i * .9; tube([(-.12, .14, .9), (-.14 + .05 * math.cos(a), .15, 1.35), (-.16 + .2 * math.cos(a), .16 + .12 * math.sin(a), 1.68 + .05 * (i % 3))], .034, L, e, res=5)
     o = mat('#FF8A2B', .5, .2); [lathe([(1e-4, 0), (.07, .02), (.1, .16), (.085, .5), (.05, .85), (1e-4, .95)], o, e, (.18 + .13 * i, .15, .85), (0, 8 + 9 * i, 0), 24) for i in (0, 1)]
-    return e
-
-
-def parcel(loc, yaw=0, s=1, parent=None, c='#D9A066', tape='#F4D9B0'):
-    e = empty(loc, yaw, s, parent); box((1, .8, .7), (0, 0, .35), rough(mat(c, .8), 22, .45), .03, e); box((.2, .812, .712), (0, 0, .35), mat(tape, .3, .4), .03, e)
-    box((.34, .01, .22), (-.28, -.405, .4), rough(mat('#FFFDF6', .8), 40, .2), .004, e, seg=1); [box((w, .006, .022), (-.4 + w / 2, -.412, .45 - i * .05), mat('#4A5575', .8), .002, e, seg=1) for i, w in enumerate((.2, .24, .14))]
     return e
 
 
