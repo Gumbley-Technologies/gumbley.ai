@@ -16,12 +16,12 @@ points at a page that doesn't exist.
 | Path                           | Page                                                     |
 | ------------------------------ | -------------------------------------------------------- |
 | `/`                            | Landing page                                             |
-| `/product`, `/product/…`       | What Gumshoe does, and a page for each of 7 jobs         |
+| `/product`, `/product/…`       | What Gumbley does, and a page for each of 7 jobs         |
 | `/apps`, `/apps/…`             | App library with search, and a page for each of 54 apps  |
 | `/apps/for/…`                  | Apps grouped by result, such as getting paid             |
 | `/use-cases`, `/use-cases/…`   | 4 follow-up jobs, with messages people can copy          |
 | `/messaging`, `/messaging/…`   | iMessage and SMS, WhatsApp, Slack                        |
-| `/compare`, `/compare/…`       | Gumshoe beside 6 kinds of product                        |
+| `/compare`, `/compare/…`       | Gumbley beside 6 kinds of product                        |
 | `/pricing`                     | Plans, credits, a sample month and billing questions     |
 | `/partners`, `/ai-information` | Working with us, and plain facts for search and AI tools |
 | `/models`, `/developers`       | Models and API rates, quick start and cost estimator     |
@@ -42,7 +42,7 @@ where its brand rules allow it.
 
 ## Scenes
 
-Gumshoe is made for this site with Blender, from the scripts in `art/`, after
+Gumbley is made for this site with Blender, from the scripts in `art/`, after
 the mascot artwork.
 `art('name', 'Alt text')` in `views.mjs`, or `{{art:name|Alt text}}` in `pages/`,
 places one: a still in `assets/art/`, and a loop
@@ -50,19 +50,25 @@ in `assets/scenes/` that `site.js` plays over it while it is on screen. The stil
 stays when a visitor asks their device for less motion, or presses "Pause
 animations" in the footer.
 
-`art/lib.py` builds Gumshoe (body, hood, face, arms), `art/base.py` holds simple
-props, and `art/scenes.py` says what happens in each scene. A scene has three acts
-(the `S_` function is act 0, the `A_` function acts 1 and 2). Each act starts
-from the same pose and is played there and back, so a loop runs for about eleven
-seconds. The three models share one scene with two acts. `hero`, `herom` and `row` are not on a page today, so only their scripts
-are kept. To change one (it needs `pip install bpy numpy pillow` and
-ffmpeg):
+`art/lib.py` builds Gumbley (body, hood, face, arms), `art/base.py` holds simple
+props and `art/scenes.py` says what happens in each scene. A scene has two to five
+acts. `art/plays.py` says how many frames each act has and how the acts play: once,
+there and back, or backwards. Writing plays once, because text can't write itself
+backwards. An act starts in the pose the one before it ended in, so a loop has no
+jumps.
+
+Things have to work the way they do on a real desk. He faces the camera, so a page
+he writes on is turned to face him: its top is the edge nearest the camera, and the
+lines fill in from there toward him. Nothing moves unless he moves it, and his
+paddles touch what they use without going through it.
+
+To change a scene (it needs `pip install bpy numpy pillow` and ffmpeg):
 
 ```sh
 cd art
-OUT=/tmp/frames python3 scenes.py .5 8 0 12 12 write:1                 # one quick draft frame
-OUT=/tmp/frames python3 scenes.py .9 8 0 0 24 write:0 write:1 write:2  # all three acts, about 20 minutes
-python3 export.py /tmp/frames write                                    # writes the still and the loop
+OUT=/tmp/frames python3 scenes.py .5 8 12 12 write:1    # one quick draft frame of act 1
+OUT=/tmp/frames python3 scenes.py 1.1 6 0 99 write      # every frame, about 20 minutes
+python3 export.py /tmp/frames write                     # writes the still and the loop
 ```
 
 ## Change a price, a plan or a model
@@ -94,7 +100,7 @@ change the version and digest there and rebuild.
 
 ## What isn't connected
 
-- **Gumshoe's work.** Texting him, connecting apps, credits and approvals are
+- **Gumbley's work.** Texting him, connecting apps, credits and approvals are
   described here but not built. Don't take payment for them before they work.
 - **Payments.** Stripe is the chosen provider. `checkoutUrl` is `null`, so "Continue to payment" says that
   nothing was charged. Set it to a path on this site, such as `/checkout/start`,

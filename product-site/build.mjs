@@ -127,7 +127,7 @@ const NAV = [
 const section = (id) => PAGES[id].nav ?? id;
 
 const notice = catalog.preview
-	? `<p class="notice">Preview. Gumshoe’s texting and app connections are still being built, prices are drafts, and payments are off.</p>`
+	? `<p class="notice">Preview. Gumbley’s texting and app connections are still being built, prices are drafts, and payments are off.</p>`
 	: '';
 
 const header = (id) => `${paints}<a class="skip" href="#main-${id}">Skip to content</a>${notice}
@@ -219,7 +219,7 @@ if (single) {
 			id: 'home',
 			title: 'Gumbley AI product site',
 			desc: PAGES.home.desc,
-			head: '<meta name="claude:search" content="Clickable preview of the Gumbley AI product website: home, product tour, 54 connected apps, pricing, use cases, comparisons, partners, sign-up and billing. Animated 3D scenes of Gumshoe, a blue jelly mascot, doing chores. Prices are drafts and payments are off.">',
+			head: '<meta name="claude:search" content="Clickable preview of the Gumbley AI product website: home, product tour, 54 connected apps, pricing, use cases, comparisons, partners, sign-up and billing. Animated 3D scenes of Gumbley, a blue jelly mascot, doing chores. Prices are drafts and payments are off.">',
 			css: `<style>${inlineCss}</style>`,
 			body: header('home') + mains.join('\n') + footer,
 			js: `${pack('assets/art', 'still')}${pack('assets/scenes', 'loop')}<script>${read('site.js')}</script>`

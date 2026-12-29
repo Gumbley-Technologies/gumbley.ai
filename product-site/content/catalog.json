@@ -1,5 +1,5 @@
 {
-	"_note": "The one place for plan names, prices, credits, model names and API rates. Every page and calculator reads this file. While `preview` is true the site shows a banner saying these are drafts. `connections` is 'planned' until Gumshoe can really connect to apps, then 'live'.",
+	"_note": "The one place for plan names, prices, credits, model names and API rates. Every page and calculator reads this file. While `preview` is true the site shows a banner saying these are drafts. `connections` is 'planned' until Gumbley can really connect to apps, then 'live'.",
 	"preview": true,
 	"connections": "planned",
 	"currency": "USD",

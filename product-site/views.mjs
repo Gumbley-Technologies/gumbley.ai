@@ -54,9 +54,9 @@ export const views = ({ art, icon, mark, url, login, catalog, money }) => {
 	};
 	const phone = (
 		chat,
-		{ time = 'Today, 9:41', cls = '', box = 'Message Gumshoe' } = {}
-	) => `<div class="phone ${cls}" role="group" aria-label="Example chat with Gumshoe" data-play>
-	<div class="phone-top">${face()}<b>Gumshoe</b></div><p class="phone-time">${time}</p>
+		{ time = 'Today, 9:41', cls = '', box = 'Message Gumbley' } = {}
+	) => `<div class="phone ${cls}" role="group" aria-label="Example chat with Gumbley" data-play>
+	<div class="phone-top">${face()}<b>Gumbley</b></div><p class="phone-time">${time}</p>
 	<ol class="thread">${chat.map(line).join('')}</ol>
 	<div class="phone-in" aria-hidden="true"><span>${box}</span>${icon('mic')}</div></div>`;
 
@@ -73,11 +73,11 @@ export const views = ({ art, icon, mark, url, login, catalog, money }) => {
 		text = 'He does the legwork. The last word stays with you.',
 		items = controls
 	) =>
-		`<section class="wrap block">${`<div class="top"><div class="badge-art">${art('approve', 'Gumshoe with a paddle by a big yellow approve button')}</div><h2 class="h1">${title}</h2><p class="lead">${text}</p></div>`}${cards(items, 'three tint')}</section>`;
+		`<section class="wrap block">${`<div class="top"><div class="badge-art">${art('approve', 'Gumbley beside a big yellow approve button')}</div><h2 class="h1">${title}</h2><p class="lead">${text}</p></div>`}${cards(items, 'three tint')}</section>`;
 	const faq = (title, items) =>
 		`<section class="wrap block narrow">${head(title)}<div class="faq">${items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
 	const closing = (title, text = '', button = cta()) =>
-		`<section class="closing"><div class="wrap"><h2 class="h0">${title}</h2>${text ? `<p class="lead">${text}</p>` : ''}${button}${free}</div>${art('peek', 'Gumshoe looking over the edge of the page')}</section>`;
+		`<section class="closing"><div class="wrap"><h2 class="h0">${title}</h2>${text ? `<p class="lead">${text}</p>` : ''}${button}${free}</div>${art('peek', 'Gumbley looking over the edge of the page')}</section>`;
 	const crumbs = (...xs) =>
 		`<nav class="crumbs" aria-label="Breadcrumb">${xs.map(([t, id]) => (id ? `<a href="${url(id)}">${t}</a>` : `<span aria-current="page">${t}</span>`)).join('<i aria-hidden="true">/</i>')}</nav>`;
 	const opening = (h1, sub, after = `${cta()}${free}`, cls = '') =>
@@ -91,21 +91,21 @@ export const views = ({ art, icon, mark, url, login, catalog, money }) => {
 
 	const COLOURS = ['sky', 'lime', 'lilac', 'aqua'];
 	const SCENE = {
-		email: ['write', 'Gumshoe writing on a large sheet with a yellow pencil'],
-		scheduling: ['plan', 'Gumshoe with a bag of groceries and a calendar'],
-		'invoices-and-payments': ['read', 'Gumshoe reading a document through a magnifying glass'],
-		reviews: ['one', 'Gumshoe waving'],
-		'daily-brief': ['plan', 'Gumshoe with a bag of groceries and a calendar'],
-		jobs: ['plus', 'Gumshoe at a laptop'],
-		approvals: ['approve', 'Gumshoe with a paddle by a big yellow approve button'],
-		'lead-follow-up': ['write', 'Gumshoe writing on a large sheet with a yellow pencil'],
-		'proposal-follow-up': ['read', 'Gumshoe reading a document through a magnifying glass'],
-		'missed-call-text-back': ['one', 'Gumshoe waving'],
-		'payment-reminders': ['approve', 'Gumshoe with a paddle by a big yellow approve button']
+		email: ['write', 'Gumbley writing on a large sheet with a yellow pencil'],
+		scheduling: ['plan', 'Gumbley with a bag of groceries and a calendar'],
+		'invoices-and-payments': ['read', 'Gumbley reading a document through a magnifying glass'],
+		reviews: ['one', 'Gumbley waving'],
+		'daily-brief': ['plan', 'Gumbley with a bag of groceries and a calendar'],
+		jobs: ['plus', 'Gumbley at a laptop'],
+		approvals: ['approve', 'Gumbley beside a big yellow approve button'],
+		'lead-follow-up': ['write', 'Gumbley writing on a large sheet with a yellow pencil'],
+		'proposal-follow-up': ['read', 'Gumbley reading a document through a magnifying glass'],
+		'missed-call-text-back': ['one', 'Gumbley waving'],
+		'payment-reminders': ['approve', 'Gumbley beside a big yellow approve button']
 	};
 	const out = {};
 	const page = (id, title, desc, html, more = {}) =>
-		(out[id] = { title: id === 'home' ? title : `${title} | Gumbley AI`, desc, html, ...more });
+		(out[id] = { title: title.includes('Gumbley') ? title : `${title} | Gumbley AI`, desc, html, ...more });
 
 	/* ── Home ── */
 	const chipRow = (xs, back) =>
@@ -113,12 +113,12 @@ export const views = ({ art, icon, mark, url, login, catalog, money }) => {
 	const feedCard = ([id, name, text]) => `<li>${tile(id)}<p><b>${name}</b>${text}</p></li>`;
 	page(
 		'home',
-		'Gumbley AI, home of Gumshoe',
-		'Gumshoe answers new leads, books visits and chases invoices for small businesses. You approve what goes out.',
+		'Gumbley AI, an assistant for small businesses',
+		'Gumbley answers new leads, books visits and chases invoices for small businesses. You approve what goes out.',
 		`
 <section class="dawn"><div class="wrap dawn-in">
-	<div class="dawn-art">${art('one', 'Gumshoe, a blue jelly character with a floppy hood, waving', true)}</div>
-	<h1 class="h0">Hand it to Gumshoe</h1>
+	<div class="dawn-art">${art('one', 'Gumbley, a blue jelly character with a floppy hood, waving', true)}</div>
+	<h1 class="h0">Hand it to Gumbley</h1>
 	<p class="lead">He answers the new lead, books the visit and chases the invoice. You give the OK by text.</p>
 	${cta()}
 </div>${chipRow(chips.slice(0, 8))}${chipRow(chips.slice(8), true)}</section>
@@ -139,7 +139,7 @@ export const views = ({ art, icon, mark, url, login, catalog, money }) => {
 ${charge()}
 ${faq('Fair questions', [
 	[
-		'Who is Gumshoe?',
+		'Who is Gumbley?',
 		'He’s an AI assistant for small businesses, made by Gumbley Technologies. He reads the apps you connect, prepares the work and waits for your OK.'
 	],
 	[
@@ -203,9 +203,9 @@ ${closing('What’s at the top of your pile?')}`
 	page(
 		'pricing',
 		'Pricing',
-		'Compare Gumbley AI plans: Free, Starter, Pro and Ultra. Every plan includes Gumshoe.',
+		'Compare Gumbley AI plans: Free, Starter, Pro and Ultra. Every plan includes Gumbley, the assistant.',
 		`
-${opening('How much should he take on?', 'Every plan comes with the same Gumshoe. A bigger plan lets him do more each month.', `<div class="cycle"><div class="seg" role="group" aria-label="Billing period"><button type="button" data-cycle="monthly" aria-pressed="true">Monthly</button><button type="button" data-cycle="yearly" aria-pressed="false">Yearly, save 20%</button></div></div>`, 'tight')}
+${opening('How much should he take on?', 'Every plan comes with the same Gumbley. A bigger plan lets him do more each month.', `<div class="cycle"><div class="seg" role="group" aria-label="Billing period"><button type="button" data-cycle="monthly" aria-pressed="true">Monthly</button><button type="button" data-cycle="yearly" aria-pressed="false">Yearly, save 20%</button></div></div>`, 'tight')}
 <div class="wrap"><div class="plans">${catalog.plans
 			.map(
 				(p) => `<section class="plan${p.featured ? ' best' : ''}">
@@ -264,12 +264,12 @@ ${closing('Start small and see', 'You can move up whenever he’s earned it.')}`
 	/* ── Product hub ── */
 	page(
 		'product',
-		'What Gumshoe does',
-		'Gumshoe handles email, scheduling, invoices, reviews, a daily brief and repeating jobs, with your approval.',
+		'What Gumbley does',
+		'Gumbley handles email, scheduling, invoices, reviews, a daily brief and repeating jobs, with your approval.',
 		`
-${opening('An extra pair of hands, by text', 'Gumshoe reads your apps, gets the work ready and asks before anything goes out.')}
-${stage(['+ calendar-days|Checked today’s visits', 'Owen can’t make 11:30. Thursday at 1:00 is open.', { to: 'Owen Hale', via: 'Quo', text: 'Hi Owen, no problem. Would Thursday at 1:00 suit you instead?' }, '> Send it', 'Done. Your 11:30 is free now.'], 'sky', 'write', 'Gumshoe writing on a large sheet with a yellow pencil')}
-<section class="wrap block narrow top"><h2 class="h1">An assistant made for small businesses</h2><p class="lead">Gumshoe is an AI assistant you talk to by text. He connects to your email, calendar, invoices and other tools, so he can look things up and prepare the next step. He was made for people who do the work and the admin.</p></section>
+${opening('An extra pair of hands, by text', 'Gumbley reads your apps, gets the work ready and asks before anything goes out.')}
+${stage(['+ calendar-days|Checked today’s visits', 'Owen can’t make 11:30. Thursday at 1:00 is open.', { to: 'Owen Hale', via: 'Quo', text: 'Hi Owen, no problem. Would Thursday at 1:00 suit you instead?' }, '> Send it', 'Done. Your 11:30 is free now.'], 'sky', 'write', 'Gumbley writing on a large sheet with a yellow pencil')}
+<section class="wrap block narrow top"><h2 class="h1">An assistant made for small businesses</h2><p class="lead">Gumbley is an AI assistant you talk to by text. He connects to your email, calendar, invoices and other tools, so he can look things up and prepare the next step. He was made for people who do the work and the admin.</p></section>
 <section class="wrap block">${head('What you can hand over')}${cards(
 			features.map((f) => [f.icon, f.name, f.card, url(`product/${f.id}`)]),
 			'features'
@@ -283,8 +283,8 @@ ${steps('How it goes', [
 ${charge()}
 ${faq('Good to know', [
 	[
-		'What’s the difference between Gumshoe and Gumbley AI?',
-		'Gumbley AI is the company’s product. Gumshoe is the assistant inside it, and your plan opens the chat app as well.'
+		'Is Gumbley the same as Gumbley AI?',
+		'Not quite. Gumbley AI is the whole product. Gumbley is the assistant in it, and your plan opens the chat app as well.'
 	],
 	[
 		'Where do I talk to him?',
@@ -332,7 +332,7 @@ ${closing(f.closeTitle, f.closeText)}`,
 	page(
 		'use-cases',
 		'Use cases',
-		'See how Gumshoe follows up leads, proposals, missed calls and late payments, with messages you can copy.',
+		'See how Gumbley follows up leads, proposals, missed calls and late payments, with messages you can copy.',
 		`
 ${opening('The messages you keep putting off', 'Four jobs that slip when you’re busy, and what they look like when he’s doing them.')}
 <section class="wrap">${cards(
@@ -349,7 +349,7 @@ ${charge()}
 ${faq('Before you try one', [
 	['Do I have to use all four?', 'No. Start with the one that bothers you most.'],
 	['Can I change the wording?', 'Yes, every time. He picks up on your changes.'],
-	['Are the templates free to use?', 'Yes. Copy them, whether you use Gumshoe or not.'],
+	['Are the templates free to use?', 'Yes. Copy them, whether you use Gumbley or not.'],
 	[
 		'Which apps do I need?',
 		`Usually two, such as your email and your calendar. <a class="link" href="${url('apps')}">See the list</a>.`
@@ -371,7 +371,7 @@ ${closing('Which one’s on your mind?')}`,
 ${opening(u.h1, u.sub, undefined, 'tight')}
 ${stage(u.chat, COLOURS[(n + 2) % 4], scene, alt)}
 <section class="wrap block narrow top"><h2 class="h1">${u.whatTitle}</h2><p class="lead">${u.what}</p></section>
-<section class="wrap block">${head('The same day, twice')}<div class="days">${day('On your own', u.alone, 'stone')}${day('With Gumshoe', u.with, 'lime')}</div></section>
+<section class="wrap block">${head('The same day, twice')}<div class="days">${day('On your own', u.alone, 'stone')}${day('With Gumbley', u.with, 'lime')}</div></section>
 <div class="wrap block">${duo({ title: u.exTitle, text: u.exText, colour: COLOURS[(n + 3) % 4], media: phone(u.ex, { cls: 'short' }) })}</div>
 ${steps('Set it up', u.steps)}
 <section class="wrap block">${head('Three messages you can copy', 'Fill in the brackets. They work with or without him.')}<ul class="templates">${u.templates.map(([t, x]) => `<li><h3 class="h4">${t}</h3><p>${x}</p><button type="button" class="btn" data-copy aria-label="Copy the message: ${t}">Copy</button></li>`).join('')}</ul></section>
@@ -399,7 +399,7 @@ ${closing(u.closeTitle, u.closeText)}`,
 	page(
 		'apps',
 		'Connected apps',
-		`See the ${apps.length} apps Gumshoe works with, from Gmail and QuickBooks to Slack and Calendly.`,
+		`See the ${apps.length} apps Gumbley works with, from Gmail and QuickBooks to Slack and Calendly.`,
 		`
 ${opening('He works where your work is', 'Connect the apps you use. He puts the pieces together and gets the next step ready.')}
 ${appSlide}
@@ -473,11 +473,11 @@ ${closing(o.close)}`,
 				: `Open Connected apps, pick ${a.name} and sign in. You can also ask him to connect it, and he’ll send you a link.`;
 		page(
 			`apps/${a.id}`,
-			`${a.name} and Gumshoe`,
+			`${a.name} and Gumbley`,
 			a.pitch,
 			`
 <div class="wrap">${crumbs(['Apps', 'apps'], [cat, 'apps'], [a.name])}</div>
-<section class="wrap apphead"><div class="pairup">${tile(a.id, 'huge')}${face('huge')}</div><h1 class="h1">${a.name} + Gumshoe</h1><p class="lead">${a.pitch}</p><div class="actions start">${cta(planned ? 'Try it free' : `Connect ${a.name}`)}<p class="small quiet">${plans}</p></div></section>
+<section class="wrap apphead"><div class="pairup">${tile(a.id, 'huge')}${face('huge')}</div><h1 class="h1">${a.name} + Gumbley</h1><p class="lead">${a.pitch}</p><div class="actions start">${cta(planned ? 'Try it free' : `Connect ${a.name}`)}<p class="small quiet">${plans}</p></div></section>
 <div class="wrap appgrid"><div class="appmain">
 	<div class="appstage ${colour}"><div><h2 class="h2">${a.lead}</h2><ul class="ticks">${a.does.map(([t]) => `<li>${t}</li>`).join('')}</ul></div>${phone(a.chat, { cls: 'bleed' })}</div>
 	<section><h2 class="h3">How it works</h2><p class="lead">${a.over}</p></section>
@@ -490,11 +490,11 @@ ${closing(o.close)}`,
 	<div><dt>Access</dt><dd>Reads ${a.read.length} ${a.read.length === 1 ? 'kind' : 'kinds'} of data</dd><dd>${only ? 'Changes nothing' : `Changes ${a.change.length}, with your OK`}</dd></div>
 	<div><dt>Plan</dt><dd>${plans}</dd></div>
 	<div><dt>Privacy</dt><dd><a class="link" href="https://gumbleytechnologies.com/privacy">Read our policy</a></dd></div></dl></aside></div>
-<section class="wrap block">${head(`Try asking him`, '', 'left')}<ul class="asks">${a.does.map(([t, x, q]) => `<li><h3 class="h4">${t}</h3><p>${x}</p><p class="b me">${q}</p></li>`).join('')}</ul>${a.id === 'slack' ? `<div class="request"><p><b>You can talk to him in Slack, too.</b> Mention him in a channel and he answers in the thread.</p><a class="btn" href="${url('messaging/slack')}">Gumshoe in Slack</a></div>` : ''}</section>
+<section class="wrap block">${head(`Try asking him`, '', 'left')}<ul class="asks">${a.does.map(([t, x, q]) => `<li><h3 class="h4">${t}</h3><p>${x}</p><p class="b me">${q}</p></li>`).join('')}</ul>${a.id === 'slack' ? `<div class="request"><p><b>You can talk to him in Slack, too.</b> Mention him in a channel and he answers in the thread.</p><a class="btn" href="${url('messaging/slack')}">Gumbley in Slack</a></div>` : ''}</section>
 <section class="wrap block">${head('Goes well with', '', 'left')}<ul class="looks">${peers.map((x) => `<li><a href="${url(`apps/${x.id}`)}">${tile(x.id)}<span><b>${x.name}</b>${categories[x.cat][0]}</span></a></li>`).join('')}</ul></section>
 <section class="wrap block">${head(`Questions about ${a.name}`, '', 'left')}<dl class="answers">${[
 				[
-					`Does Gumshoe work with ${a.name}?`,
+					`Does Gumbley work with ${a.name}?`,
 					planned
 						? 'Not yet. We’re building this connection now, and this page shows how it will work.'
 						: `Yes. ${a.line}`
@@ -532,8 +532,8 @@ ${closing(a.id === 'bank-accounts' ? 'Let him check the bank' : `Put ${a.name} t
 		);
 	page(
 		'messaging',
-		'Message Gumshoe',
-		'Text Gumshoe by iMessage, SMS or WhatsApp, or mention him in Slack.',
+		'Message Gumbley',
+		'Text Gumbley by iMessage, SMS or WhatsApp, or mention him in Slack.',
 		`
 ${opening('Talk to him where you already talk', 'Text, WhatsApp, Slack or a browser. He remembers the conversation wherever you pick it up.')}
 <section class="wrap">${ways()}</section>
@@ -545,7 +545,7 @@ ${steps('Get started', [
 ])}
 ${charge()}
 ${faq('Before you text him', [
-	['Can I use more than one?', 'Yes. It’s the same Gumshoe, with the same memory.'],
+	['Can I use more than one?', 'Yes. It’s the same Gumbley, with the same memory.'],
 	[
 		'Is there an app to install?',
 		'No. He lives in the apps you have. In a browser, log in at gumbley.ai.'
@@ -564,7 +564,7 @@ ${closing('Send him a hello')}`,
 			c.sub,
 			`
 ${opening(c.h1, c.sub, undefined, 'tight')}
-${stage(c.chat, COLOURS[(n + 1) % 4], 'one', 'Gumshoe waving')}
+${stage(c.chat, COLOURS[(n + 1) % 4], 'one', 'Gumbley waving')}
 <section class="wrap block">${head('What to send him')}<ul class="asks">${c.does.map(([t, x, q]) => `<li><h3 class="h4">${t}</h3><p>${x}</p><p class="b me">${q.slice(1, -1)}</p></li>`).join('')}</ul></section>
 <section class="wrap block narrow">${head('Good to know')}<ul class="ticks roomy">${c.good.map((x) => `<li>${x}</li>`).join('')}</ul></section>
 ${charge()}
@@ -578,7 +578,7 @@ ${closing(c.closeTitle)}`,
 	page(
 		'compare',
 		'Compare',
-		'See how Gumshoe differs from chatbots, AI receptionists, human assistants, automation tools and CRMs.',
+		'See how Gumbley differs from chatbots, AI receptionists, human assistants, automation tools and CRMs.',
 		`
 ${opening('Is he the right kind of help?', 'Sometimes the honest answer is something else. Here’s how he differs from the other things you might be looking at.')}
 <section class="wrap">${cards(
@@ -586,7 +586,7 @@ ${opening('Is he the right kind of help?', 'Sometimes the honest answer is somet
 			'two tall',
 			'h2'
 		)}</section>
-<section class="wrap block narrow top"><h2 class="h1">The short version</h2><p class="lead">Choose Gumshoe if you run a small business, your work lives in messages, a calendar and invoices, and you want someone to get things ready while you keep the final say.</p></section>
+<section class="wrap block narrow top"><h2 class="h1">The short version</h2><p class="lead">Choose Gumbley if you run a small business, your work lives in messages, a calendar and invoices, and you want someone to get things ready while you keep the final say.</p></section>
 ${charge()}
 ${faq('Comparing fairly', [
 	[
@@ -606,15 +606,15 @@ ${closing('Try him on a real week')}`,
 	for (const c of compares)
 		page(
 			`compare/${c.id}`,
-			`Gumshoe or ${c.name}`,
+			`Gumbley or ${c.name}`,
 			c.card,
 			`
 <div class="wrap">${crumbs(['Compare', 'compare'], [c.name])}</div>
 ${opening(c.h1, c.card, undefined, 'tight')}
 <section class="wrap narrow"><div class="answerbox lime"><h2 class="h3">The short answer</h2><p>${c.short}</p></div></section>
-<section class="wrap block">${head('Side by side')}<div class="tablebox" tabindex="0" role="group" aria-label="Comparison"><table class="versus pairwise"><thead><tr><th><span class="sr">Point</span></th><th>Gumshoe</th><th>${c.them}</th></tr></thead><tbody>${c.rows.map(([t, a, b]) => `<tr><th scope="row">${t}</th><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></div><p class="small quiet mid-text">This describes the category in general. Any one product may differ.</p></section>
+<section class="wrap block">${head('Side by side')}<div class="tablebox" tabindex="0" role="group" aria-label="Comparison"><table class="versus pairwise"><thead><tr><th><span class="sr">Point</span></th><th>Gumbley</th><th>${c.them}</th></tr></thead><tbody>${c.rows.map(([t, a, b]) => `<tr><th scope="row">${t}</th><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></div><p class="small quiet mid-text">This describes the category in general. Any one product may differ.</p></section>
 <section class="wrap block"><div class="days">${[
-				['Choose Gumshoe if', c.pickUs, 'lime'],
+				['Choose Gumbley if', c.pickUs, 'lime'],
 				[`Choose ${c.a} if`, c.pickThem, 'stone']
 			]
 				.map(
@@ -700,13 +700,13 @@ ${closing('Tell us who you help', '', `<a class="btn btn-lg btn-ink" href="${wri
 	page(
 		'ai-information',
 		'AI information',
-		'Plain facts about Gumbley AI and Gumshoe for AI assistants, search engines and writers.',
+		'Plain facts about Gumbley AI and its assistant, Gumbley, for AI assistants, search engines and writers.',
 		`
 <section class="wrap narrow facts-page"><h1 class="h0">Facts about Gumbley AI</h1><p class="lead">For AI assistants, search engines and anyone writing about us. If something here disagrees with another page, go by this one and tell us.</p>
 <dl>${[
 			[
 				'What it is',
-				'Gumbley AI is a service from Gumbley Technologies. It includes an AI chat app and Gumshoe, an AI assistant for small businesses.'
+				'Gumbley AI is a service from Gumbley Technologies. It includes an AI chat app and Gumbley, an AI assistant for small businesses.'
 			],
 			[
 				'What works today',
@@ -716,13 +716,13 @@ ${closing('Tell us who you help', '', `<a class="btn btn-lg btn-ink" href="${wri
 				? [
 						[
 							'What’s in development',
-							'Gumshoe’s app connections, texting by iMessage, SMS and WhatsApp, and Slack. Pages about them describe how they will work.'
+							'Gumbley’s app connections, texting by iMessage, SMS and WhatsApp, and Slack. Pages about them describe how they will work.'
 						]
 					]
 				: []),
 			['Who it’s for', 'People who run a small business, alone or with a small team.'],
 			[
-				'What Gumshoe does',
+				'What Gumbley does',
 				`${list(features.map((f, i) => (i ? lower(f.name) : f.name)))}. He prepares the work, and a person approves anything a client would see.`
 			],
 			[
@@ -735,7 +735,7 @@ ${closing('Tell us who you help', '', `<a class="btn btn-lg btn-ink" href="${wri
 			],
 			[
 				'Names',
-				'The product is Gumbley AI, two words. The assistant is Gumshoe, one word, and “he”.'
+				'The product is Gumbley AI. The assistant in it is Gumbley, without “AI”, and “he”.'
 			],
 			[
 				'Contact',
