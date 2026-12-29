@@ -31,14 +31,19 @@ const path = (id) => (id === 'home' ? '/' : `/${id}`);
 // Every link goes through here, so a link to a page that doesn't exist stops the build.
 const linked = new Set();
 const url = (id) => (linked.add(id), single ? `#${id}` : path(id));
-// The logo appears many times on a page, so its two gradients are written once, at the top.
+// The logo appears many times on a page, so its gradients and lettering are written once, at the top.
 const logo = read('assets/mark.svg').replace(
 	'role="img" aria-label="Gumbley AI"',
 	'aria-hidden="true"'
 );
 const defs = logo.match(/<defs>.*?<\/defs>/s)[0];
 const mark = logo.replace(defs, '');
-const paints = `<svg class="paints" width="0" height="0" aria-hidden="true">${defs}</svg>`;
+// The lettering is drawn, not typed. It takes the colour of the text around it.
+const word = read('assets/word.svg');
+const box = word.match(/viewBox="([^"]+)"/)[1];
+const paints = `<svg class="paints" width="0" height="0" aria-hidden="true">${defs}<symbol id="gb-word" viewBox="${box}">${word.match(/<path.*\/>/s)[0]}</symbol></svg>`;
+const brand = () =>
+	`<a class="brand" href="${url('home')}" aria-label="Gumbley AI">${mark}<svg class="word" viewBox="${box}" aria-hidden="true"><use href="#gb-word"/></svg></a>`;
 
 // Scenes: {{art:name|Alt text}}. The page carries a still. site.js plays the loop over it.
 // Sizes come from the files, so nothing shifts while they load.
@@ -132,7 +137,7 @@ const notice = catalog.preview
 
 const header = (id) => `${paints}<a class="skip" href="#main-${id}">Skip to content</a>${notice}
 <header class="header"><div class="wrap header-in">
-	<a class="brand" href="${url('home')}">${mark}<span>Gumbley AI</span></a>
+	${brand()}
 	<nav class="nav" aria-label="Main">${NAV.map(([k, t]) => `<a class="chip" href="${url(k)}" data-nav="${k}"${k === section(id) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 	<div class="header-end"><a class="btn btn-quiet" href="${login}">Log in</a><a class="btn btn-ink" href="${url('signup')}" data-plan="free">Try it free</a>
 	<details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><div>${NAV.map(([k, t]) => `<a href="${url(k)}">${t}</a>`).join('')}<a href="${login}">Log in</a><a href="${url('signup')}" data-plan="free">Try it free</a></div></details></div>
@@ -140,7 +145,7 @@ const header = (id) => `${paints}<a class="skip" href="#main-${id}">Skip to cont
 
 const col = (title, links) =>
 	`<div><h2>${title}</h2><ul>${links.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>`;
-const footer = `<footer class="footer"><div class="wrap footer-in"><div class="footer-brand"><a class="brand" href="${url('home')}">${mark}<span>Gumbley AI</span></a><p>Made by <a href="https://gumbleytechnologies.com">Gumbley Technologies</a>.<br>Chat is built on <a href="https://openwebui.com">Open WebUI</a>.</p><button type="button" class="btn motion" data-motion hidden>Pause animations</button></div>
+const footer = `<footer class="footer"><div class="wrap footer-in"><div class="footer-brand">${brand()}<p>Made by <a href="https://gumbleytechnologies.com">Gumbley Technologies</a>.<br>Chat is built on <a href="https://openwebui.com">Open WebUI</a>.</p><button type="button" class="btn motion" data-motion hidden>Pause animations</button></div>
 	${col('Product', [
 		['What he does', url('product')],
 		['Connected apps', url('apps')],
@@ -235,7 +240,7 @@ if (single) {
 				id,
 				title: p.title,
 				desc: p.desc,
-				head: `<link rel="icon" href="/_site/mark.svg" type="image/svg+xml"><link rel="canonical" href="https://gumbley.ai${path(id)}">${p.noindex ? '<meta name="robots" content="noindex">' : ''}`,
+				head: `<link rel="icon" href="/_site/icon-48.png" sizes="48x48"><link rel="icon" href="/_site/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/_site/icon-180.png"><link rel="canonical" href="https://gumbley.ai${path(id)}">${p.noindex ? '<meta name="robots" content="noindex">' : ''}`,
 				css: '<link rel="preload" href="/_site/fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/_site/site.css">',
 				body: `${header(id)}<main id="main-${id}">${p.html}</main>${footer}`,
 				js: '<script src="/_site/site.js" defer></script>'

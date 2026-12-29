@@ -94,12 +94,10 @@ Three, and the third is the one people get wrong:
 | `apple-touch-icon.png` (`<link>` in `app.html`, not the manifest) | iOS home screen | **Yes** — iOS composites transparency onto **black** |
 
 A `maskable` icon is cropped by the launcher to whatever shape it likes, so the
-art has to survive a circle of 80% diameter. The lock-up is full-bleed, so
-`build-assets.sh` scales it to 78% and centres it on the light brand canvas.
-The favicon generator's old `site.webmanifest` — now deleted — declared the
-**un-padded** lock-up as `maskable`, which slices the wordmark off on every
-Android launcher. Both opaque icons sit on `#f4f9fd` rather than the brand
-navy: the shield's own interior is navy, so on navy it loses its outline.
+art has to survive a circle of 80% diameter. `design/logo/app-maskable.svg` runs
+his colours to all four edges and keeps the eyes and smile inside that circle.
+`design/logo/app-square.svg` does the same for iOS, which only rounds the corners.
+Never declare the plain mark `maskable`: its corners are transparent.
 
 ### What it does not do
 
@@ -200,7 +198,7 @@ branding/
 scripts/branding/
   apply.sh              apply/verify the brand on this working tree
   patch-source.py       the three anchored name patches
-  build-assets.sh       regenerate branding/static/*.png|ico|svg from design/assets/
+  build-assets.sh       regenerate branding/static/*.png|ico|svg from design/logo/
   verify-image.sh       verify a BUILT image is branded
 deploy/
   Dockerfile            official release + branding/  (a ~1 second build)
