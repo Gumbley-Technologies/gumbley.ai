@@ -311,7 +311,7 @@ textarea {
 	font: 500 28px/1.2 var(--display);
 	text-decoration: none;
 }
-@media (min-width: 1080px) {
+@media (min-width: 1120px) {
 	.nav {
 		display: flex;
 	}

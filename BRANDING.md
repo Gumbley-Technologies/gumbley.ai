@@ -25,6 +25,7 @@ the diff against upstream, the less there is to break when upstream moves.
 | Palette, typography, chrome, sign-in | `branding/css/*.css` → `custom.css` | Yes — `custom.css` is upstream's own extension point and ships empty |
 | Logos, favicons, splash, fonts | `branding/static/` | Yes — our filenames overlay theirs; theirs stay |
 | Pre-hydration title, theme colour | `branding/static/loader.js` | Yes — `loader.js` is also upstream's, also ships empty |
+| Sign-out ends on the website; link back to it from sign-in | `branding/static/loader.js`, `branding/css/30-auth.css` | Yes — it reads `/auth?state=logout` and shows the link while `#auth-page` exists |
 | The installed-app identity (PWA) | `branding/static/manifest.json` + `EXTERNAL_PWA_MANIFEST_URL` | Yes — that variable is upstream's own hook |
 | The product name everywhere in the UI | `WEBUI_NAME` env var | Yes — no code involved |
 | Dropping the `" (Open WebUI)"` suffix | `backend/open_webui/env.py` | **Anchored patch.** Fails loudly if upstream moves it |
