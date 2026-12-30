@@ -28,14 +28,16 @@
 	--fill: light-dark(#101b470f, #ffffff1a);
 	--card: light-dark(#ffffff, #1a2244);
 	--stone: light-dark(#eff3fc, #141b39);
-	--lime: light-dark(#dcf8bd, #24401c);
-	--sky: light-dark(#d3e6ff, #16305f);
-	--lilac: light-dark(#e3dfff, #2c2760);
-	--aqua: light-dark(#c3f4ee, #0c4350);
+	/* The logo from top to bottom: hood, face, chin. */
+	--royal: linear-gradient(170deg, #1f49dc, #1669ec);
+	--cyan: linear-gradient(170deg, #17b4f4, #1fdcdc);
+	--mint: linear-gradient(170deg, #1fdcdc, #b4fa9c);
+	--navy: linear-gradient(170deg, #101b47, #1f49dc);
+	--tint: light-dark(#dfeaff, #1a2f6b);
 	--blue: light-dark(#1550d6, #6db4ff);
 	--on-blue: light-dark(#ffffff, #071233);
 	--night: #0c1538;
-	--ground: light-dark(#bdeef0, #0d3346);
+	--ground: light-dark(#7fe6ea, #0d4352);
 	--yellow: #ffc93c;
 	--error: light-dark(#b3261e, #ff9a8f);
 	--display: Gabarito, 'Trebuchet MS', system-ui, sans-serif;
@@ -99,7 +101,9 @@ textarea {
 	outline-offset: 3px;
 }
 .stage-night :focus-visible,
-.night :focus-visible {
+.night :focus-visible,
+.plan.best :focus-visible,
+.plan-now > .actions :focus-visible {
 	outline-color: #fff;
 }
 
@@ -561,17 +565,17 @@ textarea.input {
 .stone {
 	background: var(--stone);
 }
-.aqua {
-	background: var(--aqua);
+.royal {
+	background: var(--royal);
 }
-.lime {
-	background: var(--lime);
+.cyan {
+	background: var(--cyan);
 }
-.sky {
-	background: var(--sky);
+.mint {
+	background: var(--mint);
 }
-.lilac {
-	background: var(--lilac);
+.navy {
+	background: var(--navy);
 }
 .night {
 	background: var(--night);
@@ -580,11 +584,25 @@ textarea.input {
 .panel {
 	padding: clamp(28px, 5vw, 80px);
 }
-.lime .lead,
-.sky .lead,
-.lilac .lead,
-.aqua .lead {
-	color: light-dark(#2b3763, #d3dcf5);
+/* Words set straight on a brand colour: white on the hood, navy on the face. */
+.rail .royal,
+.rail .navy,
+.cards.tint li:first-child > *,
+.appstage.royal > :first-child,
+.appstage.navy > :first-child,
+.plan.best,
+.plan-now,
+.summary {
+	color: #fff;
+}
+.rail .cyan,
+.rail .mint,
+.cards.tint li:nth-child(n + 2) > *,
+.appstage.cyan > :first-child,
+.appstage.mint > :first-child,
+.day.mint,
+.answerbox.mint {
+	color: #101b47;
 }
 .night .lead,
 .stage-night .lead {
@@ -871,7 +889,7 @@ td:last-child {
 	grid-column: 2 / -1;
 }
 .choice:has(:checked) {
-	background: var(--aqua);
+	background: var(--tint);
 	box-shadow: inset 0 0 0 2px var(--blue);
 }
 .choice:has(:checked) .quiet {
@@ -902,11 +920,11 @@ td:last-child {
 	align-self: start;
 	padding: 32px;
 	border-radius: 32px;
-	background: var(--lime);
+	background: var(--royal);
 }
 .summary .quiet,
 .summary dt {
-	color: light-dark(#33472a, #d0e2c5);
+	color: #fff;
 }
 [data-summary] {
 	display: grid;
@@ -950,10 +968,18 @@ td:last-child {
 	width: 100%;
 }
 .plan-now {
-	background: var(--lime);
+	background: var(--royal);
 }
 .plan-now .quiet {
-	color: light-dark(#33472a, #d0e2c5);
+	color: #fff;
+}
+.plan-now > .actions .btn {
+	background: #101b4759;
+	color: #fff;
+}
+.plan-now > .actions .btn-primary {
+	background: var(--mint);
+	color: #101b47;
 }
 .confirm {
 	display: grid;
@@ -961,6 +987,7 @@ td:last-child {
 	padding: 20px;
 	border-radius: 22px;
 	background: var(--card);
+	color: var(--ink);
 }
 .meter {
 	display: grid;
@@ -1024,17 +1051,26 @@ td:last-child {
 	font: 600 19px/1 var(--display);
 	color: var(--ink);
 }
-.mono.big {
-	width: 72px;
-	height: 72px;
-	border-radius: 22px;
-	font-size: 28px;
-}
 .mono.huge {
 	width: 84px;
 	height: 84px;
-	border-radius: 26px;
-	font-size: 34px;
+}
+/* An app's own icon, with the corners a phone gives it. The hairline keeps white icons visible on white. */
+.app,
+.bank {
+	border-radius: 23%;
+}
+.app {
+	background: #fff center / cover no-repeat;
+	box-shadow: inset 0 0 0 1px #101b471f;
+}
+.bank {
+	background: var(--royal);
+	color: #fff;
+}
+.bank .icon {
+	width: 56%;
+	height: 56%;
 }
 .face svg {
 	width: 100%;
@@ -1063,21 +1099,24 @@ td:last-child {
 .opening .lead {
 	max-width: 32em;
 }
+/* The whole logo as a sky: royal, cyan, mint. Light enough for navy words and for Gumbley's blue. */
+.fade {
+	background: linear-gradient(
+		180deg,
+		light-dark(#7eb0ff, #16266b) 0%,
+		light-dark(#8cd3ff, #0f3266) 36%,
+		light-dark(#8eeee6, #0b3f4c) 72%,
+		light-dark(#c0f9b4, #14493c) 100%
+	);
+}
+.fade .lead {
+	color: light-dark(#1f2c5c, #dbe6ff);
+}
 .dawn {
 	display: grid;
 	gap: 14px;
 	margin-top: -72px;
 	padding: 72px 0 28px;
-	background:
-		radial-gradient(90% 60% at 12% 34%, light-dark(#ffffff8c, #3b6bff33), transparent 70%),
-		radial-gradient(80% 60% at 92% 58%, light-dark(#8ff0df99, #18a99433), transparent 70%),
-		linear-gradient(
-			180deg,
-			light-dark(#93baff, #16266b) 0%,
-			light-dark(#a8d8ff, #0f3266) 34%,
-			light-dark(#b5f0e6, #0b3f4c) 70%,
-			light-dark(#dcf8bd, #1d3f22) 100%
-		);
 	overflow: hidden;
 }
 .dawn-in {
@@ -1094,7 +1133,6 @@ td:last-child {
 	line-height: 0.95;
 }
 .dawn .lead {
-	color: light-dark(#1f2c5c, #dbe6ff);
 	max-width: 27em;
 }
 .dawn-art {
@@ -1128,14 +1166,6 @@ td:last-child {
 }
 .slide li .icon {
 	color: light-dark(#1550d6, #9fd0ff);
-}
-.slide.wide li {
-	padding: 0;
-	background: none;
-}
-.slide.wide a {
-	display: block;
-	border-radius: 22px;
 }
 
 /* Two-tone cards */
@@ -1312,7 +1342,7 @@ td:last-child {
 	transform: scale(0.95);
 }
 .ok:disabled {
-	background: var(--lime);
+	background: var(--tint);
 	color: var(--ink);
 	cursor: default;
 }
@@ -1323,7 +1353,7 @@ td:last-child {
 	align-self: stretch;
 	padding: 12px 14px;
 	border-radius: 20px;
-	background: var(--lime);
+	background: var(--tint);
 }
 .jobcard span,
 .rowlist b,
@@ -1358,7 +1388,7 @@ td:last-child {
 	flex: none;
 	padding: 3px 9px;
 	border-radius: 99px;
-	background: var(--lime);
+	background: var(--tint);
 	font-style: normal;
 	font-size: 13px;
 	font-weight: 500;
@@ -1383,6 +1413,7 @@ td:last-child {
 	padding: 16px 18px;
 	border-radius: 24px;
 	background: var(--bg);
+	color: var(--ink);
 	font-size: 16px;
 	line-height: 1.35;
 }
@@ -1535,7 +1566,8 @@ section.top {
 	height: 38px;
 	margin-bottom: 14px;
 	border-radius: 50%;
-	background: var(--lime);
+	background: var(--mint);
+	color: #101b47;
 	font: 600 19px/1 var(--display);
 }
 .cards a {
@@ -1543,7 +1575,7 @@ section.top {
 	transition: background-color 0.15s;
 }
 .cards a:hover {
-	background: var(--sky);
+	background: var(--tint);
 }
 .cards .icon {
 	width: 28px;
@@ -1552,10 +1584,17 @@ section.top {
 	color: var(--blue);
 }
 .cards.tint li > * {
-	background: var(--sky);
+	background: var(--royal);
 }
+.cards.tint li:nth-child(2) > * {
+	background: var(--cyan);
+}
+.cards.tint li:nth-child(3) > * {
+	background: var(--mint);
+}
+.cards.tint .icon,
 .cards.tint p {
-	color: light-dark(#2b3763, #d3dcf5);
+	color: inherit;
 }
 .cards.tall li > * {
 	padding: clamp(28px, 3vw, 40px);
@@ -1608,7 +1647,7 @@ section.top {
 	margin-top: 16px;
 	padding: 20px 28px;
 	border-radius: 28px;
-	background: var(--sky);
+	background: var(--tint);
 }
 .request .btn {
 	background: var(--bg);
@@ -1681,7 +1720,7 @@ section.top {
 	justify-items: center;
 	margin-top: clamp(72px, 8vw, 120px);
 	padding-top: clamp(56px, 7vw, 104px);
-	background: linear-gradient(180deg, var(--bg), light-dark(#d9f3f6, #0c2440) 45%, var(--ground));
+	background: linear-gradient(180deg, var(--bg), light-dark(#b5dcff, #10286a) 50%, var(--ground));
 	text-align: center;
 	overflow: hidden;
 }
@@ -1702,7 +1741,177 @@ section.top {
 	margin-top: 28px;
 }
 
-/* Connected apps */
+/* Connected apps: a wheel of icons turning around Gumbley, then the list */
+.orbit {
+	position: relative;
+	overflow: hidden;
+}
+.orbit.gap {
+	margin-top: clamp(80px, 10vw, 152px);
+}
+.orbit.under {
+	margin-top: -72px;
+	padding-top: 72px;
+}
+.orbit-copy {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	justify-items: start;
+	gap: 18px;
+	max-width: 490px;
+	padding-top: clamp(48px, 7vw, 72px);
+}
+.orbit-copy .h0 {
+	font-size: clamp(42px, 5.2vw, 72px);
+}
+.orbit-copy .btn {
+	margin-top: 8px;
+}
+.orbit .quiet {
+	color: inherit;
+}
+.wheel {
+	--icon: 42px;
+	--r1: 114px;
+	--r2: 175px;
+	--r3: 238px;
+	position: relative;
+	height: 550px;
+}
+.wheel > * {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+}
+.hub {
+	width: 156px;
+	translate: -50% -50%;
+}
+.hub .scene {
+	width: 100%;
+}
+.ring {
+	--turn: 120s;
+	position: absolute;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.ring-1 {
+	--r: var(--r1);
+}
+.ring-2 {
+	--r: var(--r2);
+	--turn: 170s;
+}
+.ring-3 {
+	--r: var(--r3);
+	--turn: 220s;
+}
+.ring::before {
+	content: '';
+	position: absolute;
+	inset: calc(-1 * var(--r));
+	border: 1.5px solid light-dark(#ffffffb3, #ffffff2e);
+	border-radius: 50%;
+	pointer-events: none;
+}
+.ring li {
+	--at: calc(360deg / var(--seats) * var(--seat));
+	position: absolute;
+	transform: rotate(var(--at)) translateX(var(--r)) rotate(calc(-1 * var(--at)));
+}
+.ring a {
+	position: absolute;
+	display: grid;
+	justify-items: center;
+	gap: 5px;
+	translate: -50% -50%;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.2;
+	white-space: nowrap;
+	text-decoration: none;
+}
+.ring .mono {
+	width: var(--icon);
+	height: var(--icon);
+	box-shadow:
+		inset 0 0 0 1px #101b471f,
+		0 6px 16px #101b4729;
+	transition: scale 0.15s;
+}
+.ring a:hover .mono {
+	scale: 1.12;
+}
+.ring a span:last-child {
+	display: none;
+}
+.hold {
+	position: absolute;
+	right: 20px;
+	bottom: 20px;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border: 0;
+	border-radius: 50%;
+	background: var(--bg);
+	color: var(--ink);
+	cursor: pointer;
+}
+.hold .icon {
+	fill: currentColor;
+}
+.hold .icon + .icon,
+.still .hold .icon {
+	display: none;
+}
+.still .hold .icon + .icon {
+	display: block;
+}
+@media (min-width: 900px) {
+	.orbit-in {
+		display: grid;
+		align-content: center;
+		min-height: 720px;
+		pointer-events: none;
+	}
+	.orbit-copy {
+		padding-block: 40px;
+		pointer-events: auto;
+	}
+	.wheel {
+		--icon: 58px;
+		--r1: 204px;
+		--r2: 316px;
+		--r3: 436px;
+		position: absolute;
+		inset: 0;
+		height: auto;
+		/* The wheel stops short of the words. Both lines are needed: a mask alone still takes clicks. */
+		clip-path: inset(0 0 0 calc(50% - 76px));
+		mask-image:
+			linear-gradient(90deg, transparent calc(50% - 76px), #000 calc(50% + 20px)),
+			linear-gradient(180deg, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+		mask-composite: intersect;
+	}
+	.orbit.under .wheel {
+		top: 72px;
+	}
+	.wheel > * {
+		left: calc(50% + min(320px, 25vw));
+	}
+	.hub {
+		width: 250px;
+	}
+	.ring a span:last-child {
+		display: block;
+	}
+}
+
 .goals ul {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
@@ -1717,14 +1926,15 @@ section.top {
 	height: 100%;
 	padding: 26px;
 	border-radius: 28px;
-	background: var(--sky);
+	background: var(--stone);
 	text-decoration: none;
+	transition: background-color 0.15s;
 }
 .goals a:hover {
-	background: var(--aqua);
+	background: var(--tint);
 }
 .goals p {
-	color: light-dark(#2b3763, #d3dcf5);
+	color: var(--ink-2);
 }
 .tiles {
 	display: flex;
@@ -1734,8 +1944,6 @@ section.top {
 .tiles .mono {
 	width: 40px;
 	height: 40px;
-	background: var(--bg);
-	font-size: 17px;
 }
 .library {
 	display: grid;
@@ -1776,7 +1984,7 @@ section.top {
 	font-variant-numeric: tabular-nums;
 }
 .shelf [aria-current] {
-	background: var(--sky);
+	background: var(--tint);
 }
 .books {
 	display: grid;
@@ -1891,13 +2099,8 @@ section.top {
 }
 .pairup {
 	display: flex;
+	gap: 12px;
 	margin-bottom: 6px;
-}
-.pairup .face {
-	margin-inline-start: -14px;
-	border-radius: 31%;
-	background: var(--bg);
-	box-shadow: 0 0 0 5px var(--bg);
 }
 .appgrid {
 	display: grid;
@@ -2054,10 +2257,23 @@ section.top {
 	background: var(--stone);
 }
 .plan.best {
-	background: var(--lime);
+	background: var(--royal);
 }
 .plan.best .quiet {
-	color: light-dark(#33472a, #d0e2c5);
+	color: #fff;
+}
+.plan.best .amount {
+	border-color: #ffffff4d;
+}
+.plan.best .btn {
+	background: var(--mint);
+	color: #101b47;
+}
+/* Ticks on a brand colour take the colour of the words. */
+.plan.best .ticks li::before,
+.appstage .ticks li::before,
+.day.mint .ticks li::before {
+	border-color: currentColor;
 }
 .price {
 	font: 500 54px/1.05 var(--display);
@@ -2201,7 +2417,7 @@ section.top {
 	text-align: start;
 }
 .pairwise td:nth-child(2) {
-	background: var(--sky);
+	background: var(--tint);
 }
 .pairwise thead th:nth-child(n + 2) {
 	padding-inline: 12px;
@@ -2298,9 +2514,6 @@ section.top {
 	grid-template-columns: 7em 1fr;
 	gap: 12px;
 }
-.day.lime .ticks li::before {
-	border-color: currentColor;
-}
 .answerbox {
 	display: grid;
 	gap: 10px;
@@ -2342,8 +2555,8 @@ section.top {
 	}
 }
 
-/* Header over the opening colour on the home page */
-body[data-page='home'] .header:not(.stuck) {
+/* Header over the opening colour on the home page and on /apps */
+body:is([data-page='home'], [data-page='apps']) .header:not(.stuck) {
 	background: none;
 }
 .header {
@@ -2361,9 +2574,6 @@ body[data-page='home'] .header:not(.stuck) {
 	.slide.back ul {
 		animation-direction: reverse;
 	}
-	.slide.wide ul {
-		animation-duration: 160s;
-	}
 	.feed ul {
 		animation: climb 34s linear infinite;
 	}
@@ -2371,8 +2581,28 @@ body[data-page='home'] .header:not(.stuck) {
 	.slide:focus-within ul,
 	.feed:hover ul,
 	.still .slide ul,
-	.still .feed ul {
+	.still .feed ul,
+	.wheel:hover :is(.ring, .ring a),
+	.still .wheel :is(.ring, .ring a) {
 		animation-play-state: paused;
+	}
+	/* Each ring turns one way and its icons turn back by as much, so they stay upright. */
+	.ring {
+		animation: turn var(--turn) linear infinite;
+	}
+	.ring a {
+		animation: turn var(--turn) linear infinite reverse;
+	}
+	.ring-2 {
+		animation-direction: reverse;
+	}
+	.ring-2 a {
+		animation-direction: normal;
+	}
+	@keyframes turn {
+		to {
+			rotate: 360deg;
+		}
 	}
 	@keyframes slide {
 		to {

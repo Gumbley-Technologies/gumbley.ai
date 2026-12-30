@@ -1,6 +1,6 @@
 // Words for the product, use case, messaging and comparison pages. views.mjs lays them out.
 //
-// Chat lines:  '> text' is you, '+ icon|text' is a step he took, plain text is Gumbley,
+// Chat lines:  '> text' is you, '+ icon|text' is a step Gumbley took, plain text is Gumbley,
 //              { to, via, text } is a draft waiting for your OK, { job, when } is a repeating job,
 //              { rows: [[name, detail, status, tone]] } is a short list. Tones: done, wait.
 
@@ -13,12 +13,12 @@ export const controls = [
 	[
 		'pen-line',
 		'It still sounds like you',
-		'He learns from what you’ve already written, down to how you sign off.'
+		'Gumbley learns from what you’ve already written, down to how you sign off.'
 	],
 	[
 		'eye',
-		'You pick what he can see',
-		'Connect one app or ten. Disconnect any of them and he loses access straight away.'
+		'You pick what’s visible',
+		'Connect one app or ten. Disconnect any of them and Gumbley’s access ends straight away.'
 	]
 ];
 
@@ -28,26 +28,26 @@ export const features = [
 		id: 'email',
 		name: 'Email',
 		icon: 'mail',
-		card: 'He reads the inbox, finds what needs you and drafts the replies.',
+		card: 'Gumbley reads the inbox, finds what needs you and drafts the replies.',
 		h1: 'Your inbox, already sorted',
-		sub: 'He reads what came in, tells you what matters and has the replies drafted.',
+		sub: 'Gumbley reads what came in, tells you what matters and has the replies drafted.',
 		chat: [
 			'+ mail|Read 23 new emails',
 			'Four of these need you. The other 19 can wait.',
 			{
 				rows: [
 					['Dina Cole', 'Wants a quote for Saturday', 'Drafted', 'done'],
-					['Owen Hale', 'Asking to move his visit', 'Drafted', 'done'],
+					['Owen Hale', 'Asking to move the visit', 'Drafted', 'done'],
 					['City permits', 'Needs a signature', 'Needs you', 'wait']
 				]
 			},
 			'> Show me Dina’s'
 		],
-		whatTitle: 'What he does with your email',
-		what: 'Gumbley connects to Gmail or Outlook and reads new messages as they arrive. He answers in your tone, checks your calendar before he offers a time, and keeps each reply as a draft until you say send.',
+		whatTitle: 'What happens to your email',
+		what: 'Gumbley connects to Gmail or Outlook and reads new messages as they arrive. The replies are in your tone, the times on offer come from your calendar, and each one stays a draft until you say send.',
 		exTitle: 'A question comes in at 7:40',
 		exText:
-			'He writes the answer before you’ve found your glasses. You read it, fix a word if you like, and say yes.',
+			'The answer is written before you’ve found your glasses. You read it, fix a word if you like, and say yes.',
 		ex: [
 			'Dina Cole wants a price for Saturday, three rooms.',
 			{
@@ -60,7 +60,7 @@ export const features = [
 		],
 		steps: [
 			['Connect your mail', 'Sign in with Google or Microsoft. It takes one screen.'],
-			['He sorts and drafts', 'What needs you comes first, each with a reply ready.'],
+			['Gumbley sorts and drafts', 'What needs you comes first, each with a reply ready.'],
 			['You send', 'Say yes, edit it, or ask for a different answer.']
 		],
 		blocks: [
@@ -72,7 +72,7 @@ export const features = [
 			],
 			[
 				'Looks things up first',
-				'He checks your price list and your calendar, so the answer has a number and a date in it.',
+				'Gumbley checks your price list and your calendar, so the answer has a number and a date in it.',
 				['google-sheets', 'google-drive'],
 				[
 					['table', 'Price list, row 14', 'Three rooms, $240'],
@@ -81,7 +81,7 @@ export const features = [
 			],
 			[
 				'Remembers who went quiet',
-				'If someone doesn’t answer, he brings them back up with a short follow-up.',
+				'If someone doesn’t answer, Gumbley brings them back up with a short follow-up.',
 				['google'],
 				[['clock', 'Owen Hale', 'No reply in 4 days. Draft ready']]
 			],
@@ -99,32 +99,32 @@ export const features = [
 				'Gmail and Outlook, including Google Workspace and Microsoft 365. iCloud Mail isn’t supported.'
 			],
 			[
-				'Will he answer people on his own?',
+				'Will Gumbley answer people without asking?',
 				'No. A reply is a draft until you approve it, every time.'
 			],
 			[
-				'Can he read my whole inbox?',
-				'He can read the account you connect. You can disconnect it at any time.'
+				'Can Gumbley read my whole inbox?',
+				'Only the account you connect. You can disconnect it at any time.'
 			],
 			[
-				'Does he write like me?',
-				'He learns from emails you’ve sent. If he gets the tone wrong, tell him and he’ll remember.'
+				'Will it sound like me?',
+				'Gumbley learns from emails you’ve sent. If the tone is wrong, say so once and it’s remembered.'
 			],
 			[
 				'What about attachments?',
-				'He can read documents and PDFs, and save them to Drive or Dropbox if you connect those.'
+				'Gumbley can read documents and PDFs, and save them to Drive or Dropbox if you connect those.'
 			]
 		],
 		closeTitle: 'What’s waiting in your inbox?',
-		closeText: 'Connect your mail and he’ll start with today.'
+		closeText: 'Connect your mail and Gumbley starts with today.'
 	},
 	{
 		id: 'scheduling',
 		name: 'Scheduling',
 		icon: 'calendar-check',
-		card: 'He books visits, moves them and reminds people to turn up.',
+		card: 'Gumbley books visits, moves them and reminds people to turn up.',
 		h1: 'A full calendar without the back and forth',
-		sub: 'Text him the change. He finds the time, moves the booking and tells the client.',
+		sub: 'Text the change. Gumbley finds the time, moves the booking and tells the client.',
 		chat: [
 			'+ calendar-days|Checked tomorrow',
 			{
@@ -135,13 +135,13 @@ export const features = [
 				]
 			},
 			'Owen Hale can’t make 11:30. You’re free on Thursday at 1:00.',
-			'> Offer him that'
+			'> Offer Owen that'
 		],
-		whatTitle: 'What he does with your schedule',
-		what: 'Gumbley works with Google, Outlook or iCloud calendars and with booking tools such as Calendly and Acuity. Ask him to book, move or remind, and he drafts the message to the client along with the change.',
+		whatTitle: 'What happens to your schedule',
+		what: 'Gumbley works with Google, Outlook or iCloud calendars and with booking tools such as Calendly and Acuity. Ask for a booking, a move or a reminder, and the message to the client is drafted along with the change.',
 		exTitle: 'Moving a visit takes two texts',
 		exText:
-			'He checks your week, picks a gap that leaves time to drive there, and writes to the client.',
+			'Gumbley checks your week, picks a gap that leaves time to drive there, and writes to the client.',
 		ex: [
 			'> Move Hale to Thursday',
 			'You’re free at 1:00 and at 3:30. 1:00 is closer to your morning job.',
@@ -151,23 +151,23 @@ export const features = [
 				text: 'Hi Owen, no problem at all. Would Thursday at 1:00 suit you instead?'
 			},
 			'> Yes',
-			'Sent. I’ll move it as soon as he agrees.'
+			'Sent. I’ll move it as soon as Owen agrees.'
 		],
 		steps: [
 			['Connect your calendar', 'And your booking tool, if you use one.'],
-			['Text him the change', 'In whatever words you’d use with a colleague.'],
+			['Text the change', 'In whatever words you’d use with a colleague.'],
 			['Approve the message', 'The booking and the note to the client go together.']
 		],
 		blocks: [
 			[
 				'Offers times you really have',
-				'He looks at the calendar before he writes to anyone.',
+				'Gumbley looks at the calendar before writing to anyone.',
 				['google', 'outlook', 'apple'],
 				[['calendar-days', 'Thursday 1:00', 'Open for 2 hours']]
 			],
 			[
 				'Moves and cancels',
-				'He changes the booking where it lives, so nothing is out of step.',
+				'The booking changes where it lives, so nothing is out of step.',
 				['acuity', 'calendly'],
 				[
 					['repeat', 'Hale, Tuesday to Thursday', 'Waiting for your OK'],
@@ -182,7 +182,7 @@ export const features = [
 			],
 			[
 				'Protects your day',
-				'Tell him no calls before 9:00, or an hour for lunch, and he’ll stick to it.',
+				'Say no calls before 9:00, or an hour for lunch, and Gumbley sticks to it.',
 				['google'],
 				[['sun', 'Lunch, 12:30 to 1:30', 'Kept free every day']]
 			]
@@ -191,34 +191,34 @@ export const features = [
 		faq: [
 			['Do my clients need an app?', 'No. They get an ordinary email or text from you.'],
 			[
-				'Can he move appointments himself?',
-				'He suggests the change and drafts the message. Both happen once you approve.'
+				'Can Gumbley move appointments alone?',
+				'Gumbley suggests the change and drafts the message. Both happen once you approve.'
 			],
 			['Which calendars work?', 'Google Calendar, Outlook and iCloud.'],
 			[
 				'Do I still need Calendly or Acuity?',
-				'Keep them if clients book themselves. He works inside them.'
+				'Keep them if clients book themselves. Gumbley works inside them.'
 			],
-			['What if two things clash?', 'He tells you, and suggests which one is easier to move.']
+			['What if two things clash?', 'Gumbley tells you, and suggests which one is easier to move.']
 		],
 		closeTitle: 'Who’s on the calendar tomorrow?',
-		closeText: 'Connect it and he’ll check for you.'
+		closeText: 'Connect it and Gumbley checks for you.'
 	},
 	{
 		id: 'invoices-and-payments',
 		name: 'Invoices and payments',
 		icon: 'receipt',
-		card: 'He drafts the invoice, watches for the money and chases it kindly.',
+		card: 'Gumbley drafts the invoice, watches for the money and chases it kindly.',
 		h1: 'Get paid without having to nag',
-		sub: 'He knows which invoices are late and writes the reminder, so you don’t have to work up to it.',
+		sub: 'Gumbley knows which invoices are late and writes the reminder, so you don’t have to work up to it.',
 		chat: [
 			'+ receipt|Checked open invoices',
 			'Two are late. Birchwood by 16 days, Delmar by 3.',
 			'I’d remind Birchwood today and give Delmar until Friday.',
 			'> Agreed. Show me Birchwood'
 		],
-		whatTitle: 'What he does with your invoices',
-		what: 'Gumbley reads QuickBooks, FreshBooks or Kick and compares what you’ve billed with what has arrived. He drafts invoices and reminders with the real amount and date. He can’t move your money.',
+		whatTitle: 'What happens to your invoices',
+		what: 'Gumbley reads QuickBooks, FreshBooks or Kick and compares what you’ve billed with what has arrived. Invoices and reminders are drafted with the real amount and date. Your money stays where it is.',
 		exTitle: 'The reminder nobody likes writing',
 		exText:
 			'Friendly the first time, clearer the second. You see the wording before your client does.',
@@ -233,8 +233,8 @@ export const features = [
 			'Sent. If it isn’t paid by Friday, I’ll bring it up again.'
 		],
 		steps: [
-			['Connect your books', 'QuickBooks, FreshBooks, Kick, or a bank link he can only read.'],
-			['He checks every day', 'New payments, late invoices and jobs you haven’t billed.'],
+			['Connect your books', 'QuickBooks, FreshBooks, Kick, or a read-only bank link.'],
+			['Gumbley checks every day', 'New payments, late invoices and jobs you haven’t billed.'],
 			['You approve each one', 'Invoices and reminders go out after you’ve read them.']
 		],
 		blocks: [
@@ -246,7 +246,7 @@ export const features = [
 			],
 			[
 				'Knows when it’s paid',
-				'He matches the deposit to the invoice and tells you.',
+				'Gumbley matches the deposit to the invoice and tells you.',
 				['bank-accounts'],
 				[
 					['check', 'Hart deposit', '$900 arrived this morning'],
@@ -269,43 +269,43 @@ export const features = [
 		more: ['jobs', 'email', 'approvals'],
 		faq: [
 			[
-				'Can he take money from my account?',
-				'No. Bank connections are read only, so he can see a payment but can’t make one.'
+				'Can Gumbley take money from my account?',
+				'No. Bank connections are read only. A payment can be seen, never made.'
 			],
 			[
 				'Which accounting tools work?',
 				'QuickBooks, FreshBooks and Kick. HoneyBook and Bonsai cover invoices too.'
 			],
 			[
-				'Will clients know it’s him?',
+				'Will clients know it’s Gumbley?',
 				'Reminders go out from your own account, in your words, after you approve them.'
 			],
 			[
 				'Is this bookkeeping?',
-				'Not quite. He handles invoices and reminders. Your bookkeeper still closes the books.'
+				'Not quite. Gumbley handles invoices and reminders. Your bookkeeper still closes the books.'
 			],
-			['Can he stop reminding one client?', 'Yes. Tell him to leave them alone and he will.']
+			['Can I stop reminders for one client?', 'Yes. Say so, and that client is left alone.']
 		],
 		closeTitle: 'Who hasn’t paid you yet?',
-		closeText: 'Connect your books and ask him.'
+		closeText: 'Connect your books and ask.'
 	},
 	{
 		id: 'reviews',
 		name: 'Reviews',
 		icon: 'star',
-		card: 'He asks for a review after each job and drafts a reply to every one.',
+		card: 'Gumbley asks for a review after each job and drafts a reply to every one.',
 		h1: 'More reviews, and an answer for each',
-		sub: 'He asks at the right moment and replies with something better than “Thanks!”',
+		sub: 'Ask at the right moment, and reply with something better than “Thanks!”',
 		chat: [
 			'+ star|2 new reviews on Google',
 			'Jo Hart left 5 stars and mentioned Theo by name.',
-			'Sam left 3. He liked the work but had to wait an hour.',
+			'Sam left 3. Liked the work, but had to wait an hour.',
 			'> Reply to both. Say sorry to Sam'
 		],
-		whatTitle: 'What he does with your reviews',
-		what: 'Gumbley watches your Google Business Profile. When a job is finished he drafts a request for a review, and when one arrives he drafts the reply. Bad ones reach you straight away.',
+		whatTitle: 'What happens to your reviews',
+		what: 'Gumbley watches your Google Business Profile. A finished job gets a drafted request for a review, and a new review gets a drafted reply. Bad ones reach you straight away.',
 		exTitle: 'A three-star review, handled well',
-		exText: 'He looks up the job first, so the apology is about what happened.',
+		exText: 'Gumbley looks up the job first, so the apology is about what happened.',
 		ex: [
 			'Sam’s visit was booked for 9:00. The van arrived at 10:05.',
 			{
@@ -318,7 +318,10 @@ export const features = [
 		],
 		steps: [
 			['Connect your listing', 'Sign in to Google Business Profile.'],
-			['He asks and watches', 'Requests go out after a finished job, and new reviews come to you.'],
+			[
+				'Gumbley asks and watches',
+				'Requests go out after a finished job, and new reviews come to you.'
+			],
 			['You approve the reply', 'Nothing is posted in public without your OK.']
 		],
 		blocks: [
@@ -352,20 +355,20 @@ export const features = [
 		],
 		more: ['email', 'jobs', 'approvals'],
 		faq: [
-			['Can he write reviews for me?', 'No, and he won’t. Reviews have to come from real clients.'],
+			['Can Gumbley write reviews for me?', 'No. Reviews have to come from real clients.'],
 			[
 				'Can I ask only happy clients?',
-				'Google’s rules say you should ask everyone, not only the people you expect to be kind. He follows them.'
+				'Google’s rules say you should ask everyone, not only the people you expect to be kind. Gumbley follows them.'
 			],
 			['Which sites are covered?', 'Google Business Profile.'],
-			['Will he post without asking me?', 'No. Public replies always wait for you.'],
+			['Will anything be posted without asking me?', 'No. Public replies always wait for you.'],
 			[
-				'Can he remove a bad review?',
-				'Nobody can do that for you. He can help you report one that breaks Google’s rules.'
+				'Can Gumbley remove a bad review?',
+				'Nobody can do that for you. Gumbley can help you report one that breaks Google’s rules.'
 			]
 		],
 		closeTitle: 'What are people saying about you?',
-		closeText: 'Connect your listing and he’ll read it to you.'
+		closeText: 'Connect your listing and Gumbley will read it to you.'
 	},
 	{
 		id: 'daily-brief',
@@ -373,18 +376,18 @@ export const features = [
 		icon: 'sun',
 		card: 'One message each morning: what’s on, what changed and what’s ready.',
 		h1: 'Know your day before the kettle boils',
-		sub: 'One short message each morning, with the day’s plan and the drafts he’s already made.',
+		sub: 'One short message each morning, with the day’s plan and the drafts that are ready.',
 		chat: [
 			'+ calendar-days|Checked your calendar',
 			'+ mail|Read 14 new emails',
 			'Morning. Three visits today, and the first is Jo Hart at 9:00.',
-			'Owen wants to move his. I’ve drafted two replies and one invoice.',
+			'Owen wants to move. I’ve drafted two replies and one invoice.',
 			'> Show me the invoice'
 		],
 		whatTitle: 'What’s in the brief',
 		what: 'Gumbley looks across the apps you’ve connected and sends one message at the time you choose. It covers the day’s bookings, what changed overnight, money in and out, and anything waiting for your OK.',
 		exTitle: 'Two minutes, and you’re caught up',
-		exText: 'Answer from the same chat. He gets on with it while you find your keys.',
+		exText: 'Answer from the same chat. The work starts while you find your keys.',
 		ex: [
 			'Two replies are ready: Dina’s quote and Owen’s new time.',
 			'> Send both',
@@ -430,7 +433,7 @@ export const features = [
 			['When does it arrive?', 'Whenever you choose. You can have a second one in the evening.'],
 			[
 				'Can I change what’s in it?',
-				'Yes. Tell him to leave something out or add something, in your own words.'
+				'Yes. Ask to leave something out or add something, in your own words.'
 			],
 			['What if nothing happened?', 'Then it’s one line long.'],
 			[
@@ -446,8 +449,8 @@ export const features = [
 		id: 'jobs',
 		name: 'Jobs',
 		icon: 'repeat',
-		card: 'Ask for something once and he keeps doing it, on the day you picked.',
-		h1: 'Ask once. He’ll keep at it',
+		card: 'Ask for something once and it keeps getting done, on the day you picked.',
+		h1: 'Ask once. Gumbley keeps at it',
 		sub: 'Turn any request into a job that runs every day, every week, or each time something happens.',
 		chat: [
 			'> Every Monday, tell me who hasn’t paid',
@@ -456,9 +459,9 @@ export const features = [
 			'> Yes, for anything over a week late'
 		],
 		whatTitle: 'What a job is',
-		what: 'A job is a request with a schedule or a trigger. “Every Friday” is a schedule. “When someone fills in the form” is a trigger. He runs it, tells you what he found and stops for your OK where it counts.',
+		what: 'A job is a request with a schedule or a trigger. “Every Friday” is a schedule. “When someone fills in the form” is a trigger. Gumbley runs it, tells you what turned up and stops for your OK where it counts.',
 		exTitle: 'Set up in one sentence',
-		exText: 'There’s no builder and no flowchart. If he isn’t sure what you meant, he asks.',
+		exText: 'There’s no builder and no flowchart. If something isn’t clear, Gumbley asks.',
 		ex: [
 			'> When a client cancels, find someone who wanted that slot',
 			{ job: 'Fill cancelled slots', when: 'When a booking is cancelled' },
@@ -467,7 +470,7 @@ export const features = [
 		],
 		steps: [
 			['Say what and when', '“Every Friday”, “each morning” or “when a new lead comes in”.'],
-			['Check the first one', 'He shows you what he’d do before it’s switched on.'],
+			['Check the first one', 'Gumbley shows you what would happen before it’s switched on.'],
 			['Let it run', 'Pause, change or stop it with a text.']
 		],
 		blocks: [
@@ -505,23 +508,23 @@ export const features = [
 			['Can a job send things by itself?', 'It drafts them. You approve what goes to a client.'],
 			[
 				'What if a job goes wrong?',
-				'He tells you what failed and why, and he doesn’t try the same thing over and over.'
+				'Gumbley tells you what failed and why, and doesn’t try the same thing over and over.'
 			],
 			[
 				'How many can I have?',
 				'As many as you like. Each run uses credits, so your plan sets the real limit.'
 			],
-			['Can I see them all?', 'Ask “what jobs are running?” and he’ll list them.']
+			['Can I see them all?', 'Ask “what jobs are running?” and you’ll get the list.']
 		],
 		closeTitle: 'What do you do every single week?',
-		closeText: 'Tell him once.'
+		closeText: 'Say it once.'
 	},
 	{
 		id: 'approvals',
 		name: 'Approvals',
 		icon: 'hand',
-		card: 'Everything he prepares waits for your yes, an edit or a no.',
-		h1: 'He gets it ready. You press the button',
+		card: 'Everything Gumbley prepares waits for your yes, an edit or a no.',
+		h1: 'Gumbley gets it ready. You press the button',
 		sub: 'Messages, bookings and invoices wait for you, with everything you need to decide.',
 		chat: [
 			'Ready for you: a reply to Dina.',
@@ -536,7 +539,7 @@ export const features = [
 		whatTitle: 'What counts as an approval',
 		what: 'Anything a client would see, anything that costs money and anything that can’t be undone stops and waits. You see the exact words or the exact amount. A yes sends it, an edit changes it, and a no throws it away.',
 		exTitle: 'You can always change your mind',
-		exText: 'Edit it in plain words. He rewrites it and shows you again.',
+		exText: 'Edit it in plain words. Gumbley rewrites it and shows you again.',
 		ex: [
 			{
 				to: 'Jo Hart',
@@ -552,9 +555,9 @@ export const features = [
 			'> Send'
 		],
 		steps: [
-			['He prepares it', 'The draft, the booking or the invoice, complete.'],
+			['Gumbley prepares it', 'The draft, the booking or the invoice, complete.'],
 			['You read it', 'With who it’s for and which account it goes out from.'],
-			['Yes, no or change it', 'From wherever you’re chatting with him.']
+			['Yes, no or change it', 'From wherever you’re chatting.']
 		],
 		blocks: [
 			[
@@ -565,7 +568,7 @@ export const features = [
 			],
 			[
 				'Bookings and changes',
-				'He shows what moves and who will be told.',
+				'You see what moves and who will be told.',
 				['google', 'calendly'],
 				[['calendar-days', 'Hale, to Thursday 1:00', 'Owen will get a text']]
 			],
@@ -580,7 +583,7 @@ export const features = [
 			],
 			[
 				'Deleting anything',
-				'He asks first, and tells you if it can’t be undone.',
+				'Gumbley asks first, and tells you if it can’t be undone.',
 				['google-drive'],
 				[['circle-help', 'Delete 3 old drafts?', 'They can be restored for 30 days']]
 			]
@@ -597,10 +600,10 @@ export const features = [
 			],
 			[
 				'What if I don’t answer?',
-				'It waits. He may remind you once, and nothing is sent in the meantime.'
+				'It waits. You may get one reminder, and nothing is sent in the meantime.'
 			],
 			['Can someone on my team approve?', 'In a group chat, you choose who can say yes.'],
-			['Can I see what I approved?', 'Yes. Ask him for the list, by day or by client.']
+			['Can I see what I approved?', 'Yes. Ask for the list, by day or by client.']
 		],
 		closeTitle: 'The last word is always yours',
 		closeText: 'See how it feels with one draft.'
@@ -615,7 +618,7 @@ export const useCases = [
 		icon: 'inbox',
 		card: 'Reply while they’re still looking, then follow up until they answer.',
 		h1: 'Answer the new lead before lunch',
-		sub: 'He spots the inquiry, checks your dates and has a reply ready while you’re on a job.',
+		sub: 'Gumbley spots the inquiry, checks your dates and has a reply ready while you’re on a job.',
 		chat: [
 			'+ inbox|New inquiry from your website',
 			'Dina Cole, three rooms, wants Saturday. You’re free at 9:00.',
@@ -635,13 +638,13 @@ export const useCases = [
 			['Next day', 'They’ve booked somebody else.']
 		],
 		with: [
-			['9:10', 'An inquiry lands. He reads it.'],
-			['9:11', 'He checks your calendar and your prices.'],
+			['9:10', 'An inquiry lands. Gumbley reads it.'],
+			['9:11', 'Your calendar and prices are checked.'],
 			['9:12', 'A draft is on your phone.'],
 			['9:20', 'You say yes, still on the ladder.']
 		],
 		exTitle: 'And if they go quiet',
-		exText: 'He keeps count of the days and drafts one friendly nudge. Not five.',
+		exText: 'Gumbley keeps count of the days and drafts one friendly nudge. Not five.',
 		ex: [
 			'Dina hasn’t answered in three days. Saturday is still open.',
 			{
@@ -657,8 +660,8 @@ export const useCases = [
 				'Connect where leads arrive',
 				'Your email, your website form, Instagram or your business number.'
 			],
-			['Tell him the basics', 'Prices, area, days you work. A price list in Drive is fine.'],
-			['Approve the first reply', 'He learns from every change you make.']
+			['Share the basics', 'Prices, area, days you work. A price list in Drive is fine.'],
+			['Approve the first reply', 'Gumbley learns from every change you make.']
 		],
 		templates: [
 			[
@@ -690,16 +693,16 @@ export const useCases = [
 				'Two after the first reply is plenty. After that, close it politely.'
 			],
 			[
-				'Can he reply at night?',
-				'He drafts it at any hour. It goes out when you approve it, or first thing if you ask him to wait.'
+				'Can Gumbley reply at night?',
+				'The draft is ready at any hour. It goes out when you approve it, or first thing in the morning if you’d rather wait.'
 			],
 			[
 				'What if I don’t want the job?',
-				'Tell him. He’ll draft a kind no, and suggest someone else if you give him a name.'
+				'Say so. Gumbley will draft a kind no, and suggest someone else if you share a name.'
 			]
 		],
 		closeTitle: 'Who asked about your work today?',
-		closeText: 'Let him write the first reply.'
+		closeText: 'Let Gumbley write the first reply.'
 	},
 	{
 		id: 'proposal-follow-up',
@@ -707,7 +710,7 @@ export const useCases = [
 		icon: 'file-check',
 		card: 'Ask about the quote you sent, before it goes cold.',
 		h1: 'Don’t let a good quote go cold',
-		sub: 'He remembers every proposal you’ve sent and tells you when it’s time to ask.',
+		sub: 'Gumbley remembers every proposal you’ve sent and tells you when it’s time to ask.',
 		chat: [
 			'+ file-check|Checked open proposals',
 			'You sent the Hales a proposal a week ago. They’ve opened it twice.',
@@ -719,7 +722,7 @@ export const useCases = [
 			'> Send it'
 		],
 		whatTitle: 'What proposal follow-up means',
-		what: 'It’s the message you send after a quote or contract goes out and before the answer comes back. The hard part is remembering, and knowing how long to leave it. He does both.',
+		what: 'It’s the message you send after a quote or contract goes out and before the answer comes back. The hard part is remembering, and knowing how long to leave it. Gumbley does both.',
 		alone: [
 			['Monday', 'You send the proposal and feel good about it.'],
 			['Friday', 'Nothing yet. You don’t want to seem pushy.'],
@@ -727,13 +730,13 @@ export const useCases = [
 			['A month', 'It’s too awkward to ask.']
 		],
 		with: [
-			['Monday', 'The proposal goes out. He makes a note.'],
-			['Thursday', 'He drafts a short check-in.'],
-			['Next Tuesday', 'He suggests a call, with two times.'],
+			['Monday', 'The proposal goes out. Gumbley makes a note.'],
+			['Thursday', 'A short check-in is drafted.'],
+			['Next Tuesday', 'Gumbley suggests a call, with two times.'],
 			['Day 14', 'You get a yes, a no, or a clean ending.']
 		],
 		exTitle: 'When they say it’s too much',
-		exText: 'He brings you the reply and a few ways to answer. You choose the number.',
+		exText: 'Gumbley brings you the reply and a few ways to answer. You choose the number.',
 		ex: [
 			'The Hales love it, but it’s $600 over their budget.',
 			'You could drop the second visit, or split the payments.',
@@ -747,7 +750,7 @@ export const useCases = [
 		steps: [
 			['Connect your proposals', 'HoneyBook, Bonsai, or the folder where you keep them.'],
 			['Choose the rhythm', 'Three days, then a week, then a last note. Or your own.'],
-			['Approve each nudge', 'And tell him when to drop it.']
+			['Approve each nudge', 'And say when to drop it.']
 		],
 		templates: [
 			[
@@ -772,19 +775,19 @@ export const useCases = [
 				'Two or three working days is about right for most jobs. Longer for large ones.'
 			],
 			['Does following up annoy people?', 'Not if it’s short, useful and easy to say no to.'],
-			['Can he see if they opened it?', 'If your proposal tool records it, yes.'],
-			['Can he change the price?', 'No. He can suggest options, and you decide.']
+			['Can Gumbley see if they opened it?', 'If your proposal tool records it, yes.'],
+			['Can Gumbley change the price?', 'No. You get options, and you decide.']
 		],
 		closeTitle: 'Which quote is still out there?',
-		closeText: 'He’ll find it and draft the nudge.'
+		closeText: 'Gumbley will find it and draft the nudge.'
 	},
 	{
 		id: 'missed-call-text-back',
 		name: 'Texting back a missed call',
 		icon: 'phone',
-		card: 'When you can’t pick up, he has a text ready before they try the next number.',
+		card: 'When you can’t pick up, a text is ready before they try the next number.',
 		h1: 'Missed the call? Text back in a minute',
-		sub: 'He sees the missed call, listens to the voicemail and drafts the text.',
+		sub: 'Gumbley sees the missed call, listens to the voicemail and drafts the text.',
 		chat: [
 			'+ phone|Missed call, 2:14',
 			'It was Dina Cole. Her voicemail asks if you do Saturdays.',
@@ -805,12 +808,12 @@ export const useCases = [
 		],
 		with: [
 			['2:14', 'The phone rings. Your hands are full.'],
-			['2:15', 'He reads the voicemail.'],
+			['2:15', 'Gumbley reads the voicemail.'],
 			['2:16', 'A text is ready for you.'],
 			['2:17', 'One tap, and they know you’ll be in touch.']
 		],
 		exTitle: 'From missed call to booked job',
-		exText: 'The answer comes back to him, and he carries on.',
+		exText: 'The answer comes back to Gumbley, who carries on.',
 		ex: [
 			'Dina says yes, three rooms, any time on Saturday.',
 			'You’re free at 9:00. Same price as last time, $240.',
@@ -822,8 +825,8 @@ export const useCases = [
 			}
 		],
 		steps: [
-			['Connect your business number', 'He works with Quo for calls and texts.'],
-			['Tell him when you’re busy', 'Or let him watch your calendar.'],
+			['Connect your business number', 'Gumbley works with Quo for calls and texts.'],
+			['Say when you’re busy', 'Or let your calendar say it for you.'],
 			['Approve the text', 'It goes out from the number they called.']
 		],
 		templates: [
@@ -847,7 +850,7 @@ export const useCases = [
 			['google-sheets', 'What the job would cost']
 		],
 		faq: [
-			['Does he answer the phone?', 'No. He handles the text after a missed call.'],
+			['Does Gumbley answer the phone?', 'No, only the text after a missed call.'],
 			[
 				'Does it work with my mobile number?',
 				'It needs a business number in Quo. Your personal number stays private.'
@@ -858,11 +861,11 @@ export const useCases = [
 			],
 			[
 				'What about spam calls?',
-				'If there’s no voicemail and the number looks wrong, he leaves it and tells you.'
+				'If there’s no voicemail and the number looks wrong, Gumbley leaves it and tells you.'
 			]
 		],
 		closeTitle: 'Who called while you were busy?',
-		closeText: 'He’ll have the text ready.'
+		closeText: 'Gumbley will have the text ready.'
 	},
 	{
 		id: 'payment-reminders',
@@ -870,7 +873,7 @@ export const useCases = [
 		icon: 'wallet',
 		card: 'A polite note before it’s due, on the day, and after.',
 		h1: 'Reminders you don’t have to dread',
-		sub: 'He keeps track of the dates and writes the note. You stay on good terms.',
+		sub: 'Gumbley keeps track of the dates and writes the note. You stay on good terms.',
 		chat: [
 			'+ receipt|Checked open invoices',
 			{
@@ -895,10 +898,10 @@ export const useCases = [
 			['3 days before', 'A friendly heads-up.'],
 			['Due date', 'The link, one more time.'],
 			['Day 7', 'A clearer note, for your OK.'],
-			['Day 14', 'He suggests you call, and gives you the facts.']
+			['Day 14', 'Gumbley suggests you call, and gives you the facts.']
 		],
 		exTitle: 'When the client has a problem',
-		exText: 'Late invoices often come with a reason. He finds it and brings it to you.',
+		exText: 'Late invoices often come with a reason. Gumbley finds it and brings it to you.',
 		ex: [
 			'Birchwood replied. They say two hours on the invoice are wrong.',
 			'Your job log says 12 hours. The invoice says 14.',
@@ -941,16 +944,16 @@ export const useCases = [
 			],
 			[
 				'How do I stay polite?',
-				'Give the facts, make paying easy and leave room for a mistake. He drafts them that way.'
+				'Give the facts, make paying easy and leave room for a mistake. Gumbley drafts them that way.'
 			],
-			['Can I leave out one client?', 'Yes. Tell him who, and for how long.'],
+			['Can I leave out one client?', 'Yes. Say who, and for how long.'],
 			[
-				'Does he charge late fees?',
-				'No. If your terms include one, he can mention it, and you decide.'
+				'Does Gumbley charge late fees?',
+				'No. If your terms include one, the note can mention it, and you decide.'
 			]
 		],
 		closeTitle: 'What’s still outstanding?',
-		closeText: 'Ask him, and he’ll draft the note.'
+		closeText: 'Ask, and Gumbley drafts the note.'
 	}
 ];
 
@@ -960,9 +963,9 @@ export const channels = [
 		id: 'imessage',
 		name: 'iMessage and SMS',
 		icon: 'smartphone',
-		card: 'He’s a contact in your phone. Text him like anyone else.',
+		card: 'A contact in your phone, like anyone else you text.',
 		h1: 'Gumbley in your messages',
-		sub: 'Save his number and send a text. There’s no app to open and nothing to learn.',
+		sub: 'Save the number and send a text. There’s no app to open and nothing to learn.',
 		chat: [
 			'> What’s first tomorrow?',
 			'Jo Hart at 9:00, Maple Street. She asked if you could bring samples.',
@@ -980,7 +983,7 @@ export const channels = [
 				'A receipt, a business card, a broken tap.',
 				'“Add this receipt to the Cole job”'
 			],
-			['Approve with one word', 'He sends the draft. You say yes.', '“Yes, send it”']
+			['Approve with one word', 'Gumbley sends the draft. You say yes.', '“Yes, send it”']
 		],
 		good: [
 			'Works on any phone, by iMessage or SMS',
@@ -988,12 +991,15 @@ export const channels = [
 			'Group chats from Starter up'
 		],
 		faq: [
-			['Do I need an iPhone?', 'No. He uses iMessage on an iPhone and SMS on everything else.'],
-			['Will my clients see his number?', 'No. Messages to clients go out from your own accounts.'],
-			['Can I send a voice note?', 'Yes. He turns it into text first.'],
+			['Do I need an iPhone?', 'No. It’s iMessage on an iPhone and SMS on everything else.'],
+			[
+				'Will my clients see Gumbley’s number?',
+				'No. Messages to clients go out from your own accounts.'
+			],
+			['Can I send a voice note?', 'Yes. Gumbley turns it into text first.'],
 			['Does my phone company charge me?', 'SMS is charged at your usual rate. iMessage uses data.']
 		],
-		closeTitle: 'Text him something small'
+		closeTitle: 'Text Gumbley something small'
 	},
 	{
 		id: 'whatsapp',
@@ -1001,7 +1007,7 @@ export const channels = [
 		icon: 'message-circle',
 		card: 'The same Gumbley, in the app your clients and crew already use.',
 		h1: 'Gumbley on WhatsApp',
-		sub: 'Message him in WhatsApp, forward him anything and get the answer in the same chat.',
+		sub: 'Message Gumbley in WhatsApp, forward anything and get the answer in the same chat.',
 		chat: [
 			'> Forwarded: “Can you do the 12th instead?”',
 			'You’re free on the 12th after 1:00. Reply with that?',
@@ -1011,7 +1017,7 @@ export const channels = [
 		does: [
 			[
 				'Forward and forget',
-				'Send him a client’s message and he works out what they need.',
+				'Send a client’s message and Gumbley works out what they need.',
 				'“Sort this one out”'
 			],
 			[
@@ -1027,23 +1033,23 @@ export const channels = [
 			'Good for crews in more than one country'
 		],
 		faq: [
-			['Is it a separate app?', 'No. He’s a chat inside WhatsApp.'],
-			['Can he read my other chats?', 'No. He only sees what you send or forward to him.'],
+			['Is it a separate app?', 'No. Gumbley is a chat inside WhatsApp.'],
+			['Can Gumbley read my other chats?', 'No, only what you send or forward.'],
 			[
-				'Can he message my clients on WhatsApp?',
-				'He drafts the message and you send it from your own account.'
+				'Can Gumbley message my clients on WhatsApp?',
+				'Gumbley drafts the message and you send it from your own account.'
 			],
 			['Can I use it with my team?', 'Yes, in a group chat on Starter and up.']
 		],
-		closeTitle: 'Forward him the next one'
+		closeTitle: 'Forward the next one'
 	},
 	{
 		id: 'slack',
 		name: 'Slack',
 		icon: 'message-square-text',
-		card: 'Mention him in a channel and the answer comes back in the thread.',
+		card: 'Mention Gumbley in a channel and the answer comes back in the thread.',
 		h1: 'Gumbley in your team’s Slack',
-		sub: 'Send him a direct message, or mention him where the conversation is already happening.',
+		sub: 'Send a direct message, or mention Gumbley where the conversation is already happening.',
 		chat: [
 			'> @Gumbley are we free to start Birch Lane on the 9th?',
 			'Yes. Theo and Marta are both on, and the tiles arrive on the 8th.',
@@ -1057,24 +1063,20 @@ export const channels = [
 				'“@Gumbley what did we quote?”'
 			],
 			['Sum up a channel', 'For anyone who was off yesterday.', '“What did I miss?”'],
-			[
-				'Ask the right person',
-				'He sends the approval to whoever can say yes.',
-				'“Get Lena to OK this”'
-			]
+			['Ask the right person', 'The approval goes to whoever can say yes.', '“Get Lena to OK this”']
 		],
 		good: [
 			'Direct messages, channels and threads',
-			'You choose the channels he can read',
+			'You choose which channels to share',
 			'You choose who can approve'
 		],
 		faq: [
-			['Who can add him?', 'Someone who’s allowed to add apps to your Slack workspace.'],
-			['Does he read every channel?', 'Only the ones you add him to.'],
+			['Who can add Gumbley?', 'Someone who’s allowed to add apps to your Slack workspace.'],
+			['Does Gumbley read every channel?', 'Only the ones you’ve added Gumbley to.'],
 			['Can anyone approve a message?', 'Only the people you name.'],
 			[
 				'Is this the same as connecting Slack?',
-				'It’s the other half. This page is about talking to him in Slack. Connecting Slack lets him read channels and post for you.'
+				'It’s the other half. This page is about talking to Gumbley in Slack. Connecting Slack is for reading channels and posting on your behalf.'
 			]
 		],
 		closeTitle: 'Give your team an extra pair of hands'
@@ -1087,7 +1089,7 @@ export const compares = [
 		id: 'ai-chatbots',
 		name: 'AI chatbots',
 		icon: 'bot',
-		card: 'A chatbot answers questions. He also knows your calendar, and can act on it.',
+		card: 'A chatbot answers questions. Gumbley also knows your calendar, and can act on it.',
 		h1: 'Gumbley or a general AI chatbot?',
 		short:
 			'Use a chatbot when you want to think, write or learn. Use Gumbley when something has to happen in your own apps, such as a reply, a booking or a reminder. Your plan includes the Gumbley AI chat app too, so you don’t have to pick only one.',
@@ -1125,8 +1127,8 @@ export const compares = [
 		faq: [
 			['Can I use both?', 'Yes. Every Gumbley plan opens the chat app in your browser as well.'],
 			[
-				'Isn’t he a chatbot too?',
-				'You do chat with him. What’s different is that he can see your apps and prepare the work inside them.'
+				'Isn’t Gumbley a chatbot too?',
+				'You do chat with Gumbley. The difference is that Gumbley can see your apps and prepare the work inside them.'
 			],
 			[
 				'Is my data used to train models?',
@@ -1138,10 +1140,10 @@ export const compares = [
 		id: 'ai-receptionists',
 		name: 'AI receptionists',
 		icon: 'headset',
-		card: 'A receptionist picks up the phone. He looks after everything that follows.',
+		card: 'A receptionist picks up the phone. Gumbley looks after everything that follows.',
 		h1: 'Gumbley or an AI receptionist?',
 		short:
-			'An AI receptionist answers calls in your place. Gumbley doesn’t pick up the phone. He texts back the calls you miss, then handles the booking, the reminder and the invoice. If the phone never stops, you may want both.',
+			'An AI receptionist answers calls in your place. Gumbley doesn’t pick up the phone. The calls you miss get a text back, then the booking, the reminder and the invoice are taken care of. If the phone never stops, you may want both.',
 		them: 'AI receptionist',
 		a: 'an AI receptionist',
 		rows: [
@@ -1166,28 +1168,31 @@ export const compares = [
 			'You’re happy for software to speak for you'
 		],
 		faq: [
-			['Can Gumbley answer my phone?', 'No. He works with texts, emails and the apps you connect.'],
 			[
-				'Can I use him with a receptionist service?',
-				'Yes. If it books into your calendar or sends you an email, he’ll pick it up from there.'
+				'Can Gumbley answer my phone?',
+				'No. Gumbley works with texts, emails and the apps you connect.'
 			],
-			['How does he text back?', 'Through your Quo business number, after you approve the text.']
+			[
+				'Can I use Gumbley with a receptionist service?',
+				'Yes. If it books into your calendar or sends you an email, Gumbley picks it up from there.'
+			],
+			['How do the texts go out?', 'Through your Quo business number, after you approve the text.']
 		]
 	},
 	{
 		id: 'virtual-assistants',
 		name: 'Virtual assistants',
 		icon: 'user-check',
-		card: 'A person brings judgment. He brings six in the morning.',
+		card: 'A person brings judgment. Gumbley brings six in the morning.',
 		h1: 'Gumbley or a human virtual assistant?',
 		short:
-			'A good assistant can handle a delicate call, spot trouble and grow with you. Gumbley can’t replace that. He’s for the small, regular work that doesn’t fill a person’s week, and for the hours when nobody’s at a desk.',
+			'A good assistant can handle a delicate call, spot trouble and grow with you. Gumbley can’t replace that. Gumbley is for the small, regular work that doesn’t fill a person’s week, and for the hours when nobody’s at a desk.',
 		them: 'Human assistant',
 		a: 'a person',
 		rows: [
 			['Hours', 'Any time', 'The hours you agree'],
 			['Getting started', 'Connect an app and ask', 'Hiring, access and training'],
-			['Judgment', 'Asks when he isn’t sure', 'Much better'],
+			['Judgment', 'Asks when it isn’t clear', 'Much better'],
 			['Phone calls', 'No', 'Yes'],
 			['Repeated tasks', 'Doesn’t get bored', 'Can do them, at an hourly rate'],
 			['Mistakes', 'Yes, so you approve what goes out', 'Yes, and they learn from them'],
@@ -1211,20 +1216,23 @@ export const compares = [
 				'Yes. Add them to a group chat on Starter or up, and choose what they can approve.'
 			],
 			[
-				'Will he replace my assistant?',
-				'He takes the repetitive part. Most of what a good assistant does isn’t that.'
+				'Will Gumbley replace my assistant?',
+				'Gumbley takes the repetitive part. Most of what a good assistant does isn’t that.'
 			],
-			['What if he gets it wrong?', 'You see it before it’s sent. Correct him and he’ll remember.']
+			[
+				'What if something’s wrong?',
+				'You see it before it’s sent. Correct it once and Gumbley remembers.'
+			]
 		]
 	},
 	{
 		id: 'automation-tools',
 		name: 'Automation tools',
 		icon: 'workflow',
-		card: 'Automations follow the rule you built. He follows what you meant.',
+		card: 'Automations follow the rule you built. Gumbley follows what you meant.',
 		h1: 'Gumbley or an automation tool?',
 		short:
-			'Automation tools are great when the same thing has to happen the same way every time. Gumbley is better when the wording, the person or the decision changes. You set him up with a sentence, not a flowchart.',
+			'Automation tools are great when the same thing has to happen the same way every time. Gumbley is better when the wording, the person or the decision changes. Setting it up takes a sentence, not a flowchart.',
 		them: 'Automation tool',
 		a: 'an automation tool',
 		rows: [
@@ -1250,13 +1258,13 @@ export const compares = [
 		],
 		faq: [
 			[
-				'Can he do “when this happens, do that”?',
+				'Can Gumbley do “when this happens, do that”?',
 				'Yes. Those are called jobs, and you set one up in a message.'
 			],
-			['Can I keep my automations?', 'Yes. He works beside them.'],
+			['Can I keep my automations?', 'Yes. Gumbley works beside them.'],
 			[
 				'Which one is more reliable?',
-				'For exact, high-volume work, an automation. For anything that needs reading, he’s the better fit.'
+				'For exact, high-volume work, an automation. For anything that needs reading, Gumbley is the better fit.'
 			]
 		]
 	},
@@ -1264,15 +1272,15 @@ export const compares = [
 		id: 'crm-software',
 		name: 'CRM software',
 		icon: 'contact',
-		card: 'A CRM stores the record. He does the work the record is about.',
+		card: 'A CRM stores the record. Gumbley does the work the record is about.',
 		h1: 'Gumbley or a CRM?',
 		short:
-			'They do different jobs. A CRM is the place your client records live. Gumbley reads those records, keeps them current and does the follow-up. If you don’t have a CRM, he can start from your contacts and your inbox.',
+			'They do different jobs. A CRM is the place your client records live. Gumbley reads those records, keeps them current and does the follow-up. If you don’t have a CRM, your contacts and your inbox are enough to start.',
 		them: 'CRM software',
 		a: 'a CRM',
 		rows: [
 			['Main job', 'Getting the follow-up done', 'Keeping the record'],
-			['Data entry', 'He does it from what you tell him', 'You do it'],
+			['Data entry', 'Done from what you say', 'You do it'],
 			['Pipeline and reports', 'Answers questions about them', 'Full boards and charts'],
 			['Contracts and forms', 'Works with the ones you have', 'Often built in'],
 			['Email and calendar', 'Reads and drafts', 'Logs and syncs'],
@@ -1292,21 +1300,24 @@ export const compares = [
 		],
 		faq: [
 			[
-				'Which CRMs does he work with?',
+				'Which CRMs does Gumbley work with?',
 				'HoneyBook, Bonsai, Fireberry and Zoho CRM. Google Contacts and Airtable work too.'
 			],
-			['Do I need a CRM to use him?', 'No. An inbox and a calendar are enough.'],
-			['Can he move me off my CRM?', 'He can read and copy records, but he isn’t a migration tool.']
+			['Do I need a CRM to use Gumbley?', 'No. An inbox and a calendar are enough.'],
+			[
+				'Can Gumbley move me off my CRM?',
+				'Gumbley can read and copy records, but isn’t a migration tool.'
+			]
 		]
 	},
 	{
 		id: 'personal-assistant-apps',
 		name: 'Personal assistant apps',
 		icon: 'sparkles',
-		card: 'Those look after your life. He looks after your business.',
+		card: 'Those look after your life. Gumbley looks after your business.',
 		h1: 'Gumbley or a personal assistant app?',
 		short:
-			'Personal assistant apps are made for your own errands, travel and reminders. Gumbley is made for work that has clients in it, so he knows about quotes, invoices and what you can’t send without checking.',
+			'Personal assistant apps are made for your own errands, travel and reminders. Gumbley is made for work that has clients in it, which means quotes, invoices and things you can’t send without checking.',
 		them: 'Personal assistant app',
 		a: 'a personal assistant app',
 		rows: [
@@ -1332,11 +1343,14 @@ export const compares = [
 		],
 		faq: [
 			[
-				'Can he help with personal things?',
-				'A bit. He’ll add the dentist to your calendar. He’s at his best with work.'
+				'Can Gumbley help with personal things?',
+				'A bit. The dentist can go in your calendar. Work is what Gumbley does best.'
 			],
 			['Can I keep work and home apart?', 'Yes. Connect only your work accounts.'],
-			['Does he listen all the time?', 'No. He sees what you send him and the apps you connect.']
+			[
+				'Does Gumbley listen all the time?',
+				'No. Gumbley sees what you send and the apps you connect.'
+			]
 		]
 	}
 ];
@@ -1362,10 +1376,10 @@ export const chips = [
 ];
 
 export const feed = [
-	['google', 'Google Calendar', 'Moved Jo’s visit to Thursday and drafted a note to her.'],
+	['google-calendar', 'Google Calendar', 'Moved Jo’s visit to Thursday and drafted a note to her.'],
 	['quickbooks', 'QuickBooks', 'Found one late invoice. The reminder is ready.'],
 	['slack', 'Slack', 'Told the crew about the 7:00 start.'],
-	['google', 'Gmail', 'Drafted answers to four of 23 emails.'],
+	['gmail', 'Gmail', 'Drafted answers to four of 23 emails.'],
 	['google-sheets', 'Google Sheets', 'Logged 6 hours at Maple Street.'],
 	['google-drive', 'Google Drive', 'Filed the signed contract under Hart.']
 ];
@@ -1378,13 +1392,13 @@ export const work = [
 		alt: 'Gumbley with a bag of groceries and a calendar',
 		link: 'product/daily-brief',
 		title: 'Start the day already caught up.',
-		text: 'He’s been through the calendar and the inbox before you’re out of bed.',
+		text: 'Gumbley has been through the calendar and the inbox before you’re out of bed.',
 		time: 'Today, 7:00',
 		chat: [
 			'+ calendar-days|Checked today’s visits',
 			'+ mail|Read 14 new emails',
-			'Morning. Three visits, and the first is at 9:00. Owen wants to move his.',
-			'> Offer him Thursday'
+			'Morning. Three visits, and the first is at 9:00. Owen wants to move.',
+			'> Offer Owen Thursday'
 		]
 	},
 	{
@@ -1394,7 +1408,7 @@ export const work = [
 		alt: 'Gumbley writing on a large sheet with a yellow pencil',
 		link: 'use-cases/lead-follow-up',
 		title: 'The first good answer often wins.',
-		text: 'He reads the inquiry, checks your dates and drafts a proper reply.',
+		text: 'Gumbley reads the inquiry, checks your dates and drafts a proper reply.',
 		time: 'Today, 9:12',
 		chat: [
 			'+ inbox|New inquiry from Dina Cole',
@@ -1409,7 +1423,7 @@ export const work = [
 		art: 'one',
 		alt: 'Gumbley waving',
 		link: 'use-cases/proposal-follow-up',
-		title: 'He remembers, so it isn’t awkward.',
+		title: 'Gumbley remembers, so it isn’t awkward.',
 		text: 'Anyone who’s gone quiet gets one friendly nudge at the right time.',
 		time: 'Thursday, 10:00',
 		chat: [
@@ -1442,7 +1456,7 @@ export const work = [
 		alt: 'Gumbley reading a document through a magnifying glass',
 		link: 'product/invoices-and-payments',
 		title: 'The money you’ve already earned.',
-		text: 'He knows what’s late and writes the note you’ve been putting off.',
+		text: 'Gumbley knows what’s late and writes the note you’ve been putting off.',
 		time: 'Monday, 8:00',
 		chat: [
 			'+ receipt|Checked open invoices',
@@ -1474,15 +1488,15 @@ export const trades = [
 		'camera',
 		'Photographers',
 		'Send the Harts their gallery, and ask for a review next week.',
-		'sky'
+		'royal'
 	],
-	['sparkles', 'Cleaners', 'Mia cancelled. Who wanted an earlier slot?', 'lime'],
-	['party-popper', 'Event planners', 'What’s still missing for Saturday?', 'lilac'],
-	['scissors', 'Salons', 'Remind tomorrow’s clients, and mention the parking.', 'aqua'],
-	['wrench', 'Trades', 'Log 6 hours at Maple Street and draft the invoice.', 'sky'],
-	['building-2', 'Venues', 'Are we free on the 12th for 120 people?', 'lime'],
-	['flower-2', 'Florists', 'Order more eucalyptus before Friday.', 'lilac'],
-	['graduation-cap', 'Tutors and coaches', 'Move all of Thursday’s sessions back an hour.', 'aqua']
+	['sparkles', 'Cleaners', 'Mia cancelled. Who wanted an earlier slot?', 'mint'],
+	['party-popper', 'Event planners', 'What’s still missing for Saturday?', 'navy'],
+	['scissors', 'Salons', 'Remind tomorrow’s clients, and mention the parking.', 'cyan'],
+	['wrench', 'Trades', 'Log 6 hours at Maple Street and draft the invoice.', 'royal'],
+	['building-2', 'Venues', 'Are we free on the 12th for 120 people?', 'mint'],
+	['flower-2', 'Florists', 'Order more eucalyptus before Friday.', 'navy'],
+	['graduation-cap', 'Tutors and coaches', 'Move all of Thursday’s sessions back an hour.', 'cyan']
 ];
 
 /* ── Pricing ── */
@@ -1503,7 +1517,7 @@ export const months = [
 			'Two or three replies drafted a day',
 			'A reminder before each shoot'
 		],
-		colour: 'sky',
+		colour: 'royal',
 		chat: [
 			'Jo picked her 12 favorites. Shall I tell the lab?',
 			'> Yes, and thank her',
@@ -1516,10 +1530,10 @@ export const months = [
 		title: 'Clients answered every day',
 		points: [
 			'Every inquiry gets a drafted reply',
-			'The crew asks him things in a group chat',
+			'The crew asks things in a group chat',
 			'Late invoices checked each Monday'
 		],
-		colour: 'lime',
+		colour: 'mint',
 		chat: [
 			'Mia cancelled her 2:00. Lena wanted something sooner.',
 			'> Offer it to Lena',
@@ -1533,13 +1547,13 @@ export const months = [
 		points: [
 			'Proposals followed up on a schedule',
 			'Supplies bought once you approve the total',
-			'Your logo on what he sends'
+			'Your logo on what goes out'
 		],
-		colour: 'lilac',
+		colour: 'navy',
 		chat: [
 			'Saturday is one server short. Sam is free that night.',
-			'> Ask him',
-			'He’s in. I updated the staff sheet.'
+			'> Ask Sam',
+			'Sam’s in. I updated the staff sheet.'
 		]
 	},
 	{
@@ -1551,7 +1565,7 @@ export const months = [
 			'Long contracts read and compared',
 			'An outreach list for next season'
 		],
-		colour: 'aqua',
+		colour: 'cyan',
 		chat: [
 			'I compared 14 venues for the June gala. Three fit the budget.',
 			'> Which allow outside catering?',

@@ -10,17 +10,17 @@
 		{
 			"id": "free",
 			"name": "Free",
-			"for": "See what he’d do with your week.",
+			"for": "See what Gumbley would do with your week.",
 			"monthly": 0,
 			"yearly": 0,
 			"credits": 1000,
-			"size": "Enough to get to know him",
+			"size": "Enough to get acquainted",
 			"button": "Try it free",
 			"plus": "What you get",
 			"points": [
-				"Text him, or use your browser",
+				"By text, or in your browser",
 				"Connect your inbox, calendar, CRM and books",
-				"He tells you when something needs you"
+				"A heads-up when something needs you"
 			]
 		},
 		{
@@ -33,7 +33,7 @@
 			"size": "5 times Free",
 			"button": "Get Starter",
 			"plus": "Everything in Free, and",
-			"points": ["Connect as many apps as you like", "Add him to group chats"]
+			"points": ["Connect as many apps as you like", "Add Gumbley to group chats"]
 		},
 		{
 			"id": "pro",
@@ -47,8 +47,8 @@
 			"button": "Get Pro",
 			"plus": "Everything in Starter, and",
 			"points": [
-				"He can buy things, once you approve the total",
-				"Your logo on what he sends",
+				"Buys things, once you approve the total",
+				"Your logo on what goes out",
 				"New features and connections first"
 			]
 		},

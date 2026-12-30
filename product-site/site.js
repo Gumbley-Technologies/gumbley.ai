@@ -442,6 +442,29 @@
 		});
 	}
 
+	/* ── One switch for everything that moves ── */
+	const toggles = $$('[data-motion]');
+	const motion = { stopped: store.get('motion') === 'off', changed: [] };
+	const setMotion = () => {
+		const says = motion.stopped ? 'Play animations' : 'Pause animations';
+		document.documentElement.classList.toggle('still', motion.stopped);
+		toggles.forEach((b) => {
+			b.hidden = calm.matches;
+			if (b.hasAttribute('aria-label')) b.setAttribute('aria-label', says);
+			else b.textContent = says;
+		});
+		motion.changed.forEach((f) => f());
+	};
+	toggles.forEach((b) =>
+		b.addEventListener('click', () => {
+			motion.stopped = !motion.stopped;
+			store.set('motion', motion.stopped ? 'off' : 'on');
+			setMotion();
+		})
+	);
+	calm.addEventListener('change', setMotion);
+	setMotion();
+
 	/* ── Scenes: play each loop while it is on screen ──
 	   A loop is a video with colour on top and transparency below. One WebGL
 	   canvas joins the halves and copies the result onto the page. Without
@@ -519,17 +542,16 @@
 		'IntersectionObserver' in window &&
 		document.createElement('canvas').getContext('webgl', { preserveDrawingBuffer: true });
 	const join = gl && joiner(gl);
-	const probe = join && el('canvas', { width: 16, height: 16 }).getContext('2d', { willReadFrequently: true });
+	const probe =
+		join && el('canvas', { width: 16, height: 16 }).getContext('2d', { willReadFrequently: true });
 	const drawn = (canvas) => {
 		probe.clearRect(0, 0, 16, 16);
 		probe.drawImage(canvas, 0, 0, 16, 16);
 		return probe.getImageData(0, 0, 16, 16).data.some((v, i) => i % 4 === 3 && v > 8);
 	};
 	if (probe) {
-		const toggle = $('[data-motion]');
 		const loops = new Map();
 		let onScreen = [];
-		let stopped = store.get('motion') === 'off';
 		let broken = false;
 		let frame = 0;
 		const addresses = {};
@@ -546,7 +568,7 @@
 			}
 			return loops.get(box);
 		};
-		const moving = () => !stopped && !broken && !calm.matches && onScreen.length > 0;
+		const moving = () => !motion.stopped && !broken && !calm.matches && onScreen.length > 0;
 		const tick = () => {
 			frame = 0;
 			onScreen.forEach((box) => {
@@ -573,9 +595,6 @@
 				);
 				if (!frame) frame = requestAnimationFrame(tick);
 			}
-			toggle.hidden = calm.matches;
-			document.documentElement.classList.toggle('still', stopped);
-			toggle.textContent = stopped ? 'Play animations' : 'Pause animations';
 		};
 		// Back to the stills for good: no picture is coming, or the browser took WebGL away.
 		const giveUp = () => {
@@ -595,12 +614,7 @@
 			{ rootMargin: '80px' }
 		);
 		sceneEls.forEach((box) => watch.observe(box));
-		calm.addEventListener('change', update);
-		toggle.addEventListener('click', () => {
-			stopped = !stopped;
-			store.set('motion', stopped ? 'off' : 'on');
-			update();
-		});
+		motion.changed.push(update);
 		update();
 	}
 

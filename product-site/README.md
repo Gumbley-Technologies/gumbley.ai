@@ -36,9 +36,11 @@ points at a page that doesn't exist.
 - `views.mjs`: the layouts that turn those into pages.
 - `pages/`: the four pages written by hand (models, developers, sign-up, billing).
 
-The apps shown are ones we plan to connect. Being listed doesn't mean the maker
-endorses us, so they appear as plain letter tiles. Use a company's logo only
-where its brand rules allow it.
+The apps shown are ones we plan to connect. Each appears with its own icon, from
+`assets/apps/<id>.webp`. The build stops if an app has no icon, or isn't on the
+wheel once (`rings` in `content/apps.mjs`). `content/app-icons.md` says where the
+icons came from. Being listed doesn't mean the maker endorses us, and the footer
+says that names and logos belong to their owners.
 
 ## Scenes
 
@@ -48,7 +50,7 @@ the mascot artwork.
 places one: a still in `assets/art/`, and a loop
 in `assets/scenes/` that `site.js` plays over it while it is on screen. The still
 stays when a visitor asks their device for less motion, or presses "Pause
-animations" in the footer.
+animations" in the footer or on the wheel of apps.
 
 `art/lib.py` builds Gumbley (body, hood, face, arms), `art/base.py` holds simple
 props and `art/scenes.py` says what happens in each scene. A scene has two to five
@@ -57,10 +59,10 @@ there and back, or backwards. Writing plays once, because text can't write itsel
 backwards. An act starts in the pose the one before it ended in, so a loop has no
 jumps.
 
-Things have to work the way they do on a real desk. He faces the camera, so a page
-he writes on is turned to face him: its top is the edge nearest the camera, and the
-lines fill in from there toward him. Nothing moves unless he moves it, and his
-paddles touch what they use without going through it.
+Things have to work the way they do on a real desk. Gumbley faces the camera, so
+a page being written on is turned the same way: its top is the edge nearest the
+camera, and the lines fill in from there toward Gumbley. Nothing moves unless
+Gumbley moves it, and the paddles touch what they use without going through it.
 
 To change a scene (it needs `pip install bpy numpy pillow` and ffmpeg):
 
@@ -100,7 +102,7 @@ change the version and digest there and rebuild.
 
 ## What isn't connected
 
-- **Gumbley's work.** Texting him, connecting apps, credits and approvals are
+- **Gumbley's work.** Texting, connecting apps, credits and approvals are
   described here but not built. Don't take payment for them before they work.
 - **Payments.** Stripe is the chosen provider. `checkoutUrl` is `null`, so "Continue to payment" says that
   nothing was charged. Set it to a path on this site, such as `/checkout/start`,
