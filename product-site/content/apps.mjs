@@ -1,39 +1,40 @@
 // Every connected app. Each entry becomes a card on /apps and its own page at /apps/<id>.
+// Its icon is assets/apps/<id>.webp. app-icons.md says where each one came from.
 //
 //   line    one sentence for the card            pitch   the sentence under the page title
-//   lead    what he is like with this app        over    two sentences on how it works
-//   read    what he can see                      change  what he can do, always after you say so
-//   does    three jobs: [title, detail, what you'd text him]
+//   lead    what Gumbley is like with this app        over    two sentences on how it works
+//   read    what Gumbley can see                      change  what Gumbley can do, always after you say so
+//   does    three jobs: [title, detail, what you'd text]
 //   chat    a short example; lines that start with > are yours
 //   key     true when the app connects with an API key instead of a sign-in
 
 export const categories = {
-	mail: ['Email and calendar', 'mail', 'sky'],
-	crm: ['Clients and CRM', 'contact', 'lilac'],
-	docs: ['Docs and files', 'file-text', 'aqua'],
-	social: ['Marketing and social', 'megaphone', 'lime'],
-	chat: ['Messaging', 'message-circle', 'sky'],
-	tasks: ['Tasks and projects', 'list-checks', 'lilac'],
-	notes: ['Meeting notes', 'mic', 'aqua'],
-	money: ['Finance', 'receipt', 'lime'],
-	web: ['Website', 'globe', 'sky'],
-	news: ['Newsletters', 'newspaper', 'lilac'],
-	events: ['Events and venues', 'party-popper', 'aqua'],
-	forms: ['Forms and databases', 'table', 'lime'],
-	book: ['Scheduling', 'calendar-check', 'sky'],
-	other: ['Other', 'heart-pulse', 'lilac']
+	mail: ['Email and calendar', 'mail', 'royal'],
+	crm: ['Clients and CRM', 'contact', 'navy'],
+	docs: ['Docs and files', 'file-text', 'cyan'],
+	social: ['Marketing and social', 'megaphone', 'mint'],
+	chat: ['Messaging', 'message-circle', 'royal'],
+	tasks: ['Tasks and projects', 'list-checks', 'navy'],
+	notes: ['Meeting notes', 'mic', 'cyan'],
+	money: ['Finance', 'receipt', 'mint'],
+	web: ['Website', 'globe', 'royal'],
+	news: ['Newsletters', 'newspaper', 'navy'],
+	events: ['Events and venues', 'party-popper', 'cyan'],
+	forms: ['Forms and databases', 'table', 'mint'],
+	book: ['Scheduling', 'calendar-check', 'royal'],
+	other: ['Other', 'heart-pulse', 'navy']
 };
 
-const app = (id, name, cat, mono, rest) => ({ id, name, cat, mono, ...rest });
+const app = (id, name, cat, rest) => ({ id, name, cat, ...rest });
 
 export const apps = [
 	/* ── Email and calendar ── */
-	app('google', 'Google', 'mail', 'G', {
+	app('google', 'Google', 'mail', {
 		line: 'Sorts Gmail, drafts replies and keeps Google Calendar straight.',
 		pitch:
 			'Gmail and Google Calendar in one connection, so the reply and the booking happen together.',
-		lead: 'He reads the message, then looks at the calendar.',
-		over: 'Most emails about work are really about a date. Gumbley checks your week before he writes back, so the times he offers are times you have.',
+		lead: 'Gumbley reads the message, then looks at the calendar.',
+		over: 'Most emails about work are really about a date. Gumbley checks your week before writing back, so the times on offer are times you have.',
 		read: ['Emails and attachments', 'Your calendars and free times', 'Labels and threads'],
 		change: [
 			'Send an email you approved',
@@ -43,7 +44,7 @@ export const apps = [
 		does: [
 			[
 				'Finds the ones that matter',
-				'He pulls out the emails waiting on you and leaves the rest where they are.',
+				'Pulls out the emails waiting on you and leaves the rest where they are.',
 				'Anything in my inbox I have to answer today?'
 			],
 			[
@@ -53,37 +54,37 @@ export const apps = [
 			],
 			[
 				'Looks after the calendar',
-				'He moves the visit, tells the client and keeps travel time clear.',
+				'Moves the visit, tells the client and keeps travel time clear.',
 				'Push my 3:00 to Thursday and let Owen know.'
 			]
 		],
 		chat: [
-			'Owen asked to move his visit. Thursday at 2:00 is free. Shall I offer it?',
+			'Owen asked to move Tuesday’s visit. Thursday at 2:00 is free. Shall I offer it?',
 			'> Yes please',
 			'Sent. I moved the visit on your calendar too.'
 		]
 	}),
-	app('apple', 'Apple iCloud', 'mail', 'iC', {
+	app('apple', 'Apple iCloud', 'mail', {
 		line: 'Keeps your iCloud calendar and contacts up to date.',
-		pitch: 'Tell him about a booking or a new number and he puts it in iCloud.',
+		pitch: 'Mention a booking or a new number and Gumbley puts it in iCloud.',
 		lead: 'For people who run the day from an iPhone.',
-		over: 'He works with the calendar and contacts already on your phone, so what he adds shows up beside everything else. iCloud Mail isn’t part of this connection.',
+		over: 'Gumbley works with the calendar and contacts already on your phone, so anything new shows up beside everything else. iCloud Mail isn’t part of this connection.',
 		read: ['iCloud calendars and events', 'Contact names, numbers and addresses'],
 		change: ['Add, move or remove an event', 'Add or correct a contact'],
 		does: [
 			[
 				'Books it for you',
-				'A sentence is enough. He works out the length and the place.',
+				'A sentence is enough. Gumbley works out the length and the place.',
 				'Put the Hart walkthrough on Friday at 10:00, one hour.'
 			],
 			[
 				'Spots a clash',
-				'He tells you when two things land on the same hour.',
+				'Tells you when two things land on the same hour.',
 				'Is anything doubled up this week?'
 			],
 			[
 				'Saves the new number',
-				'Send him the details from a text and he makes the contact.',
+				'Send the details from a text and Gumbley makes the contact.',
 				'Save Lena Ortiz, 555 0142, she does the florals.'
 			]
 		],
@@ -93,11 +94,11 @@ export const apps = [
 			'> Move it to 8:30'
 		]
 	}),
-	app('outlook', 'Outlook', 'mail', 'O', {
+	app('outlook', 'Outlook', 'mail', {
 		line: 'Reads and answers Outlook mail, and books your calendar.',
 		pitch: 'Your Microsoft mail and calendar, handled from a text.',
 		lead: 'The whole thread, in two lines.',
-		over: 'Long email chains are where answers go missing. He reads to the bottom, tells you what is being asked, and has a reply ready.',
+		over: 'Long email chains are where answers go missing. Gumbley reads to the bottom, tells you what is being asked, and has a reply ready.',
 		read: ['Mail, folders and attachments', 'Calendar events and free times', 'Contacts'],
 		change: [
 			'Send a reply you approved',
@@ -112,12 +113,12 @@ export const apps = [
 			],
 			[
 				'Drafts in your tone',
-				'He follows the way you already write to that person.',
+				'Follows the way you already write to that person.',
 				'Reply to Marta that we can start on the 14th.'
 			],
 			[
 				'Sets up the meeting',
-				'He finds a time that suits everyone he can see.',
+				'Finds a time that suits everyone in view.',
 				'Find 30 minutes with Theo before Wednesday.'
 			]
 		],
@@ -129,11 +130,11 @@ export const apps = [
 	}),
 
 	/* ── Clients and CRM ── */
-	app('google-contacts', 'Google Contacts', 'crm', 'C', {
+	app('google-contacts', 'Google Contacts', 'crm', {
 		line: 'Looks people up and keeps their details current.',
-		pitch: 'Ask who someone is, or tell him their number changed.',
+		pitch: 'Ask who someone is, or mention that their number changed.',
 		lead: 'An address book that stays right.',
-		over: 'Details change in emails and texts long before anyone updates a contact. He notices, and asks if you want the entry fixed.',
+		over: 'Details change in emails and texts long before anyone updates a contact. Gumbley notices, and asks if you want the entry fixed.',
 		read: ['Names, numbers and addresses', 'Notes and groups'],
 		change: ['Add a contact', 'Update a detail', 'Merge a duplicate'],
 		does: [
@@ -145,25 +146,25 @@ export const apps = [
 			[
 				'Fixes old details',
 				'New signature, new number, new entry.',
-				'Update Sam’s email to the one he wrote from today.'
+				'Update Sam’s email to the one from today.'
 			],
 			[
 				'Clears duplicates',
-				'He shows you the pairs before he joins them.',
+				'Shows you the pairs before joining them.',
 				'Do I have anyone saved twice?'
 			]
 		],
 		chat: [
-			'Sam wrote from a new address today. Update his contact?',
+			'Sam wrote from a new address today. Update the contact?',
 			'> Yes',
 			'Updated. I kept the old one in the notes.'
 		]
 	}),
-	app('honeybook', 'HoneyBook', 'crm', 'H', {
+	app('honeybook', 'HoneyBook', 'crm', {
 		line: 'Follows your HoneyBook projects, clients and messages.',
 		pitch: 'Know where every client stands without opening each project.',
-		lead: 'He keeps an eye on the quiet ones.',
-		over: 'A project that goes silent usually needs one small nudge. He watches the stage each client is at and tells you who has been waiting.',
+		lead: 'Gumbley keeps an eye on the quiet ones.',
+		over: 'A project that goes silent usually needs one small nudge. Gumbley watches the stage each client is at and tells you who has been waiting.',
 		read: ['Projects and their stage', 'Client messages', 'Contracts, invoices and payment status'],
 		change: ['Send a client message you approved', 'Add a note or task to a project'],
 		does: [
@@ -189,7 +190,7 @@ export const apps = [
 			'Both drafts are ready. Approve them one at a time, or together.'
 		]
 	}),
-	app('bonsai', 'Bonsai', 'crm', 'B', {
+	app('bonsai', 'Bonsai', 'crm', {
 		line: 'Works with your Bonsai clients, projects and invoices.',
 		pitch: 'Ask what is signed, what is unpaid and what is due.',
 		lead: 'Your freelance desk, in one answer.',
@@ -204,12 +205,12 @@ export const apps = [
 			],
 			[
 				'Prepares the invoice',
-				'He fills it in from tracked time and waits for you.',
+				'Fills it in from tracked time and waits for you.',
 				'Draft last month’s invoice for Northside.'
 			],
 			[
 				'Checks the paperwork',
-				'He tells you if a contract is still unsigned.',
+				'Tells you if a contract is still unsigned.',
 				'Has everyone signed for November?'
 			]
 		],
@@ -219,11 +220,11 @@ export const apps = [
 			'> Yes, send it to me'
 		]
 	}),
-	app('fireberry', 'Fireberry', 'crm', 'Fi', {
+	app('fireberry', 'Fireberry', 'crm', {
 		line: 'Knows who’s who in Fireberry and where each deal stands.',
 		pitch: 'Get the state of your pipeline by asking for it.',
 		lead: 'The pipeline, without the clicking.',
-		over: 'He looks up a company, a contact or a deal, then puts the outcome of your call back where the team will see it.',
+		over: 'Gumbley looks up a company, a contact or a deal, then puts the outcome of your call back where the team will see it.',
 		read: ['Contacts and companies', 'Deals and their stage', 'Notes and activity'],
 		change: ['Update a deal', 'Add a note or follow-up', 'Create a contact'],
 		does: [
@@ -234,7 +235,7 @@ export const apps = [
 			],
 			[
 				'Logs the call',
-				'Tell him how it went and he writes it up.',
+				'Say how it went and Gumbley writes it up.',
 				'Delmar wants a revised quote by Tuesday. Log it.'
 			],
 			[
@@ -249,11 +250,11 @@ export const apps = [
 			'> Yes'
 		]
 	}),
-	app('zoho-crm', 'Zoho CRM', 'crm', 'Z', {
+	app('zoho-crm', 'Zoho CRM', 'crm', {
 		line: 'Finds leads and deals, adds new ones and keeps notes tidy.',
 		pitch: 'New leads go in, old ones stay current, and you do it by text.',
 		lead: 'The record gets written while you drive.',
-		over: 'CRMs go stale because updating them is one more job at the end of the day. Tell Gumbley what happened and he fills in the fields.',
+		over: 'CRMs go stale because updating them is one more job at the end of the day. Tell Gumbley what happened and the fields get filled in.',
 		read: ['Leads, contacts and accounts', 'Deals and stages', 'Notes and tasks'],
 		change: ['Add a lead', 'Update a deal or stage', 'Write a note or task'],
 		does: [
@@ -281,11 +282,11 @@ export const apps = [
 	}),
 
 	/* ── Docs and files ── */
-	app('google-drive', 'Google Drive', 'docs', 'D', {
+	app('google-drive', 'Google Drive', 'docs', {
 		line: 'Finds the file and answers questions from what’s inside.',
 		pitch: 'Ask for the document, or just for the fact that’s in it.',
-		lead: 'You remember the job. He remembers the file name.',
-		over: 'He searches the folders you share with him and reads what he finds. You get the answer, with a link to the page it came from.',
+		lead: 'You remember the job. Gumbley remembers the file name.',
+		over: 'Gumbley searches the folders you share and reads what turns up. You get the answer, with a link to the page it came from.',
 		read: ['Files and folders you share', 'The text inside documents and PDFs'],
 		change: ['Save a file to a folder', 'Rename or move a file', 'Share a link you approved'],
 		does: [
@@ -296,7 +297,7 @@ export const apps = [
 			],
 			[
 				'Reads it for you',
-				'He quotes the line and tells you where it is.',
+				'Quotes the line and tells you where it is.',
 				'What does the venue contract say about cancelling?'
 			],
 			[
@@ -311,11 +312,11 @@ export const apps = [
 			'> Remind me a week ahead of that'
 		]
 	}),
-	app('google-sheets', 'Google Sheets', 'docs', 'S', {
+	app('google-sheets', 'Google Sheets', 'docs', {
 		line: 'Reads and updates your price lists, job logs and trackers.',
 		pitch: 'Add a row or ask for a total, without opening the sheet.',
 		lead: 'The spreadsheet, minus the squinting.',
-		over: 'Plenty of businesses run on one good spreadsheet. He reads it as it is, with your columns and your names, and adds to it the way you do.',
+		over: 'Plenty of businesses run on one good spreadsheet. Gumbley reads it as it is, with your columns and your names, and adds to it the way you do.',
 		read: ['The sheets you share', 'Rows, columns and formulas'],
 		change: ['Add or update a row', 'Create a new sheet'],
 		does: [
@@ -331,7 +332,7 @@ export const apps = [
 			],
 			[
 				'Checks a price',
-				'He reads it straight off your list.',
+				'Reads it straight off your list.',
 				'What do we charge for a two-storey clean?'
 			]
 		],
@@ -341,11 +342,11 @@ export const apps = [
 			'> Good to know'
 		]
 	}),
-	app('google-docs', 'Google Docs', 'docs', 'Do', {
+	app('google-docs', 'Google Docs', 'docs', {
 		line: 'Writes the quote or the proposal, then changes what you ask.',
-		pitch: 'Tell him what the document has to say. He writes the first draft.',
+		pitch: 'Say what the document needs to cover. Gumbley writes the first draft.',
 		lead: 'A first draft beats a blank page.',
-		over: 'He starts from a document you’ve already sent, so the new one looks and sounds like yours. Changes stay as suggestions until you accept them.',
+		over: 'Gumbley starts from a document you’ve already sent, so the new one looks and sounds like yours. Changes stay as suggestions until you accept them.',
 		read: ['Documents you share', 'Comments and suggestions'],
 		change: ['Create a document', 'Suggest an edit', 'Reply to a comment'],
 		does: [
@@ -361,7 +362,7 @@ export const apps = [
 			],
 			[
 				'Works through comments',
-				'He lists what people asked for and drafts the fixes.',
+				'Lists what people asked for and drafts the fixes.',
 				'What’s still open in the contract doc?'
 			]
 		],
@@ -371,11 +372,11 @@ export const apps = [
 			'> Make it $5,800'
 		]
 	}),
-	app('google-slides', 'Google Slides', 'docs', 'Sl', {
+	app('google-slides', 'Google Slides', 'docs', {
 		line: 'Builds a deck from your notes and edits the one you have.',
 		pitch: 'Turn a page of notes into slides you’d be happy to show.',
 		lead: 'Notes in, slides out.',
-		over: 'Give him the point you want to make and the material. He uses your existing deck’s layout, so it still looks like your company.',
+		over: 'Give Gumbley the point you want to make and the material. The new slides use your existing deck’s layout, so it still looks like your company.',
 		read: ['Presentations you share', 'Text, notes and layouts'],
 		change: ['Create a presentation', 'Add or edit a slide'],
 		does: [
@@ -397,11 +398,11 @@ export const apps = [
 			'> Keep it'
 		]
 	}),
-	app('notion', 'Notion', 'docs', 'N', {
+	app('notion', 'Notion', 'docs', {
 		line: 'Searches your Notion, and writes pages and entries.',
 		pitch: 'Ask your workspace a question and get the answer, not ten pages.',
-		lead: 'He knows which page it’s on.',
-		over: 'Notion holds the answer to most team questions, somewhere. He finds it, tells you when it was last changed, and adds what’s missing.',
+		lead: 'Gumbley knows which page it’s on.',
+		over: 'Notion holds the answer to most team questions, somewhere. Gumbley finds it, tells you when it was last changed, and adds what’s missing.',
 		read: ['Pages and databases you share', 'Comments'],
 		change: ['Create or edit a page', 'Add or update a database entry', 'Leave a comment'],
 		does: [
@@ -417,7 +418,7 @@ export const apps = [
 			],
 			[
 				'Keeps the board moving',
-				'He updates status, owner and dates.',
+				'Updates status, owner and dates.',
 				'Move the menu redesign to Done.'
 			]
 		],
@@ -427,22 +428,22 @@ export const apps = [
 			'> Yes'
 		]
 	}),
-	app('dropbox', 'Dropbox', 'docs', 'Db', {
+	app('dropbox', 'Dropbox', 'docs', {
 		line: 'Finds and shares files, and saves client work where it belongs.',
 		pitch: 'Get the right file to the right person from your phone.',
 		lead: 'No more scrolling through “final_v3”.',
-		over: 'He searches by what a file is about and when you used it, then makes a link for the person who needs it.',
+		over: 'Gumbley searches by what a file is about and when you used it, then makes a link for the person who needs it.',
 		read: ['Files and folders you share', 'Shared links'],
 		change: ['Save or move a file', 'Create a shared link you approved'],
 		does: [
 			[
 				'Finds the version',
-				'He tells you which one is newest.',
+				'Tells you which one is newest.',
 				'Which logo file did we send the printer?'
 			],
 			[
 				'Shares the folder',
-				'He shows you who will get access before he sends it.',
+				'Shows you who will get access before it’s sent.',
 				'Send the Hart gallery to the client.'
 			],
 			['Tidies up', 'Loose files go into the client’s folder.', 'File everything I uploaded today.']
@@ -455,11 +456,11 @@ export const apps = [
 	}),
 
 	/* ── Marketing and social ── */
-	app('google-business-profile', 'Google Business Profile', 'social', 'Gb', {
+	app('google-business-profile', 'Google Business Profile', 'social', {
 		line: 'Watches your listing and drafts a reply to every review.',
 		pitch: 'Each review gets an answer, and you read it first.',
 		lead: 'Good review or bad, it gets a reply.',
-		over: 'He tells you when a review lands and has a response ready. For the unhappy ones he looks up the job, so the reply is about what really happened.',
+		over: 'Gumbley tells you when a review lands and has a response ready. For the unhappy ones, the job is looked up first, so the reply is about what really happened.',
 		read: ['Reviews and ratings', 'Listing details and hours'],
 		change: ['Post a reply you approved', 'Update hours or details'],
 		does: [
@@ -480,11 +481,11 @@ export const apps = [
 			'> Yes. Offer 10% off next time'
 		]
 	}),
-	app('instagram', 'Instagram', 'social', 'Ig', {
+	app('instagram', 'Instagram', 'social', {
 		line: 'Writes captions and posts your photos once you approve.',
-		pitch: 'Send him the photo. He writes the caption and lines up the post.',
+		pitch: 'Send the photo. Gumbley writes the caption and lines up the post.',
 		lead: 'For work that’s worth showing.',
-		over: 'He writes like you do, from the posts you already have. It needs a business or creator account, which is Instagram’s own rule for posting from other apps.',
+		over: 'Gumbley writes like you do, from the posts you already have. It needs a business or creator account, which is Instagram’s own rule for posting from other apps.',
 		read: ['Your posts and captions', 'Likes, comments and reach'],
 		change: ['Publish a post you approved'],
 		does: [
@@ -502,17 +503,17 @@ export const apps = [
 			'> Love it. Yes'
 		]
 	}),
-	app('linkedin', 'LinkedIn', 'social', 'in', {
+	app('linkedin', 'LinkedIn', 'social', {
 		line: 'Drafts posts for your profile and publishes the ones you OK.',
 		pitch: 'Turn a win at work into a post, without staring at the box.',
-		lead: 'He starts it. You make it yours.',
-		over: 'Tell him what happened this week and he’ll draft a post from it. He only posts to your own profile, one approval at a time.',
+		lead: 'Gumbley starts it. You make it yours.',
+		over: 'Share what happened this week and Gumbley drafts a post from it. Posts only go to your own profile, one approval at a time.',
 		read: ['Your name and profile basics'],
 		change: ['Publish a post you approved'],
 		does: [
 			[
 				'Drafts from a sentence',
-				'You say what happened. He finds the story.',
+				'You say what happened. Gumbley finds the story.',
 				'We finished the library job two weeks early.'
 			],
 			[
@@ -520,11 +521,7 @@ export const apps = [
 				'With a line on why it’s worth reading.',
 				'Share our guide to winter pruning.'
 			],
-			[
-				'Cuts the fluff',
-				'He takes out anything you’d never say.',
-				'Make it sound less like LinkedIn.'
-			]
+			['Cuts the fluff', 'Takes out anything you’d never say.', 'Make it sound less like LinkedIn.']
 		],
 		chat: [
 			'> We finished the library job two weeks early',
@@ -532,11 +529,11 @@ export const apps = [
 			'> Post it tomorrow at 9'
 		]
 	}),
-	app('typefully', 'Typefully', 'social', 'Ty', {
+	app('typefully', 'Typefully', 'social', {
 		line: 'Drafts and schedules posts for the networks you use in Typefully.',
 		pitch: 'Fill your Typefully queue from a text.',
 		lead: 'An idea at noon, a post by Friday.',
-		over: 'He turns loose ideas into drafts and puts them in Typefully, where you can see the week. Nothing gets a time until you approve it.',
+		over: 'Gumbley turns loose ideas into drafts and puts them in Typefully, where you can see the week. Nothing gets a time until you approve it.',
 		read: ['Drafts and scheduled posts', 'Published posts'],
 		change: ['Create or edit a draft', 'Schedule a post you approved'],
 		does: [
@@ -550,11 +547,7 @@ export const apps = [
 				'One article into a short thread.',
 				'Turn Monday’s newsletter into 5 posts.'
 			],
-			[
-				'Plans the week',
-				'He spreads them out and shows you the order.',
-				'What’s going out this week?'
-			]
+			['Plans the week', 'Spreads them out and shows you the order.', 'What’s going out this week?']
 		],
 		chat: [
 			'> Post idea: why we stopped doing free quotes',
@@ -562,17 +555,17 @@ export const apps = [
 			'> Yes'
 		]
 	}),
-	app('planoly', 'Planoly', 'social', 'Pl', {
+	app('planoly', 'Planoly', 'social', {
 		line: 'Plans and schedules posts in Planoly, and reads how they did.',
 		pitch: 'Keep the grid full without giving up Sunday night.',
 		lead: 'The grid, planned while you work.',
-		over: 'Send photos as you take them. He drafts the words, places them in your Planoly plan and shows you the week before anything is scheduled.',
+		over: 'Send photos as you take them. Gumbley drafts the words, places them in your Planoly plan and shows you the week before anything is scheduled.',
 		read: ['Your content plan', 'Post performance', 'Instagram messages in Planoly'],
 		change: ['Draft or schedule a post you approved', 'Send a reply you approved'],
 		does: [
 			[
 				'Fills the gaps',
-				'He finds the empty days and suggests a photo.',
+				'Finds the empty days and suggests a photo.',
 				'What’s missing from next week?'
 			],
 			[
@@ -588,11 +581,11 @@ export const apps = [
 			'Drafted. Have a look at the captions.'
 		]
 	}),
-	app('higgsfield', 'Higgsfield', 'social', 'Hf', {
+	app('higgsfield', 'Higgsfield', 'social', {
 		line: 'Makes images, video and audio in your Higgsfield account.',
 		pitch: 'Describe the ad or the clip and get versions back to choose from.',
-		lead: 'He briefs it. You pick the one.',
-		over: 'He turns a plain request into a proper brief, runs it in your own Higgsfield account and brings back the results. It uses your Higgsfield credits, so he tells you the cost first.',
+		lead: 'Gumbley briefs it. You pick the one.',
+		over: 'Gumbley turns a plain request into a proper brief, runs it in your own Higgsfield account and brings back the results. It uses your Higgsfield credits, so you hear the cost first.',
 		read: ['Your creations', 'Your Higgsfield credit balance'],
 		change: ['Create an image, video or audio clip you approved'],
 		does: [
@@ -608,7 +601,7 @@ export const apps = [
 			],
 			[
 				'Watches the spend',
-				'He checks your balance before he starts.',
+				'Checks your balance before starting.',
 				'How many credits do I have left?'
 			]
 		],
@@ -618,11 +611,11 @@ export const apps = [
 			'> Go ahead'
 		]
 	}),
-	app('metricool', 'Metricool', 'social', 'M', {
+	app('metricool', 'Metricool', 'social', {
 		line: 'Schedules posts in Metricool and explains the numbers.',
 		pitch: 'Ask how your marketing did and get a sentence, not a dashboard.',
 		lead: 'What the chart is trying to say.',
-		over: 'He reads your social, competitor and ad figures in Metricool and tells you what changed. Then he lines up the next posts.',
+		over: 'Gumbley reads your social, competitor and ad figures in Metricool, tells you what changed and lines up the next posts.',
 		read: ['Social and ad analytics', 'Competitor figures you track', 'Your planner'],
 		change: ['Schedule or edit a post you approved'],
 		does: [
@@ -640,18 +633,18 @@ export const apps = [
 			'> Yes, find me a photo'
 		]
 	}),
-	app('buffer', 'Buffer', 'social', 'Bu', {
+	app('buffer', 'Buffer', 'social', {
 		line: 'Adds, edits and removes posts in your Buffer queue.',
 		pitch: 'Keep a full queue on every channel from one conversation.',
 		lead: 'One idea, sized for each channel.',
-		over: 'Say it once and he rewrites it for each place you post. He puts them in Buffer and tells you when the queue is running low.',
+		over: 'Say it once and Gumbley rewrites it for each place you post, puts the posts in Buffer and tells you when the queue is running low.',
 		read: ['Channels and queues', 'Post results', 'Saved ideas'],
 		change: ['Add or edit a queued post you approved', 'Remove a post'],
 		does: [
 			['Fills the queue', 'From ideas you’ve already saved.', 'Queue up five posts for next week.'],
 			[
 				'Pulls one back',
-				'Plans change. He takes it out in time.',
+				'Plans change. Gumbley takes it out in time.',
 				'Take down tomorrow’s post about the sale.'
 			],
 			['Warns you early', 'Before a channel goes quiet.', 'Tell me when I’m under three posts.']
@@ -664,11 +657,11 @@ export const apps = [
 	}),
 
 	/* ── Messaging ── */
-	app('slack', 'Slack', 'chat', 'S', {
+	app('slack', 'Slack', 'chat', {
 		line: 'Catches you up on channels and messages your team.',
 		pitch: 'Find out what you missed, and answer it, without scrolling.',
 		lead: 'The three messages that were for you.',
-		over: 'He reads the channels you choose and picks out questions, decisions and anything with your name on it. Replies go out from your own account once you’ve said what to send.',
+		over: 'Gumbley reads the channels you choose and picks out questions, decisions and anything with your name on it. Replies go out from your own account once you’ve said what to send.',
 		read: ['Messages in the channels you choose', 'Channel names', 'People in your workspace'],
 		change: ['Post a message you approved', 'Start a direct message'],
 		does: [
@@ -686,11 +679,11 @@ export const apps = [
 			'Posted in the thread.'
 		]
 	}),
-	app('quo', 'Quo', 'chat', 'Q', {
+	app('quo', 'Quo', 'chat', {
 		line: 'Texts clients from your Quo business number.',
 		pitch: 'Client texts, answered from your work number and approved by you.',
 		lead: 'The missed call gets a text back.',
-		over: 'He reads the texts and call logs on your Quo number and drafts the reply. Clients see your business number, the same as always.',
+		over: 'Gumbley reads the texts and call logs on your Quo number and drafts the reply. Clients see your business number, the same as always.',
 		read: ['Texts and call logs', 'Voicemail transcripts', 'Contacts'],
 		change: ['Send a text you approved', 'Update a contact'],
 		does: [
@@ -714,16 +707,16 @@ export const apps = [
 	}),
 
 	/* ── Tasks and projects ── */
-	app('google-tasks', 'Google Tasks', 'tasks', 'T', {
+	app('google-tasks', 'Google Tasks', 'tasks', {
 		line: 'Writes down the to-do and ticks it when it’s done.',
 		pitch: 'Say it while you think of it, and it’s on the list.',
 		lead: 'The list you’ll really use.',
-		over: 'A task takes one text to add and one to finish. He puts the due date in and brings it up on the day.',
+		over: 'A task takes one text to add and one to finish. Gumbley puts the due date in and brings it up on the day.',
 		read: ['Your task lists and due dates'],
 		change: ['Add, edit or complete a task'],
 		does: [
 			['Adds it', 'With a date, if you mention one.', 'Order more clay before Friday.'],
-			['Checks it off', 'Tell him it’s done.', 'Clay’s ordered.'],
+			['Checks it off', 'Just say it’s done.', 'Clay’s ordered.'],
 			['Reads the day', 'Only what’s due, in a sensible order.', 'What’s on my list today?']
 		],
 		chat: [
@@ -732,11 +725,11 @@ export const apps = [
 			'> Perfect'
 		]
 	}),
-	app('asana', 'Asana', 'tasks', 'A', {
+	app('asana', 'Asana', 'tasks', {
 		line: 'Follows projects and tasks, and tells you what’s due.',
 		pitch: 'Ask how a project is going and get a straight answer.',
 		lead: 'Status, without the status meeting.',
-		over: 'He reads across projects, so he can tell you what’s late, who has too much on, and which task everything else is waiting for.',
+		over: 'Gumbley reads across projects, and can tell you what’s late, who has too much on, and which task everything else is waiting for.',
 		read: ['Projects, tasks and due dates', 'Owners and comments'],
 		change: ['Create or update a task', 'Add a comment'],
 		does: [
@@ -750,17 +743,17 @@ export const apps = [
 			'> Ask Theo when it’ll be ready'
 		]
 	}),
-	app('clickup', 'ClickUp', 'tasks', 'Cu', {
+	app('clickup', 'ClickUp', 'tasks', {
 		line: 'Reads your lists, updates tasks and points out what’s late.',
 		pitch: 'Move work along in ClickUp without opening ClickUp.',
-		lead: 'He knows which list it goes on.',
-		over: 'He learns how you’ve set up your spaces and lists, so “add it to the build” lands in the right place with the right status.',
+		lead: 'Gumbley knows which list it goes on.',
+		over: 'Gumbley learns how you’ve set up your spaces and lists, so “add it to the build” lands in the right place with the right status.',
 		read: ['Spaces, lists and tasks', 'Statuses, owners and dates'],
 		change: ['Create or update a task', 'Change a status', 'Add a comment'],
 		does: [
 			['Puts tasks in place', 'Right list, right status.', 'Add “order tiles” to the Cole build.'],
 			['Shows what’s late', 'Worst first.', 'What’s overdue across everything?'],
-			['Plans tomorrow', 'He suggests a list you could finish.', 'What should I do first tomorrow?']
+			['Plans tomorrow', 'Suggests a list you could finish.', 'What should I do first tomorrow?']
 		],
 		chat: [
 			'Three tasks are due today. “Order tiles” is the one that can’t wait.',
@@ -768,15 +761,19 @@ export const apps = [
 			'Done. The other two can move to Wednesday. Shall I?'
 		]
 	}),
-	app('trello', 'Trello', 'tasks', 'Tr', {
+	app('trello', 'Trello', 'tasks', {
 		line: 'Keeps your boards and cards moving.',
 		pitch: 'Move a card, add a card or ask what’s on the board.',
 		lead: 'The board looks after itself.',
-		over: 'Tell him a job is finished and the card moves. He also reads the board back to you when you’re nowhere near it.',
+		over: 'Say a job is finished and the card moves. Gumbley also reads the board back to you when you’re nowhere near it.',
 		read: ['Boards, lists and cards', 'Due dates, members and checklists'],
 		change: ['Create or move a card', 'Edit a card or checklist'],
 		does: [
-			['Moves the card', 'Say what happened. He knows which list.', 'The Hart job is finished.'],
+			[
+				'Moves the card',
+				'Say what happened. Gumbley knows which list.',
+				'The Hart job is finished.'
+			],
 			['Adds a card', 'With the checklist you always use.', 'New job: Birch Lane, two bathrooms.'],
 			['Reads the board', 'One list or all of them.', 'What’s in Waiting for Parts?']
 		],
@@ -786,11 +783,11 @@ export const apps = [
 			'> Yes'
 		]
 	}),
-	app('jira', 'Jira', 'tasks', 'J', {
+	app('jira', 'Jira', 'tasks', {
 		line: 'Tracks projects and issues, and sums up the sprint.',
 		pitch: 'Get the short version of a long list of tickets.',
 		lead: 'Tickets, in plain words.',
-		over: 'He reads issues and comments and explains where things stand, so the person asking doesn’t need to know Jira.',
+		over: 'Gumbley reads issues and comments and explains where things stand, so the person asking doesn’t need to know Jira.',
 		read: ['Projects, issues and sprints', 'Comments and history'],
 		change: ['Create or update an issue', 'Add a comment'],
 		does: [
@@ -804,7 +801,7 @@ export const apps = [
 				'From a message or a screenshot.',
 				'Log a bug: checkout fails on tablets.'
 			],
-			['Follows one issue', 'He tells you when it changes.', 'Tell me when the login fix ships.']
+			['Follows one issue', 'Tells you when it changes.', 'Tell me when the login fix ships.']
 		],
 		chat: [
 			'> Are we on track for Friday?',
@@ -812,12 +809,12 @@ export const apps = [
 			'> Give it to Lena'
 		]
 	}),
-	app('connecteam', 'Connecteam', 'tasks', 'Ct', {
+	app('connecteam', 'Connecteam', 'tasks', {
 		key: true,
 		line: 'Sees your team’s shifts and hours, so plans fit around them.',
 		pitch: 'Know who’s working before you promise a date.',
 		lead: 'Who’s on, who’s off, who’s near overtime.',
-		over: 'He reads schedules and time clocks to answer staffing questions. Connecteam decides which of its plans can use an API key, so check yours first.',
+		over: 'Gumbley reads schedules and time clocks to answer staffing questions. Connecteam decides which of its plans can use an API key, so check yours first.',
 		read: ['Shifts and schedules', 'Hours worked', 'Team members'],
 		change: ['Nothing. This one is read only'],
 		does: [
@@ -837,11 +834,11 @@ export const apps = [
 	}),
 
 	/* ── Meeting notes ── */
-	app('fellow', 'Fellow', 'notes', 'Fe', {
+	app('fellow', 'Fellow', 'notes', {
 		line: 'Reads meeting notes and action items, and drafts agendas.',
 		pitch: 'Go in with an agenda and come out with a list.',
 		lead: 'The meeting before and the meeting after.',
-		over: 'He writes the next agenda from what was left open last time, then tells you which action items are yours.',
+		over: 'Gumbley writes the next agenda from what was left open last time, then tells you which action items are yours.',
 		read: ['Notes and transcripts', 'Action items', 'Upcoming meetings'],
 		change: ['Write an agenda you approved'],
 		does: [
@@ -867,7 +864,7 @@ export const apps = [
 			'> Draft the quote email'
 		]
 	}),
-	app('granola', 'Granola', 'notes', 'Gr', {
+	app('granola', 'Granola', 'notes', {
 		line: 'Uses your Granola notes to write the follow-up.',
 		pitch: 'The call ends, and the follow-up is nearly written.',
 		lead: 'From the notes to the next step.',
@@ -889,12 +886,12 @@ export const apps = [
 			'Ready. I put Tuesday on your calendar as well.'
 		]
 	}),
-	app('omi', 'Omi', 'notes', 'Om', {
+	app('omi', 'Omi', 'notes', {
 		key: true,
 		line: 'Finds what was agreed in the talks Omi recorded.',
 		pitch: 'What you said out loud, turned into things that get done.',
-		lead: 'You talked. He took the to-dos.',
-		over: 'If you wear an Omi, he can read the summaries it makes and pull out promises, dates and names.',
+		lead: 'You talked. Gumbley took the to-dos.',
+		over: 'If you wear an Omi, Gumbley can read the summaries it makes and pull out promises, dates and names.',
 		read: ['Conversation summaries', 'Transcripts and action items'],
 		change: ['Nothing. This one is read only'],
 		does: [
@@ -920,12 +917,12 @@ export const apps = [
 			'Here it is, 40 boxes for delivery on the 12th.'
 		]
 	}),
-	app('pocket', 'Pocket', 'notes', 'Po', {
+	app('pocket', 'Pocket', 'notes', {
 		key: true,
 		line: 'Finds the part you need in a Pocket recording.',
-		pitch: 'Record the site visit. He’ll write it up.',
+		pitch: 'Record the site visit. Gumbley will write it up.',
 		lead: 'Talk through the job, once.',
-		over: 'He reads what your Pocket recorder captured and sorts it into notes, tasks and messages you can approve.',
+		over: 'Gumbley reads what your Pocket recorder captured and sorts it into notes, tasks and messages you can approve.',
 		read: ['Recordings and transcripts', 'Summaries'],
 		change: ['Nothing. This one is read only'],
 		does: [
@@ -935,7 +932,7 @@ export const apps = [
 				'Write up the Birch Lane visit.'
 			],
 			['Starts the quote', 'From what you said on site.', 'Make a quote from that recording.'],
-			['Finds the moment', 'He searches by what was said.', 'What was the ceiling height again?']
+			['Finds the moment', 'Searches by what was said.', 'What was the ceiling height again?']
 		],
 		chat: [
 			'> Write up the Birch Lane visit',
@@ -943,11 +940,11 @@ export const apps = [
 			'> Yes'
 		]
 	}),
-	app('fathom', 'Fathom', 'notes', 'Fa', {
+	app('fathom', 'Fathom', 'notes', {
 		line: 'Reads recorded calls, summaries and transcripts.',
 		pitch: 'Ask what was said on the call and get the exact line.',
 		lead: 'No rewatching.',
-		over: 'He looks through your Fathom recordings for the part you need, and drafts whatever comes next.',
+		over: 'Gumbley looks through your Fathom recordings for the part you need, and drafts whatever comes next.',
 		read: ['Recorded calls', 'Summaries, transcripts and action items'],
 		change: ['Nothing. This one is read only'],
 		does: [
@@ -971,11 +968,11 @@ export const apps = [
 	}),
 
 	/* ── Finance ── */
-	app('quickbooks', 'QuickBooks', 'money', 'Qb', {
+	app('quickbooks', 'QuickBooks', 'money', {
 		line: 'Checks invoices, bills and payments.',
-		pitch: 'Ask who owes you, then ask him to do something about it.',
-		lead: 'He knows what’s late, to the day.',
-		over: 'He compares what you’ve billed with what has been paid. Reminders are drafted from the real invoice, so the amount and the date are always right.',
+		pitch: 'Ask who owes you, then ask Gumbley to do something about it.',
+		lead: 'Gumbley knows what’s late, to the day.',
+		over: 'Gumbley compares what you’ve billed with what has been paid. Reminders are drafted from the real invoice, so the amount and the date are always right.',
 		read: ['Invoices, bills and payments', 'Customers', 'Reports'],
 		change: ['Draft an invoice', 'Send a reminder you approved'],
 		does: [
@@ -997,15 +994,15 @@ export const apps = [
 			'Drafted. It mentions invoice 1042 and links to pay. Send?'
 		]
 	}),
-	app('bank-accounts', 'Bank accounts and cards', 'money', '$', {
+	app('bank-accounts', 'Bank accounts and cards', 'money', {
 		line: 'Reads balances and transactions. It can’t move money.',
 		pitch: 'See if a payment has landed without logging in to the bank.',
-		lead: 'He can look. He can’t touch.',
+		lead: 'Gumbley can look, but can’t touch.',
 		over: 'You sign in with your bank through Plaid, so Gumbley never sees your password. The link is read only: no transfers, no payments.',
 		read: ['Balances', 'Transactions and pending payments'],
 		change: ['Nothing. This one is read only'],
 		does: [
-			['Confirms a payment', 'He matches it to the invoice.', 'Has the Hart deposit come in?'],
+			['Confirms a payment', 'Matches it to the invoice.', 'Has the Hart deposit come in?'],
 			[
 				'Watches the balance',
 				'And speaks up when it gets low.',
@@ -1023,11 +1020,11 @@ export const apps = [
 			'> Send them the start date'
 		]
 	}),
-	app('freshbooks', 'FreshBooks', 'money', 'Fb', {
+	app('freshbooks', 'FreshBooks', 'money', {
 		line: 'Tracks invoices and payments, and drafts new ones for your OK.',
 		pitch: 'Bill for the job before you’ve left the driveway.',
 		lead: 'Finished the job? The invoice is next.',
-		over: 'Tell him what you did and he drafts the invoice from your usual rates. When the money arrives he marks it paid.',
+		over: 'Say what you did and Gumbley drafts the invoice from your usual rates. When the money arrives, it’s marked paid.',
 		read: ['Clients, invoices and payments', 'Expenses'],
 		change: ['Create or send an invoice you approved', 'Mark an invoice paid'],
 		does: [
@@ -1041,17 +1038,17 @@ export const apps = [
 			'> Send it'
 		]
 	}),
-	app('link', 'Link', 'money', 'Lk', {
-		line: 'Lets him buy things, with every total approved by you in Link.',
-		pitch: 'He fills the basket. You approve the payment.',
+	app('link', 'Link', 'money', {
+		line: 'Lets Gumbley buy things, with every total approved by you in Link.',
+		pitch: 'Gumbley fills the basket. You approve the payment.',
 		lead: 'Your card stays with Link.',
-		over: 'When something needs buying, he finds it and sends the total to you in Link. Nothing is paid until you approve that exact amount. Buying comes with Pro and Ultra.',
-		read: ['Purchases you made through him'],
+		over: 'When something needs buying, Gumbley finds it and sends the total to you in Link. Nothing is paid until you approve that exact amount. Buying comes with Pro and Ultra.',
+		read: ['Purchases you made through Gumbley'],
 		change: ['Ask you to approve a purchase'],
 		does: [
 			[
 				'Reorders the usual',
-				'Same item, best price he can find.',
+				'Same item, best price around.',
 				'Get two more boxes of the same gloves.'
 			],
 			['Shops around', 'Three choices and why.', 'Find a label printer under $150.'],
@@ -1063,11 +1060,11 @@ export const apps = [
 			'> Approved'
 		]
 	}),
-	app('gusto', 'Gusto', 'money', 'Gu', {
+	app('gusto', 'Gusto', 'money', {
 		line: 'Reads payroll dates, pay rates and time off.',
 		pitch: 'Payroll answers, without digging through payroll.',
 		lead: 'Payday questions, answered.',
-		over: 'He reads your Gusto account so you can ask about dates, totals and time off. He can’t run payroll or change anyone’s pay.',
+		over: 'Gumbley reads your Gusto account so you can ask about dates, totals and time off. There’s no way to run payroll or change anyone’s pay.',
 		read: ['Employees and contractors', 'Payroll runs and schedules', 'Time off'],
 		change: ['Nothing. This one is read only'],
 		does: [
@@ -1081,21 +1078,21 @@ export const apps = [
 		],
 		chat: [
 			'Payroll is due by 4:00 tomorrow. Theo’s hours aren’t in yet.',
-			'> Ask him for them',
+			'> Ask Theo for them',
 			'Text drafted. Send it?'
 		]
 	}),
-	app('kick', 'Kick', 'money', 'K', {
+	app('kick', 'Kick', 'money', {
 		line: 'Reads your books in Kick and sorts transactions when you say so.',
 		pitch: 'Clear the uncategorized pile a few taps at a time.',
 		lead: 'Little and often, so year end is easy.',
-		over: 'He brings you the transactions Kick isn’t sure about and suggests where each belongs. You confirm, and he files it.',
+		over: 'Gumbley brings you the transactions Kick isn’t sure about and suggests where each belongs. You confirm, and it’s filed.',
 		read: ['Transactions and categories', 'Invoices and bills'],
 		change: ['Categorize a transaction you confirmed', 'Record an invoice, bill or journal entry'],
 		does: [
 			[
 				'Asks the right question',
-				'Only about the ones he can’t work out.',
+				'Only about the ones that aren’t clear.',
 				'What needs a category?'
 			],
 			['Files the bill', 'From the email it came in.', 'Book this bill for March.'],
@@ -1109,11 +1106,11 @@ export const apps = [
 	}),
 
 	/* ── Website ── */
-	app('wix', 'Wix', 'web', 'W', {
+	app('wix', 'Wix', 'web', {
 		line: 'Reads forms, orders and bookings from your Wix site.',
 		pitch: 'Your website’s messages stop waiting for you to log in.',
 		lead: 'Someone filled in the form. Now what?',
-		over: 'He sees new form entries, orders and bookings on your Wix site and gets the reply started. He can update the site’s contacts and content when you ask.',
+		over: 'Gumbley sees new form entries, orders and bookings on your Wix site and gets the reply started. The site’s contacts and content can be updated when you ask.',
 		read: ['Contacts and form entries', 'Store orders and bookings', 'Site content'],
 		change: ['Update a contact, order or booking', 'Edit site content you approved'],
 		does: [
@@ -1133,11 +1130,11 @@ export const apps = [
 	}),
 
 	/* ── Newsletters ── */
-	app('flodesk', 'Flodesk', 'news', 'Fl', {
+	app('flodesk', 'Flodesk', 'news', {
 		line: 'Manages subscribers, segments and workflows.',
 		pitch: 'New clients join the right list without you exporting anything.',
 		lead: 'The list keeps itself.',
-		over: 'He adds people who said yes, puts them in the right segment and tells you how the list is growing.',
+		over: 'Gumbley adds people who said yes, puts them in the right segment and tells you how the list is growing.',
 		read: ['Subscribers and segments', 'Workflows'],
 		change: ['Add or update a subscriber', 'Add someone to a segment or workflow'],
 		does: [
@@ -1149,7 +1146,7 @@ export const apps = [
 			['Sorts the segments', 'By service, season or place.', 'Who’s on the spring list?'],
 			[
 				'Starts the welcome',
-				'He puts them into the workflow you built.',
+				'Puts them into the workflow you built.',
 				'Start the welcome emails for Jo.'
 			]
 		],
@@ -1159,11 +1156,11 @@ export const apps = [
 			'Added, and the welcome emails have started.'
 		]
 	}),
-	app('mixmax', 'Mixmax', 'news', 'Mx', {
+	app('mixmax', 'Mixmax', 'news', {
 		line: 'Finds the right Mixmax sequence and puts people on it.',
 		pitch: 'Start the right sequence for the right person.',
-		lead: 'He knows who’s already in one.',
-		over: 'He checks where someone is before he adds them, so nobody gets two sequences at once.',
+		lead: 'Gumbley knows who’s already in one.',
+		over: 'Gumbley checks where someone is before adding them, so nobody gets two sequences at once.',
 		read: ['Sequences and recipients', 'Templates', 'Opens and replies'],
 		change: ['Add someone to a sequence you approved', 'Send an email you approved'],
 		does: [
@@ -1181,15 +1178,15 @@ export const apps = [
 		],
 		chat: [
 			'> Put Delmar in the renewal sequence',
-			'He replied to the last one on Monday. A personal note might be better. Draft it?',
+			'Delmar replied to the last one on Monday. A personal note might be better. Draft it?',
 			'> Good idea'
 		]
 	}),
-	app('substack', 'Substack', 'news', 'Su', {
+	app('substack', 'Substack', 'news', {
 		line: 'Reads subscribers, post results and revenue.',
 		pitch: 'Find out what your readers liked, in plain words.',
 		lead: 'What landed and what didn’t.',
-		over: 'He reads the numbers on your publication and compares one post with the next. Substack only opens this to some publications, so check that yours qualifies.',
+		over: 'Gumbley reads the numbers on your publication and compares one post with the next. Substack only opens this to some publications, so check that yours qualifies.',
 		read: ['Subscriber numbers', 'Post performance and traffic', 'Revenue'],
 		change: ['Nothing. This one is read only'],
 		does: [
@@ -1211,11 +1208,11 @@ export const apps = [
 			'> Send me the link'
 		]
 	}),
-	app('mailchimp', 'Mailchimp', 'news', 'Mc', {
+	app('mailchimp', 'Mailchimp', 'news', {
 		line: 'Reads campaigns and audiences, and drafts the next email.',
 		pitch: 'Get the monthly email out in the month it was meant for.',
 		lead: 'Draft it, check it, done.',
-		over: 'He starts from your last campaign and what’s new this month. The draft waits in Mailchimp until you press send.',
+		over: 'Gumbley starts from your last campaign and what’s new this month. The draft waits in Mailchimp until you press send.',
 		read: ['Audiences and tags', 'Campaign results'],
 		change: ['Create a draft campaign', 'Add or tag a contact'],
 		does: [
@@ -1239,11 +1236,11 @@ export const apps = [
 	}),
 
 	/* ── Events and venues ── */
-	app('gia', 'Gia', 'events', 'Gi', {
+	app('gia', 'Gia', 'events', {
 		line: 'Searches venues and rentals, and pictures the room restyled.',
 		pitch: 'Show a client the room as it could look, before anything is booked.',
 		lead: 'From “somewhere with trees” to three venues.',
-		over: 'He takes the brief, searches Gia for venues and rental pieces, and brings back a shortlist. Room pictures are made to help you decide. They aren’t photos of the finished event.',
+		over: 'Gumbley takes the brief, searches Gia for venues and rental pieces, and brings back a shortlist. Room pictures are made to help you decide. They aren’t photos of the finished event.',
 		read: ['Venues and details', 'Rental inventory'],
 		change: ['Create a restyled picture of a space'],
 		does: [
@@ -1267,11 +1264,11 @@ export const apps = [
 	}),
 
 	/* ── Forms and databases ── */
-	app('airtable', 'Airtable', 'forms', 'At', {
+	app('airtable', 'Airtable', 'forms', {
 		line: 'Finds the row you mean in Airtable, and fixes it.',
 		pitch: 'Ask your base a question in ordinary words.',
-		lead: 'He speaks spreadsheet, so you don’t have to.',
-		over: 'He learns your tables and field names, then finds, adds or changes a record from one sentence.',
+		lead: 'Gumbley speaks spreadsheet, so you don’t have to.',
+		over: 'Gumbley learns your tables and field names, then finds, adds or changes a record from one sentence.',
 		read: ['Bases, tables and records you share'],
 		change: ['Add or update a record'],
 		does: [
@@ -1281,11 +1278,7 @@ export const apps = [
 				'Which vendor did the lights in May?'
 			],
 			['Updates it', 'One field or several.', 'Mark the linens as returned.'],
-			[
-				'Adds a new one',
-				'Every field filled that he can fill.',
-				'Add a vendor: Fern Florals, 555 0117.'
-			]
+			['Adds a new one', 'Every field filled that can be.', 'Add a vendor: Fern Florals, 555 0117.']
 		],
 		chat: [
 			'> Which vendor did the lights in May?',
@@ -1293,11 +1286,11 @@ export const apps = [
 			'> Ask for a quote'
 		]
 	}),
-	app('google-forms', 'Google Forms', 'forms', 'Fo', {
+	app('google-forms', 'Google Forms', 'forms', {
 		line: 'Builds forms and reads every response.',
 		pitch: 'Describe the form, get the link, hear about the answers.',
 		lead: 'Six questions people will answer.',
-		over: 'He keeps forms short, because short ones get finished. When answers come in he tells you what they say, not only how many there are.',
+		over: 'Gumbley keeps forms short, because short ones get finished. When answers come in, you hear what they say, not only how many there are.',
 		read: ['Your forms and responses'],
 		change: ['Create or edit a form'],
 		does: [
@@ -1319,12 +1312,12 @@ export const apps = [
 			'> Yes'
 		]
 	}),
-	app('tally', 'Tally', 'forms', 'Ta', {
+	app('tally', 'Tally', 'forms', {
 		key: true,
 		line: 'Reads your form submissions as they come in.',
 		pitch: 'A new submission becomes a reply, a lead or a task.',
-		lead: 'He opens each one, so you don’t have to.',
-		over: 'He reads new Tally submissions, works out what each person wants and suggests the next step.',
+		lead: 'Gumbley opens each one, so you don’t have to.',
+		over: 'Gumbley reads new Tally submissions, works out what each person wants and suggests the next step.',
 		read: ['Forms and submissions'],
 		change: ['Nothing. This one is read only'],
 		does: [
@@ -1338,11 +1331,11 @@ export const apps = [
 			'Drafted, with the menu attached.'
 		]
 	}),
-	app('stencil', 'Stencil', 'forms', 'St', {
+	app('stencil', 'Stencil', 'forms', {
 		line: 'Knows your Stencil tools and drafts the next change.',
 		pitch: 'Ask for a change to your app, look at it, then publish.',
 		lead: 'Small changes, without a rebuild.',
-		over: 'He reads the app you’ve made, drafts the change you describe and shows it to you. It’s published when you say so.',
+		over: 'Gumbley reads the app you’ve made, drafts the change you describe and shows it to you. It’s published when you say so.',
 		read: ['Your apps and how they’re built'],
 		change: ['Draft a change', 'Build or publish when you approve'],
 		does: [
@@ -1358,17 +1351,17 @@ export const apps = [
 	}),
 
 	/* ── Scheduling ── */
-	app('acuity', 'Acuity Scheduling', 'book', 'Ac', {
+	app('acuity', 'Acuity Scheduling', 'book', {
 		line: 'Books, moves and cancels appointments.',
 		pitch: 'Reschedule a client from wherever you are standing.',
-		lead: 'He knows your rules.',
-		over: 'He works with the appointment types, lengths and gaps you’ve set in Acuity, so nobody ends up booked over lunch.',
+		lead: 'Gumbley knows your rules.',
+		over: 'Gumbley works with the appointment types, lengths and gaps you’ve set in Acuity, so nobody ends up booked over lunch.',
 		read: ['Appointments and open times', 'Client details and intake forms'],
 		change: ['Book or move an appointment', 'Cancel one you approved'],
 		does: [
 			[
 				'Fills a gap',
-				'He finds who wanted an earlier slot.',
+				'Finds who wanted an earlier slot.',
 				'Mia cancelled at 2. Who could take it?'
 			],
 			['Moves it', 'And tells the client.', 'Move Sam to next week, same time.'],
@@ -1380,11 +1373,11 @@ export const apps = [
 			'Text drafted. I’ll book it if she says yes.'
 		]
 	}),
-	app('calendly', 'Calendly', 'book', 'Ca', {
+	app('calendly', 'Calendly', 'book', {
 		line: 'Lists your bookings, sends links and cancels when you ask.',
 		pitch: 'The right booking link, sent to the right person.',
 		lead: 'One link, one person, one time.',
-		over: 'He picks the event type that fits and can make a link that works once. He also warns you when the day fills up.',
+		over: 'Gumbley picks the event type that fits and can make a link that works once. You also get a warning when the day fills up.',
 		read: ['Event types and booked events', 'Invitee details'],
 		change: ['Create a single-use link', 'Cancel a booking you approved'],
 		does: [
@@ -1394,7 +1387,7 @@ export const apps = [
 				'Send Dina a link for a 20-minute call.'
 			],
 			['Reads the week', 'Who’s booked and why.', 'What calls do I have on Thursday?'],
-			['Clears a day', 'He cancels and offers another time.', 'I’m sick. Cancel today’s calls.']
+			['Clears a day', 'Cancels and offers another time.', 'I’m sick. Cancel today’s calls.']
 		],
 		chat: [
 			'> I’m sick. Cancel today’s calls',
@@ -1404,11 +1397,11 @@ export const apps = [
 	}),
 
 	/* ── Other ── */
-	app('oura', 'Oura', 'other', 'Ou', {
+	app('oura', 'Oura', 'other', {
 		line: 'Reads sleep, readiness and activity from your ring.',
 		pitch: 'Plan the day around how you slept.',
 		lead: 'Your body’s part of the schedule too.',
-		over: 'He can see your sleep and readiness scores and take them into account when you plan. He isn’t a doctor and won’t act like one.',
+		over: 'Gumbley can see your sleep and readiness scores and take them into account when you plan. That isn’t medical advice, and never will be.',
 		read: ['Sleep, readiness and activity', 'Heart rate'],
 		change: ['Nothing. This one is read only'],
 		does: [
@@ -1430,9 +1423,9 @@ export const outcomes = [
 		id: 'answering-leads',
 		icon: 'inbox',
 		card: 'Answer every lead',
-		cardText: 'He sees the inquiry, checks your dates and drafts the first reply.',
+		cardText: 'Gumbley sees the inquiry, checks your dates and drafts the first reply.',
 		title: 'Be the first to write back',
-		text: 'People ask a few businesses at once, and the first useful answer often gets the job. Connect the places your inquiries arrive and he’ll have a reply waiting.',
+		text: 'People ask a few businesses at once, and the first useful answer often gets the job. Connect the places your inquiries arrive and Gumbley will have a reply waiting.',
 		apps: [
 			'google',
 			'outlook',
@@ -1450,9 +1443,9 @@ export const outcomes = [
 		id: 'managing-bookings',
 		icon: 'calendar-check',
 		card: 'Keep bookings straight',
-		cardText: 'He offers open times, moves visits and sends the reminder.',
+		cardText: 'Gumbley offers open times, moves visits and sends the reminder.',
 		title: 'A calendar that looks after itself',
-		text: 'Bookings, changes and reminders all touch the same calendar. Connect it, along with your booking tool, and he’ll keep the two in step.',
+		text: 'Bookings, changes and reminders all touch the same calendar. Connect it, along with your booking tool, and Gumbley keeps the two in step.',
 		apps: ['google', 'outlook', 'apple', 'calendly', 'acuity', 'quo', 'connecteam', 'gia'],
 		close: 'What’s on for tomorrow?'
 	},
@@ -1460,9 +1453,9 @@ export const outcomes = [
 		id: 'getting-paid',
 		icon: 'receipt',
 		card: 'Get paid sooner',
-		cardText: 'He spots the late invoice and writes the reminder nobody enjoys writing.',
+		cardText: 'Gumbley spots the late invoice and writes the reminder nobody enjoys writing.',
 		title: 'Finish the job, then get the money',
-		text: 'He checks what’s been billed against what’s come in, then drafts the reminder. You read it before your client does.',
+		text: 'Gumbley checks what’s been billed against what’s come in, then drafts the reminder. You read it before your client does.',
 		apps: [
 			'quickbooks',
 			'freshbooks',
@@ -1479,9 +1472,9 @@ export const outcomes = [
 		id: 'collaborating',
 		icon: 'users',
 		card: 'Keep the team moving',
-		cardText: 'He follows tasks and channels, and tells you what needs a decision.',
+		cardText: 'Gumbley follows tasks and channels, and tells you what needs a decision.',
 		title: 'Know what everyone’s waiting on',
-		text: 'Work stalls when one person is waiting and nobody notices. He reads the boards and channels you connect and brings you the bits that are stuck.',
+		text: 'Work stalls when one person is waiting and nobody notices. Gumbley reads the boards and channels you connect and brings you the bits that are stuck.',
 		apps: [
 			'slack',
 			'asana',
@@ -1496,3 +1489,66 @@ export const outcomes = [
 		close: 'What’s holding things up?'
 	}
 ];
+
+// The wheel on the home page and on /apps, from the middle outwards. Every app is on it once.
+const inner = [
+	'google',
+	'slack',
+	'quickbooks',
+	'instagram',
+	'notion',
+	'outlook',
+	'google-drive',
+	'mailchimp',
+	'calendly',
+	'trello',
+	'linkedin'
+];
+const middle = [
+	'google-sheets',
+	'dropbox',
+	'jira',
+	'wix',
+	'apple',
+	'asana',
+	'honeybook',
+	'freshbooks',
+	'google-docs',
+	'airtable',
+	'gusto',
+	'clickup',
+	'substack',
+	'google-forms',
+	'quo',
+	'google-tasks',
+	'buffer',
+	'zoho-crm'
+];
+const outer = [
+	'google-business-profile',
+	'bonsai',
+	'fireberry',
+	'google-slides',
+	'gia',
+	'typefully',
+	'planoly',
+	'higgsfield',
+	'metricool',
+	'connecteam',
+	'fellow',
+	'granola',
+	'omi',
+	'pocket',
+	'fathom',
+	'bank-accounts',
+	'link',
+	'kick',
+	'flodesk',
+	'mixmax',
+	'tally',
+	'google-contacts',
+	'stencil',
+	'acuity',
+	'oura'
+];
+export const rings = [inner, middle, outer];

@@ -12,15 +12,18 @@ it or stop it.
 ## Names
 
 - **Gumbley AI** is the company's product: the chat app, the models and the API.
-- **Gumbley** is the mascot and the personal assistant. He is "he". On its own the
-  name always means him, so write "Gumbley AI" in full for the product, the plans
-  and the chat app. Models are Gumbley Core, Reason and Local.
+- **Gumbley** is the mascot and the personal assistant. On its own the name always
+  means the assistant, so write "Gumbley AI" in full for the product, the plans and
+  the chat app. Models are Gumbley Core, Reason and Local.
+- **Gumbley has no gender.** Never write "he", "him", "his", "she" or "it" for
+  Gumbley. Use the name ("Give Gumbley the late invoice"), or build the sentence
+  around the work or the reader ("The reminder is written. You read it first").
 
 ## Logo
 
-The logo is Gumbley's face, close up, in a square with soft corners. His blue hood
-comes in over the top left, his eyes and smile sit low on the right, and the colour
-falls from sky to lime. The name stands beside it in heavy, rounded letters that
+The logo is Gumbley's face, close up, in a square with soft corners. The blue hood
+comes in over the top left, the eyes and smile sit low on the right, and the colour
+falls from sky through cyan to mint. The name stands beside it in heavy, rounded letters that
 are drawn, not typed.
 
 - `assets/mark.svg` is the face and `assets/word.svg` the name. `assets/icon.svg` is
@@ -31,85 +34,102 @@ are drawn, not typed.
 - On light the letters are navy, on dark they are white. The face doesn't change.
 - Keep clear space of a quarter of the face's width. Don't recolour it, mirror it,
   tilt it, put it in a circle yourself or type the name in a font.
-- In example chats the face is his picture, on its own without the name.
+- In example chats the face is the profile picture, on its own without the name.
 
 ## Gumbley
 
-He is smooth, glossy jelly. The colour falls from royal blue at the crown through
-sky and aqua to lime at the base. A thick hood grows from the back of his head
-and flops over his right side, with a pale rolled edge. He has two small oval
-eyes, a small smile set off to one side, paddle arms and two flat oval feet.
-Never give him hands, a nose, eyebrows, cheeks, texture or clothes. Yellow
-glasses are the one exception, for Gumbley Reason.
+Smooth, glossy jelly. The colour falls from royal blue at the crown through sky
+and cyan to mint at the base. A thick hood grows from the back of the head and
+flops over Gumbley's right side, with a pale rolled edge. Two small oval eyes, a
+small smile set off to one side, paddle arms and two flat oval feet. No hands,
+nose, eyebrows, cheeks, texture or clothes. Yellow glasses are the one
+exception, for Gumbley Reason.
 
-- Give every scene one job, and put the thing being worked on in front. What he
-  uses rests against the tip of a paddle.
+- Give every scene one job, and put the thing being worked on in front. A tool in
+  use rests against the tip of a paddle.
 - The big yellow button means "you decide". Use it only where a person approves
-  something. He shows it to you and never presses it himself.
+  something. Gumbley shows it to you and never presses it.
 - A quick helper is small, a careful one is tall with glasses, and one that stays
   on our own servers sits in a house.
 - Props are chunky and real: cardboard, paper with a lifted corner, a grocery bag
-  with a zigzag top. Their colours are warm, so that he stays the only blue thing.
-- Don't use him in errors or on billing pages.
+  with a zigzag top. Their colours are warm, so that Gumbley stays the only blue
+  thing.
+- Don't use Gumbley in errors or on billing pages.
 
-## How he moves
+## How Gumbley moves
 
-- **Thinking:** one paddle up with a finger raised, the other across his middle.
-- **Curious:** he leans, arms out, and looks at the thing.
-- **Delighted:** he jumps with his feet up, arms wide and mouth open.
-- Things behave as they do on a real desk. Pages, books and calendars face him, not
-  us. He writes from the far edge of the page toward himself. Nothing moves until
-  he moves it, and no paddle goes through anything.
-- He always breathes, blinks about once a loop and looks at his work. When the work
-  is done he looks up at you.
-- He is soft. He squashes before a jump and stretches in the air.
+- **Thinking:** one paddle up with a finger raised, the other across the middle.
+- **Curious:** leans, arms out, and looks at the thing.
+- **Delighted:** jumps with feet up, arms wide and mouth open.
+- Things behave as they do on a real desk. Pages, books and calendars face
+  Gumbley, not us. Writing starts at the far edge of the page and fills in toward
+  the writer. Nothing moves until Gumbley moves it, and no paddle goes through
+  anything.
+- Gumbley always breathes, blinks about once a loop and looks at the work, then up
+  at you when it's done.
+- Gumbley is soft: a squash before a jump, a stretch in the air.
 - Loops last seven to eleven seconds: two to five small things in turn, with a rest
   between them. Every loop has a still, and motion can be paused.
-- Example chats arrive one message at a time. Nothing else on the page moves unless
-  it is a row of short examples, and those stop under the pointer.
+- Example chats arrive one message at a time. The rows of short examples and the
+  wheel of apps turn slowly, stop under the pointer, and stop with the pause button.
 
 ## Colour
 
-All of it comes from him: his blues, his aqua and his lime, with navy for words.
+All of it comes from the logo: the hood's royal blue, the face's cyan, the chin's
+mint, and navy for words. Four fades carry the brand, each a slice of the logo:
 
-| Role        | Light     | Dark      | Use                           |
-| ----------- | --------- | --------- | ----------------------------- |
-| Page        | `#FBFCFF` | `#0B1024` | Behind everything             |
-| Text        | `#101B47` | `#F3F6FF` |                               |
-| Quiet text  | `#525C80` | `#A6B1D2` |                               |
-| Main button | `#1550D6` | `#6DB4FF` | One main action per section   |
-| Stone       | `#EFF3FC` | `#141B39` | Tools, lists, tables          |
-| Lime        | `#DCF8BD` | `#24401C` | Reading, the featured plan    |
-| Lilac       | `#E3DFFF` | `#2C2760` | Writing                       |
-| Sky         | `#D3E6FF` | `#16305F` | Planning, everyday use        |
-| Aqua        | `#C3F4EE` | `#0C4350` | Teams, the current choice     |
-| Ground      | `#BDEEF0` | `#0D3346` | The end of every page         |
-| Approve     | `#FFC93C` | `#FFC93C` | Only the button that says yes |
-| Night       | `#0C1538` | `#0C1538` | Developers                    |
+| Fade  | From      | To        | Words on it | Use                                      |
+| ----- | --------- | --------- | ----------- | ---------------------------------------- |
+| Royal | `#1F49DC` | `#1669EC` | White       | The featured plan, order summary, panels |
+| Cyan  | `#17B4F4` | `#1FDCDC` | Navy        | Panels, cards                            |
+| Mint  | `#1FDCDC` | `#B4FA9C` | Navy        | "With Gumbley", step numbers, panels     |
+| Navy  | `#101B47` | `#1F49DC` | White       | Panels, cards                            |
 
-Two skies use Gumbley's own fade: the top of the home page, and the end of every
-page, where he looks over the edge of the footer. Panels and buttons stay flat.
+They are the same in light and dark. Everything around them is quiet:
+
+| Role        | Light     | Dark      | Use                                  |
+| ----------- | --------- | --------- | ------------------------------------ |
+| Page        | `#FBFCFF` | `#0B1024` | Behind everything                    |
+| Text        | `#101B47` | `#F3F6FF` |                                      |
+| Quiet text  | `#525C80` | `#A6B1D2` |                                      |
+| Main button | `#1550D6` | `#6DB4FF` | One main action per section          |
+| Stone       | `#EFF3FC` | `#141B39` | Tools, lists, tables, words          |
+| Tint        | `#DFEAFF` | `#1A2F6B` | The current choice, a job, "Drafted" |
+| Approve     | `#FFC93C` | `#FFC93C` | Only the button that says yes        |
+| Night       | `#0C1538` | `#0C1538` | Developers                           |
+
+Where Gumbley stands on colour, use the whole logo as a light sky (`.fade` in
+`site.css`): the top of the home page, the wheel of apps and the example scenes.
+Royal and navy panels swallow a blue figure, so they hold a chat or a list
+instead. No pale lime, lilac or aqua panels: they aren't in the logo.
 
 ## Type and shape
 
 Gabarito 500 for headings and prices, large and tight. Figtree for everything
-else. Sentence case. Buttons are full pills. Panels have 28 to 40 px corners, flat
-colour, and no border or shadow.
+else. Sentence case. Buttons are full pills. Panels have 28 to 40 px corners, and
+no border or shadow.
 
 ## Voice
 
 Plain, warm, short. Talk to "you". Say what gets done, then who decides. Name real
 tasks: a late invoice, a moved visit, a three-star review. No exclamation marks, no hype, no
 invented numbers or customers. When something is a draft or a sample, say so next
-to it. Write "he" for Gumbley, never "the AI".
+to it. Write "Gumbley", never "he" and never "the AI".
 
 ## Chats on the page
 
 Small pictures of a conversation do most of the explaining. The person's words are
-blue and on the right, his are pale and on the left. Keep each to five messages or
-fewer. What he did on his own is a quiet line with an icon ("Checked open
+blue and on the right, Gumbley's are pale and on the left. Keep each to five
+messages or fewer. Work already done is a quiet line with an icon ("Checked open
 invoices"). What needs a yes is a card with the exact words and a yellow button.
-Other companies' apps are letter tiles in our colours, not their logos.
+
+## Other companies' apps
+
+Show an app by its own icon, the way a phone does: square, corners rounded by 23%,
+never recoloured, stretched or redrawn. `content/app-icons.md` says where each icon
+came from. Icons say what Gumbley works with. They must not suggest that a company
+made or approved Gumbley, so the footer says who owns them, and an app that isn't
+connected yet says "In development".
 
 ## Designing the Gumbley assistant
 
@@ -119,7 +139,7 @@ Other companies' apps are letter tiles in our colours, not their logos.
   thing to be sent, editable, with one button to approve and one to refuse.
 - **Name the action on the button.** "Approve message", not "OK".
 - **Say when it doesn't know.** State the assumption and ask one question.
-- **Keep him small in the work.** Large on a welcome screen, an avatar
+- **Keep Gumbley small in the work.** Large on a welcome screen, an avatar
   in a task, absent from errors and billing.
-- **Motion.** Show what he is doing with a scene: writing, reading, waiting at the
+- **Motion.** Show what is being done with a scene: writing, reading, waiting at the
   button. Nothing moves when the device asks for less motion.

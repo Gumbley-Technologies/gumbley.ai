@@ -16,6 +16,7 @@ import {
 } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { apps, rings } from './content/apps.mjs';
 import { views } from './views.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -71,6 +72,32 @@ const pack = (folder, prefix) =>
 			return `<script type="text/plain" id="${prefix}-${f.replace(/\.\w+$/, '')}">${data}</script>`;
 		})
 		.join('\n');
+
+// Each app's icon is one rule in the stylesheet, so a page can show it as often as it likes.
+const appIcons = readdirSync(join(root, 'assets/apps')).map((f) => f.replace('.webp', ''));
+const bare = apps.filter((a) => a.id !== 'bank-accounts' && !appIcons.includes(a.id));
+if (bare.length) throw new Error(`No icon for ${bare.map((a) => a.id).join(', ')}`);
+const iconRules = appIcons
+	.map(
+		(id) =>
+			`.app-${id} {\n\tbackground-image: url('${single ? `data:image/webp;base64,${readFileSync(join(root, `assets/apps/${id}.webp`)).toString('base64')}` : `/_site/apps/${id}.webp`}');\n}\n`
+	)
+	.join('');
+// Where each app sits on the wheel.
+if (
+	rings.flat().sort().join() !==
+	apps
+		.map((a) => a.id)
+		.sort()
+		.join()
+)
+	throw new Error('Every app belongs on the wheel once: see rings in content/apps.mjs');
+const seats =
+	rings.map((ids, i) => `.ring-${i + 1} {\n\t--seats: ${ids.length};\n}\n`).join('') +
+	Array.from(
+		{ length: Math.max(...rings.map((ids) => ids.length)) },
+		(_, i) => `.ring li:nth-child(${i + 1}) {\n\t--seat: ${i};\n}\n`
+	).join('');
 
 const icon = (name) =>
 	read(`assets/icons/${name}.svg`)
@@ -145,11 +172,11 @@ const header = (id) => `${paints}<a class="skip" href="#main-${id}">Skip to cont
 
 const col = (title, links) =>
 	`<div><h2>${title}</h2><ul>${links.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>`;
-const footer = `<footer class="footer"><div class="wrap footer-in"><div class="footer-brand">${brand()}<p>Made by <a href="https://gumbleytechnologies.com">Gumbley Technologies</a>.<br>Chat is built on <a href="https://openwebui.com">Open WebUI</a>.</p><button type="button" class="btn motion" data-motion hidden>Pause animations</button></div>
+const footer = `<footer class="footer"><div class="wrap footer-in"><div class="footer-brand">${brand()}<p>Made by <a href="https://gumbleytechnologies.com">Gumbley Technologies</a>.<br>Chat is built on <a href="https://openwebui.com">Open WebUI</a>.<br>App names and logos belong to their owners.</p><button type="button" class="btn motion" data-motion hidden>Pause animations</button></div>
 	${col('Product', [
-		['What he does', url('product')],
+		['What Gumbley does', url('product')],
 		['Connected apps', url('apps')],
-		['Message him', url('messaging')],
+		['Message Gumbley', url('messaging')],
 		['Pricing', url('pricing')]
 	])}
 	${col('Explore', [
@@ -195,7 +222,7 @@ ${js}
 </html>
 `;
 
-const css = read('site.css') + [...shapes.values()].join('');
+const css = read('site.css') + [...shapes.values()].join('') + iconRules + seats;
 
 const given = process.argv.indexOf('--out');
 const out =
