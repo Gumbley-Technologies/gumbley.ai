@@ -244,14 +244,18 @@ textarea {
 .brand {
 	display: inline-flex;
 	align-items: center;
-	gap: 9px;
-	font: 500 23px/1 var(--display);
-	text-decoration: none;
-	white-space: nowrap;
+	gap: 7px;
+	flex: none;
 }
 .brand svg {
-	width: 34px;
-	height: 34px;
+	width: 36px;
+	height: 36px;
+}
+.brand .word {
+	width: 131px;
+	height: 24px;
+	margin-top: 4px;
+	fill: currentColor;
 }
 .nav {
 	display: none;
@@ -325,8 +329,17 @@ textarea {
 	.header-end .btn-ink {
 		display: none;
 	}
-	.brand {
-		font-size: 21px;
+	.header-end .btn-quiet {
+		padding-inline: 10px;
+		white-space: nowrap;
+	}
+	.brand svg {
+		width: 32px;
+		height: 32px;
+	}
+	.brand .word {
+		width: 118px;
+		height: 22px;
 	}
 }
 main:not(:has(.closing)) {
@@ -1023,12 +1036,9 @@ td:last-child {
 	border-radius: 26px;
 	font-size: 34px;
 }
-.mono.face {
-	background: var(--card);
-}
 .face svg {
-	width: 72%;
-	height: 72%;
+	width: 100%;
+	height: 100%;
 }
 
 /* Openings */
@@ -1206,10 +1216,6 @@ td:last-child {
 	justify-items: center;
 	gap: 2px;
 	font-size: 14px;
-}
-.phone-top .face {
-	background: var(--stone);
-	border-radius: 50%;
 }
 .phone-time {
 	margin-block: 8px 12px;
@@ -1437,8 +1443,7 @@ td:last-child {
 	min-height: 440px;
 	background: var(--stone);
 }
-.demo .phone .b:not(.me),
-.demo .phone-top .face {
+.demo .phone .b:not(.me) {
 	background: var(--card);
 }
 .demo .scene {
@@ -1890,7 +1895,8 @@ section.top {
 }
 .pairup .face {
 	margin-inline-start: -14px;
-	background: var(--stone);
+	border-radius: 31%;
+	background: var(--bg);
 	box-shadow: 0 0 0 5px var(--bg);
 }
 .appgrid {

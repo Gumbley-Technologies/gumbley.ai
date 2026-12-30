@@ -18,10 +18,20 @@ it or stop it.
 
 ## Logo
 
-The logo is Gumbley, flat, in `assets/mark.svg`: a blue to lime body, his hood
-over one side, and his face tipped to the right. Set "Gumbley AI" beside it in
-Gabarito 500. Keep clear space of a quarter of the mark's width. Don't recolour
-it, mirror it, straighten his head or move the hood to the other side.
+The logo is Gumbley's face, close up, in a square with soft corners. His blue hood
+comes in over the top left, his eyes and smile sit low on the right, and the colour
+falls from sky to lime. The name stands beside it in heavy, rounded letters that
+are drawn, not typed.
+
+- `assets/mark.svg` is the face and `assets/word.svg` the name. `assets/icon.svg` is
+  the face for browser tabs: the eyes and smile are bigger, so they survive at 16
+  pixels. The `icon-*.png` files are for browsers and phones that need a picture.
+- Every version, with the name on light and dark, stacked, and in one colour, is in
+  `design/logo/` at the top of the repository.
+- On light the letters are navy, on dark they are white. The face doesn't change.
+- Keep clear space of a quarter of the face's width. Don't recolour it, mirror it,
+  tilt it, put it in a circle yourself or type the name in a font.
+- In example chats the face is his picture, on its own without the name.
 
 ## Gumbley
 

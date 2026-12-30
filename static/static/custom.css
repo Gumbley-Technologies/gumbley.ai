@@ -416,10 +416,10 @@ html.dark body #splash-screen {
 	background: #0b1e2e;
 }
 
-/* The splash logo is sized for Open WebUI's square mark; the Gumbley AI logo
- * is 3:2, so it needs room to breathe rather than the stock 6rem height. */
+/* The stock size is for Open WebUI's square mark. The Gumbley AI logo is his face
+ * over the name, 3:2, so the letters need more height to be readable. */
 html body #splash-screen #logo {
-	height: 5rem;
+	height: 8rem;
 	width: auto;
 }
 
