@@ -47,6 +47,8 @@ out="$(docker run --rm --entrypoint sh "$img" -c '
     && say ok "custom.css is the Gumbley build" || say FAIL "custom.css is not ours"
   grep -q "Gumbley AI" $b/loader.js 2>/dev/null \
     && say ok "loader.js is the Gumbley build" || say FAIL "loader.js is not ours"
+  grep -q "gumbley-website" $b/loader.js 2>/dev/null \
+    && say ok "sign-in page links back to the website" || say FAIL "no way back to the website from sign-in"
   [ -f $b/gumbleyai-logo.png ] && [ -f $b/gumbley-wordmark.png ] \
     && say ok "sign-in artwork present" || say FAIL "sign-in artwork missing"
   [ -d $b/fonts ] && [ "$(ls $b/fonts | wc -l)" -ge 7 ] \
