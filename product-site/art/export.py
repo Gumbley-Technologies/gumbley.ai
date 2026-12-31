@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from plays import LOOPS, STEPS
+from plays import LOOPS, STEPS, TRADES
 
 FPS = 15
 ROOT = (np.sqrt(np.arange(256) / 255) * 255 + 0.5).astype(np.uint8)   # alpha is stored as its square root, so faint shadows keep their steps
@@ -61,6 +61,13 @@ def frame(f, veil):
     return (np.dstack([np.clip(mix, 0, 1), alpha]) * 255 + .5).astype(np.uint8)
 
 
+def fit(f, w):
+    """A smaller copy, w wide. Colour is weighed by its alpha, so nothing from outside the outline gets in."""
+    h = round(f.shape[0] * w / f.shape[1] / 2) * 2; a = f[..., 3:].astype(np.float32) / 255; v = np.dstack([f[..., :3] * a, a * 255])
+    v = np.dstack([np.asarray(Image.fromarray(v[..., i].astype(np.float32)).resize((w, h), Image.LANCZOS)) for i in range(4)]); a = np.clip(v[..., 3:], 0, 255)
+    return (np.dstack([np.clip(v[..., :3] * 255 / np.maximum(a, 1), 0, 255) * (a > .5), a]) + .5).astype(np.uint8)
+
+
 if __name__ == '__main__':
     site = Path(__file__).resolve().parent.parent; src = Path(sys.argv[1])
     for d in ('art', 'scenes'): (site / 'assets' / d).mkdir(exist_ok=True)
@@ -72,8 +79,11 @@ if __name__ == '__main__':
         a = np.asarray(Image.open(path(*first)).convert('RGBA'))[..., 3] / 255; veil = min(float(np.percentile(np.concatenate([a[:4].ravel(), a[:, :4].ravel(), a[:, -4:].ravel()]), 90)) + .01, .3)
         art = {k: frame(path(*k), veil) for k in sorted(set(play))}
         seen = np.max([f[..., 3] for f in art.values()], 0) > 0; ys, xs = np.where(seen); x0, y0 = xs.min(), ys.min(); w = (xs.max() - x0 + 1) // 2 * 2; h = (ys.max() - y0 + 1) // 2 * 2
+        if name in TRADES: x0 = y0 = 0; h, w = seen.shape                                        # these eight share one frame
         if name == 'peek': h = (len(seen) - y0) // 2 * 2; y0 = len(seen) - h                    # he has to reach the very bottom
-        art = {k: f[y0 : y0 + h, x0 : x0 + w] for k, f in art.items()}; still = site / f'assets/art/{name}.webp'; Image.fromarray(art[first]).save(still, quality=86, method=6); out = site / f'assets/scenes/{name}.mp4'
+        art = {k: f[y0 : y0 + h, x0 : x0 + w] for k, f in art.items()}; still = site / f'assets/art/{name}.webp'; Image.fromarray(art[first]).save(still, quality=86, method=6)
+        if name in TRADES: art = {k: fit(f, 880) for k, f in art.items()}; h, w = art[first].shape[:2]      # shown at about 450
+        out = site / f'assets/scenes/{name}.mp4'
         ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h * 2}', '-r', str(FPS), '-i', '-',
             '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '20', '-aq-mode', '3', '-g', '48',
             '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', '-an', str(out)], stdin=subprocess.PIPE)

@@ -21,7 +21,10 @@ LOOPS = {
     'team': [(0, 'back', 4), (1, 'back', 4), (2, 'back', 4)],
     'peek': [(0, 'back', 4), (1, 'back', 4), (2, 'back', 4)],
 }
+TRADES = ('shoot', 'mop', 'party', 'salon', 'pipe', 'venue', 'florist', 'teach')
+LOOPS |= {k: [(0, 'on' if k in ('shoot', 'mop') else 'back', 4), (1, 'back', 5)] for k in TRADES}
 STEPS = {
     'write': (33, 14, 33, 14, 20), 'read': (28, 16, 16), 'plan': (26, 22, 16), 'approve': (22, 20, 22), 'api': (28, 14, 20, 16),
     'plus': (28, 14, 16, 20, 10), 'models': (26, 20), 'one': (24, 20, 22), 'team': (24, 22, 24), 'peek': (24, 22, 24),
 }
+STEPS |= {k: (36 if k in ('shoot', 'mop') else 24, 16) for k in TRADES}
