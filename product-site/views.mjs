@@ -159,7 +159,7 @@ export const views = ({ art, icon, mark, url, login, catalog, money }) => {
 	<div class="rail" tabindex="0" role="group" aria-label="Examples by trade, scrolls sideways"><ul>${trades.map(([i, t, x, c]) => `<li class="${c}">${icon(i)}<h3 class="h3">${t}</h3><p>“${x}”</p></li>`).join('')}</ul></div>
 </section>
 ${wheel({
-	title: `${apps.length} apps, one Gumbley`,
+	title: 'Gumbley works where your work is',
 	text: 'Your inbox, your books, your calendar and the rest. Connect the ones you use and leave out the ones you don’t.',
 	after: `<a class="btn btn-lg btn-ink" href="${url('apps')}">See all the apps</a>`,
 	scene: 'plus',
