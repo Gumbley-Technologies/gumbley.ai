@@ -70,8 +70,13 @@ exception, for Gumbley Reason.
 - Gumbley is soft: a squash before a jump, a stretch in the air.
 - Loops last seven to eleven seconds: two to five small things in turn, with a rest
   between them. Every loop has a still, and motion can be paused.
-- Example chats arrive one message at a time. The rows of short examples and the
-  wheel of apps turn slowly, stop under the pointer, and stop with the pause button.
+- The row of Gumbleys at work on the home page uses shorter loops of about five to seven
+  seconds, because each one passes by. All eight are seen from the same spot, so
+  Gumbley keeps one size from job to job and only the tools change.
+- Example chats arrive one message at a time. The rows of short examples and the wheel
+  of apps move slowly and stop under the pointer. The row of Gumbleys at work keeps
+  going under it, because it fills the window and would look stuck. The pause button
+  stops all of them. The row of Gumbleys also has arrows and can be dragged.
 
 ## Colour
 

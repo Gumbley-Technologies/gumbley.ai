@@ -156,7 +156,8 @@ export const views = ({ art, icon, mark, url, login, catalog, money }) => {
 </section>
 <section class="block trades" aria-label="Examples by trade">
 	<div class="wrap">${head('Whatever you do, the admin looks the same', 'Some things people in your line of work could ask.')}</div>
-	<div class="rail" tabindex="0" role="group" aria-label="Examples by trade, scrolls sideways"><ul>${trades.map(([i, t, x, c]) => `<li class="${c}">${icon(i)}<h3 class="h3">${t}</h3><p>“${x}”</p></li>`).join('')}</ul></div>
+	<div class="parade" tabindex="0" role="group" aria-label="Examples by trade. Use the arrow keys to move." data-parade><ul>${trades.map((t) => `<li><p class="b me">${t.ask}</p>${art(t.scene, t.alt)}<h3 class="h3">${t.name}</h3><div class="ready">${tile(t.app[0])}<p><b>${t.app[1]}</b>${t.ready}</p></div></li>`).join('')}</ul></div>
+	<div class="steer" data-steer hidden><button type="button" class="hold" data-step="-1" aria-label="Previous trade">${icon('chevron-left')}</button><button type="button" class="hold" data-motion aria-label="Pause animations" hidden>${icon('pause')}${icon('play')}</button><button type="button" class="hold" data-step="1" aria-label="Next trade">${icon('chevron-right')}</button></div>
 </section>
 ${wheel({
 	title: 'Gumbley works where your work is',

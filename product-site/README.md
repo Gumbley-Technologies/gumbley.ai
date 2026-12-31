@@ -50,10 +50,12 @@ the mascot artwork.
 places one: a still in `assets/art/`, and a loop
 in `assets/scenes/` that `site.js` plays over it while it is on screen. The still
 stays when a visitor asks their device for less motion, or presses "Pause
-animations" in the footer or on the wheel of apps.
+animations" in the footer, on the wheel of apps or under the row of Gumbleys at work.
 
 `art/lib.py` builds Gumbley (body, hood, face, arms), `art/base.py` holds simple
-props and `art/scenes.py` says what happens in each scene. A scene has two to five
+props and `art/scenes.py` says what happens in each scene. The eight jobs in the home
+page's row are in `art/trades.py`. They share one camera and one frame, so they aren't
+cropped to their content the way the others are. A scene has two to five
 acts. `art/plays.py` says how many frames each act has and how the acts play: once,
 there and back, or backwards. Writing plays once, because text can't write itself
 backwards. An act starts in the pose the one before it ended in, so a loop has no

@@ -585,8 +585,6 @@ textarea.input {
 	padding: clamp(28px, 5vw, 80px);
 }
 /* Words set straight on a brand colour: white on the hood, navy on the face. */
-.rail .royal,
-.rail .navy,
 .cards.tint li:first-child > *,
 .appstage.royal > :first-child,
 .appstage.navy > :first-child,
@@ -595,8 +593,6 @@ textarea.input {
 .summary {
 	color: #fff;
 }
-.rail .cyan,
-.rail .mint,
 .cards.tint li:nth-child(n + 2) > *,
 .appstage.cyan > :first-child,
 .appstage.mint > :first-child,
@@ -1653,33 +1649,86 @@ section.top {
 	background: var(--bg);
 }
 
-/* Examples by trade */
-.rail {
+/* Examples by trade: a row of Gumbleys at work that walks past. Without scripts it is a plain row to scroll. */
+.parade {
+	/* Eight columns this wide always reach past both edges of the window. */
+	--col: max(clamp(300px, 31vw, 430px), 14.5vw);
 	overflow-x: auto;
-	scrollbar-width: none;
-	padding-inline: max(var(--gutter), calc((100vw - 1160px) / 2));
+	padding-block: 6px 12px;
+	mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
 }
-.rail ul {
+.parade ul {
 	display: flex;
-	gap: 16px;
 	width: max-content;
 }
-.rail li {
+.parade li {
+	flex: none;
 	display: grid;
-	align-content: space-between;
-	gap: 10px;
-	grid-template-rows: 1fr auto auto;
-	width: 264px;
-	min-height: 330px;
-	padding: 28px;
-	border-radius: 32px;
+	grid-template: 72px auto auto 1fr / minmax(0, 1fr);
+	justify-items: center;
+	width: var(--col);
+	padding-inline: clamp(10px, 1.1vw, 18px);
+	text-align: center;
 }
-.rail .icon {
-	width: 38px;
-	height: 38px;
+.parade .b {
+	align-self: end;
+	max-width: 290px;
+	text-align: start;
+	font-size: 16px;
+	line-height: 1.4;
+	text-wrap: pretty;
 }
-.rail p {
-	min-height: 4.5em;
+/* The pictures have air around them, so they may lean over the edge of their column.
+   Sized from the column and not in %, or the row works out its height too small. */
+.parade .scene {
+	width: calc(var(--col) * 1.045);
+	margin-block: -14px -12px;
+}
+.ready {
+	display: flex;
+	align-items: center;
+	align-self: start;
+	gap: 14px;
+	width: min(100%, 330px);
+	margin-top: 14px;
+	padding: 14px 16px;
+	border-radius: 22px;
+	background: var(--stone);
+	text-align: start;
+	font-size: 15px;
+	line-height: 1.35;
+}
+.ready b {
+	display: block;
+}
+.parade.live {
+	overflow: hidden;
+	cursor: grab;
+	touch-action: pan-y;
+	user-select: none;
+	-webkit-user-select: none;
+}
+.parade.live.held {
+	cursor: grabbing;
+}
+.parade.live li {
+	will-change: transform;
+}
+.steer {
+	display: flex;
+	justify-content: center;
+	gap: 12px;
+	margin-top: 28px;
+}
+.steer .hold {
+	position: static;
+	width: 48px;
+	height: 48px;
+	background: var(--stone);
+}
+.steer [data-step] .icon {
+	display: block;
+	fill: none;
 }
 
 /* Questions and closing */

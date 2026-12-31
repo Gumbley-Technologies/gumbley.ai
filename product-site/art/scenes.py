@@ -257,6 +257,8 @@ SCENES = dict(write=write, read=read, plan=plan, approve=approve, api=api, plus=
 SIZE = dict(write=(960, 800), read=(880, 800), plan=(880, 800), approve=(920, 800), api=(1040, 800), models=(1440, 700), one=(780, 650), plus=(800, 645), team=(1300, 580), peek=(1100, 640))
 
 if __name__ == '__main__':
+    import trades
+    SCENES |= trades.SCENES; SIZE |= dict.fromkeys(trades.SCENES, (960, 800))
     scale, spp, a, b = float(sys.argv[1]), *map(int, sys.argv[2:5])
     for k in sys.argv[5:]:
         k, act = (k.split(':') + [None])[:2]; os.makedirs(f'{OUT}/{k}', exist_ok=True)

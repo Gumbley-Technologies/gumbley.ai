@@ -465,6 +465,150 @@
 	calm.addEventListener('change', setMotion);
 	setMotion();
 
+	/* ── The parade of trades ──
+	   Walks to the left in a circle, so there is always a next one. It waits while someone
+	   holds it or uses the arrows, but not for a pointer that is only resting on it: the row
+	   fills the window, so it would look stuck. Dragging, swiping and the arrow keys move it too. */
+	const parade = $('[data-parade]');
+	if (parade) {
+		const items = $$('li', parade);
+		const steer = $('[data-steer]');
+		const PACE = 26; // pixels a second
+		let step = 0;
+		let view = 0;
+		let at = null; // how far the row has walked
+		let goal = null;
+		let push = 0;
+		let grip = null;
+		let near = false;
+		let waitUntil = 0;
+		let last = 0;
+		let frame = 0;
+		const wrap = (x, n) => ((x % n) + n) % n;
+		const place = () => {
+			const all = step * items.length;
+			const spare = (all - view) / 2;
+			items.forEach((li, i) => {
+				const x = wrap(i * step - at + spare, all) - spare;
+				li.style.transform = `translate3d(${x - i * step}px, 0, 0)`;
+			});
+		};
+		// Where the row stands when item n is in the middle.
+		const middle = (n) => n * step + (step - view) / 2;
+		const walking = () =>
+			!motion.stopped && !calm.matches && !grip && !parade.matches(':focus-visible');
+		const run = (now) => {
+			frame = 0;
+			const dt = Math.min(0.1, (now - last) / 1000);
+			last = now;
+			if (goal !== null) {
+				at += (goal - at) * (1 - Math.exp(-9 * dt));
+				if (Math.abs(goal - at) < 0.5) {
+					at = goal;
+					goal = null;
+				}
+			} else if (Math.abs(push) > 8 && !grip) {
+				at += push * dt;
+				push *= Math.exp(-3.5 * dt);
+			} else if (walking() && now > waitUntil) at += PACE * dt;
+			place();
+			wake();
+		};
+		const wake = () => {
+			const busy = goal !== null || (Math.abs(push) > 8 && !grip) || walking();
+			if (frame || !near || !step || !busy) return;
+			frame = requestAnimationFrame(run);
+		};
+		const start = () => {
+			if (!frame) last = performance.now();
+			wake();
+		};
+		const go = (by) => {
+			const from = goal ?? at;
+			const n = Math.round((from - middle(0)) / step) + by;
+			push = 0;
+			waitUntil = performance.now() + 6000;
+			goal = middle(n);
+			if (calm.matches || motion.stopped) {
+				at = goal;
+				goal = null;
+				place();
+			}
+			start();
+		};
+		const measure = () => {
+			const was = step ? (at - middle(0)) / step : 0;
+			step = items[0].getBoundingClientRect().width;
+			view = parade.clientWidth;
+			if (!step) return;
+			at = middle(was);
+			goal = null;
+			place();
+			start();
+		};
+		parade.classList.add('live');
+		steer.hidden = false;
+		$$('[data-step]', steer).forEach((b) =>
+			b.addEventListener('click', () => go(Number(b.dataset.step)))
+		);
+		parade.addEventListener('keydown', (e) => {
+			const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+			if (!by) return;
+			e.preventDefault();
+			go(by);
+		});
+		parade.addEventListener('dragstart', (e) => e.preventDefault());
+		parade.addEventListener('pointerdown', (e) => {
+			if (e.button) return;
+			grip = { x: e.clientX, t: e.timeStamp };
+			goal = null;
+			push = 0;
+			parade.setPointerCapture(e.pointerId);
+			parade.classList.add('held');
+		});
+		parade.addEventListener('pointermove', (e) => {
+			if (!grip) return;
+			const by = grip.x - e.clientX;
+			const dt = Math.max(1, e.timeStamp - grip.t) / 1000;
+			at += by;
+			push = 0.7 * push + 0.3 * (by / dt);
+			grip = { x: e.clientX, t: e.timeStamp };
+			place();
+		});
+		const letGo = (e) => {
+			if (!grip) return;
+			if (e.timeStamp - grip.t > 80 || calm.matches) push = 0;
+			push = Math.max(-2400, Math.min(2400, push));
+			grip = null;
+			waitUntil = performance.now() + 3000;
+			parade.classList.remove('held');
+			start();
+		};
+		parade.addEventListener('pointerup', letGo);
+		parade.addEventListener('pointercancel', letGo);
+		// A trackpad or a tilting wheel, sideways only: up and down still scrolls the page.
+		parade.addEventListener(
+			'wheel',
+			(e) => {
+				if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+				e.preventDefault();
+				goal = null;
+				push = 0;
+				at += e.deltaX;
+				waitUntil = performance.now() + 3000;
+				place();
+			},
+			{ passive: false }
+		);
+		parade.addEventListener('blur', start);
+		motion.changed.push(start);
+		new ResizeObserver(measure).observe(parade);
+		new IntersectionObserver(([e]) => {
+			near = e.isIntersecting;
+			start();
+		}).observe(parade);
+	}
+
 	/* ── Scenes: play each loop while it is on screen ──
 	   A loop is a video with colour on top and transparency below. One WebGL
 	   canvas joins the halves and copies the result onto the page. Without
@@ -569,11 +713,21 @@
 			return loops.get(box);
 		};
 		const moving = () => !motion.stopped && !broken && !calm.matches && onScreen.length > 0;
-		const tick = () => {
+		// How many loops to redraw at once. A slow computer gets fewer, so its loops drop
+		// pictures before the page itself starts to stutter.
+		let most = 3;
+		let before = 0;
+		const tick = (now) => {
 			frame = 0;
+			const gap = now - before;
+			before = now;
+			if (gap > 30) most = Math.max(1, most - 1);
+			else most = Math.min(8, most + 0.05);
+			let left = Math.floor(most);
 			onScreen.forEach((box) => {
 				const one = loops.get(box);
 				if (!one || one.video.readyState < 2 || one.video.currentTime === one.shown) return;
+				if (left-- < 1) return;
 				one.shown = one.video.currentTime;
 				join(one.video, one.canvas);
 				if (one.ok) return;
@@ -581,6 +735,8 @@
 				if (one.ok) box.classList.add('playing');
 				else if (++one.blank > 30) giveUp();
 			});
+			// Whoever was first goes last next time, so all of them get a turn.
+			if (onScreen.length > 1) onScreen.push(onScreen.shift());
 			if (moving()) frame = requestAnimationFrame(tick);
 		};
 		const update = () => {

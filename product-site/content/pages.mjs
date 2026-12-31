@@ -1483,20 +1483,72 @@ export const work = [
 	}
 ];
 
+// The parade on the home page: what someone asks, Gumbley on the job, and what is ready.
 export const trades = [
-	[
-		'camera',
-		'Photographers',
-		'Send the Harts their gallery, and ask for a review next week.',
-		'royal'
-	],
-	['sparkles', 'Cleaners', 'Mia cancelled. Who wanted an earlier slot?', 'mint'],
-	['party-popper', 'Event planners', 'What’s still missing for Saturday?', 'navy'],
-	['scissors', 'Salons', 'Remind tomorrow’s clients, and mention the parking.', 'cyan'],
-	['wrench', 'Trades', 'Log 6 hours at Maple Street and draft the invoice.', 'royal'],
-	['building-2', 'Venues', 'Are we free on the 12th for 120 people?', 'mint'],
-	['flower-2', 'Florists', 'Order more eucalyptus before Friday.', 'navy'],
-	['graduation-cap', 'Tutors and coaches', 'Move all of Thursday’s sessions back an hour.', 'cyan']
+	{
+		scene: 'shoot',
+		alt: 'Gumbley pressing the shutter of a coral camera on a tripod, with prints on the floor',
+		name: 'Photographers',
+		ask: 'Send the Harts their gallery, and ask for a review next week.',
+		app: ['gmail', 'Gmail'],
+		ready: 'Two emails drafted, one for today and one for Tuesday.'
+	},
+	{
+		scene: 'mop',
+		alt: 'Gumbley mopping the floor beside a bucket full of suds',
+		name: 'Cleaners',
+		ask: 'Mia cancelled. Who wanted an earlier slot?',
+		app: ['quo', 'Quo'],
+		ready: 'Lena did. A text offering her 10:00 is ready.'
+	},
+	{
+		scene: 'party',
+		alt: 'Gumbley holding four balloons between a gift and a birthday cake',
+		name: 'Event planners',
+		ask: 'What’s still missing for Saturday?',
+		app: ['google-sheets', 'Google Sheets'],
+		ready: 'The DJ’s deposit and the final guest count.'
+	},
+	{
+		scene: 'salon',
+		alt: 'Gumbley drying the hood of a smaller Gumbley on a salon stool',
+		name: 'Salons',
+		ask: 'Remind tomorrow’s clients, and mention the parking.',
+		app: ['acuity', 'Acuity'],
+		ready: 'Nine reminders written, parking note included.'
+	},
+	{
+		scene: 'pipe',
+		alt: 'Gumbley tightening a copper pipe with a wrench, next to a red toolbox',
+		name: 'Trades',
+		ask: 'Log 6 hours at Maple Street and draft the invoice.',
+		app: ['quickbooks', 'QuickBooks'],
+		ready: 'Hours logged. The invoice is ready to check.'
+	},
+	{
+		scene: 'venue',
+		alt: 'Gumbley setting a place card on a round table under a string of lights',
+		name: 'Venues',
+		ask: 'Are we free on the 12th for 120 people?',
+		app: ['google-calendar', 'Google Calendar'],
+		ready: 'Yes, all day. A reply to the couple is drafted.'
+	},
+	{
+		scene: 'florist',
+		alt: 'Gumbley adding a tulip to a bucket full of flowers',
+		name: 'Florists',
+		ask: 'Order more eucalyptus before Friday.',
+		app: ['gmail', 'Gmail'],
+		ready: 'An order to your grower is waiting for your yes.'
+	},
+	{
+		scene: 'teach',
+		alt: 'Gumbley pointing at a sum on a chalkboard, beside a stack of books with an apple on top',
+		name: 'Tutors and coaches',
+		ask: 'Move all of Thursday’s sessions back an hour.',
+		app: ['google-calendar', 'Google Calendar'],
+		ready: 'Four sessions fit. The messages are drafted.'
+	}
 ];
 
 /* ── Pricing ── */
